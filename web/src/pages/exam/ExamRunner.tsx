@@ -34,7 +34,7 @@ function Choice({
       onClick={onPick}
       aria-pressed={chosen}
       className={`flex w-full items-start gap-2 rounded-lg border px-3 py-2 text-left text-sm transition ${
-        chosen ? "border-brand-600 bg-brand-50 font-medium" : "border-slate-200 bg-white hover:border-brand-300"
+        chosen ? "border-brand-600 bg-p-mint font-semibold text-slate-900 ring-2 ring-brand-300" : "border-slate-200 bg-white hover:border-brand-300"
       }`}
     >
       <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs font-bold ${chosen ? "border-brand-600 bg-brand-700 text-white" : "border-slate-300 text-slate-500"}`}>
@@ -172,6 +172,9 @@ function ListeningSection({ section, answers, onAnswer, onDone }: { section: Exa
   useEffect(() => {
     if (stage !== "answer") return;
     if (left <= 0) {
+      // Leave the answer stage in the same update as moving on; otherwise this effect runs once
+      // more for the new group (still "answer", 0 s left) and skips it.
+      setStage("audio");
       if (index + 1 >= section.groups.length) doneRef.current();
       else setIndex(index + 1);
       return;

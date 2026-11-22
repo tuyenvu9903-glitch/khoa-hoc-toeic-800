@@ -23,9 +23,11 @@ function optionStyle(submitted: boolean, isAnswer: boolean, chosen: boolean): st
   if (submitted) {
     if (isAnswer) return "border-emerald-500 bg-emerald-50 text-emerald-900";
     if (chosen) return "border-rose-400 bg-rose-50 text-rose-800";
-    return "opacity-60";
+    return "border-slate-200 bg-white opacity-60";
   }
-  return chosen ? "border-brand-500 bg-brand-50" : "hover:border-brand-300";
+  // Every state sets its own border and background: a static bg-white/border-slate-200 would win in
+  // the generated CSS and hide the chosen/correct/wrong colours.
+  return chosen ? "border-brand-600 bg-p-mint font-semibold text-slate-900 ring-2 ring-brand-300" : "border-slate-200 bg-white hover:border-brand-300";
 }
 
 /** Part 5: one sentence at a time with instant feedback. */
@@ -115,7 +117,7 @@ export function Part5Session({
               key={i}
               disabled={picked !== null}
               onClick={() => choose(i)}
-              className={`rounded-xl border border-slate-200 bg-white px-4 py-3 text-left transition ${optionStyle(picked !== null, i === item.answer, picked === i)}`}
+              className={`rounded-xl border px-4 py-3 text-left transition ${optionStyle(picked !== null, i === item.answer, picked === i)}`}
             >
               <span className="mr-2 font-semibold text-slate-400">({LETTERS[i]})</span>
               {o}
@@ -214,7 +216,7 @@ export function Part7Session({
                       key={oi}
                       disabled={submitted}
                       onClick={() => setPicks((p) => p.map((v, i) => (i === qi ? oi : v)))}
-                      className={`rounded-xl border border-slate-200 bg-white px-4 py-2 text-left text-sm transition ${optionStyle(submitted, oi === qq.answer, picks[qi] === oi)}`}
+                      className={`rounded-xl border px-4 py-2 text-left text-sm transition ${optionStyle(submitted, oi === qq.answer, picks[qi] === oi)}`}
                     >
                       <span className="mr-2 font-semibold text-slate-400">({LETTERS[oi]})</span>
                       {o}

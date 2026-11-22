@@ -163,13 +163,19 @@ export function Part2Session({ items: raw, rate, onDone, onExit }: { items: Part
         <div className="mt-5 grid grid-cols-3 gap-3">
           {item.options.map((_, i) => {
             const state =
-              picked === null ? "" : i === item.answer ? "border-emerald-500 bg-emerald-50" : i === picked ? "border-rose-400 bg-rose-50" : "opacity-60";
+              picked === null
+                ? "border-slate-200 bg-white hover:border-brand-400"
+                : i === item.answer
+                  ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                  : i === picked
+                    ? "border-rose-400 bg-rose-50 text-rose-800"
+                    : "border-slate-200 bg-white opacity-60";
             return (
               <button
                 key={i}
                 onClick={() => choose(i)}
                 disabled={picked !== null}
-                className={`rounded-xl border border-slate-200 bg-white py-4 text-2xl font-bold transition hover:border-brand-400 ${state}`}
+                className={`rounded-xl border py-4 text-2xl font-bold transition ${state}`}
               >
                 {LETTERS[i]}
               </button>
@@ -289,16 +295,16 @@ export function SetSession({ part, sets: raw, rate, onDone, onExit }: { part: "3
                       ? "border-emerald-500 bg-emerald-50 text-emerald-900"
                       : chosen
                         ? "border-rose-400 bg-rose-50 text-rose-800"
-                        : "opacity-60"
+                        : "border-slate-200 bg-white opacity-60"
                     : chosen
-                      ? "border-brand-500 bg-brand-50"
-                      : "hover:border-brand-300";
+                      ? "border-brand-600 bg-p-mint font-semibold text-slate-900 ring-2 ring-brand-300"
+                      : "border-slate-200 bg-white hover:border-brand-300";
                   return (
                     <button
                       key={oi}
                       disabled={submitted}
                       onClick={() => setPicks((p) => p.map((v, i) => (i === qi ? oi : v)))}
-                      className={`rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-left text-sm transition ${style}`}
+                      className={`rounded-xl border px-4 py-2.5 text-left text-sm transition ${style}`}
                     >
                       <span className="mr-2 font-semibold text-slate-400">({LETTERS[oi]})</span>
                       {o}
