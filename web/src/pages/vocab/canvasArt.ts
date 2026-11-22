@@ -53,7 +53,11 @@ export type ChickenSprite = {
   highlight?: boolean;
 };
 
-export function drawChicken(ctx: CanvasRenderingContext2D, c: ChickenSprite, time: number) {
+/**
+ * `screenScale` = on-screen CSS pixels per world unit (canvas CSS width / W). On phones the world is
+ * shrunk a lot, so labels get larger world-size fonts to stay readable (about 11px on screen).
+ */
+export function drawChicken(ctx: CanvasRenderingContext2D, c: ChickenSprite, time: number, screenScale = 1) {
   const alpha = c.state === "flee" ? Math.max(0, 1 - c.t * 1.6) : c.state === "wrong" ? Math.max(0, 1 - c.t * 0.9) : 1;
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -81,18 +85,21 @@ export function drawChicken(ctx: CanvasRenderingContext2D, c: ChickenSprite, tim
   }
 
   // Label board
-  let size = 15;
+  const maxW = CHICKEN_W - 16;
+  const maxLines = screenScale < 0.6 ? 3 : 2;
+  let size = Math.max(15, Math.ceil(11 / screenScale));
   let lines: string[] = [];
+  // Largest size whose lines fit the board (long single words also shrink until they fit).
   for (; size >= 12; size -= 1) {
     ctx.font = `700 ${size}px ${TEXT}`;
-    lines = wrapText(ctx, c.label, CHICKEN_W - 16);
-    if (lines.length <= 2) break;
+    lines = wrapText(ctx, c.label, maxW);
+    if (lines.length <= maxLines && lines.every((l) => ctx.measureText(l).width <= maxW)) break;
   }
   const lh = size + 3;
   const bh = lines.length * lh + 12;
   const bx = c.x - CHICKEN_W / 2;
   const by = c.y + 6;
-  const subH = c.sub ? 24 : 0;
+  const subH = c.sub ? Math.max(24, Math.ceil(13 / screenScale) + 8) : 0;
   roundRect(ctx, bx, by, CHICKEN_W, bh + subH, 12);
   ctx.fillStyle = c.state === "right" ? "#bbf7d0" : c.state === "wrong" ? "#fecaca" : "rgba(255,255,255,0.96)";
   ctx.shadowColor = "rgba(0,0,0,0.35)";
@@ -109,7 +116,7 @@ export function drawChicken(ctx: CanvasRenderingContext2D, c: ChickenSprite, tim
   lines.forEach((l, i) => ctx.fillText(l, c.x, by + 6 + lh * i + lh / 2));
   if (c.sub) {
     // Shrink the hint until it fits inside the board, so long words stay readable.
-    let hintSize = 18;
+    let hintSize = Math.max(18, Math.ceil(13 / screenScale));
     for (; hintSize > 12; hintSize -= 1) {
       ctx.font = `800 ${hintSize}px ${TEXT}`;
       if (ctx.measureText(c.sub).width <= CHICKEN_W - 16) break;

@@ -48,7 +48,7 @@ function draw(canvas: HTMLCanvasElement, g: Game | null, stars: Star[], typed: s
   drawDangerLine(ctx, LAND_Y + CHICKEN_H / 2);
   const lit = prefixTargets(g, typed);
   for (const e of g.enemies) {
-    drawChicken(ctx, { ...e, sub: e.state === "wrong" ? e.answer : e.hint, highlight: lit.has(e.id) }, time);
+    drawChicken(ctx, { ...e, sub: e.state === "wrong" ? e.answer : e.hint, highlight: lit.has(e.id) }, time, (canvas.clientWidth || W) / W);
   }
   for (const s of g.shots) drawBullet(ctx, s.x, s.y);
   drawShip(ctx, g.ship.x, time, false);

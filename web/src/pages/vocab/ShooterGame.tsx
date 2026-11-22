@@ -55,7 +55,8 @@ function draw(canvas: HTMLCanvasElement, g: Game | null, stars: Star[]) {
   if (!g) return;
 
   drawDangerLine(ctx, INVADE_Y + CHICKEN_H / 2);
-  for (const c of g.round.chickens) drawChicken(ctx, c, time);
+  const screenScale = (canvas.clientWidth || W) / W;
+  for (const c of g.round.chickens) drawChicken(ctx, c, time, screenScale);
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
@@ -310,7 +311,7 @@ export function ShooterGame({ onExit }: { onExit: () => void }) {
 
       {hud && (
         <div className="card mb-3 flex flex-wrap items-center gap-x-5 gap-y-2 px-5 py-3">
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
             <p className="text-xs text-slate-500">
               {hud.dir === "en2vi" ? "Bắn con gà mang nghĩa tiếng Việt của" : "Bắn con gà mang từ tiếng Anh có nghĩa"}
             </p>
@@ -321,7 +322,7 @@ export function ShooterGame({ onExit }: { onExit: () => void }) {
               {hud.dir === "en2vi" && <SpeakButton text={hud.prompt} label="Nghe phát âm" autoPlay />}
             </p>
           </div>
-          <dl className="flex items-center gap-4 text-sm">
+          <dl className="flex w-full items-center justify-between gap-4 text-sm sm:w-auto sm:justify-start">
             <div className="text-center"><dt className="text-xs text-slate-500">Vòng</dt><dd className="font-bold">{hud.round}/{hud.rounds}</dd></div>
             <div className="text-center"><dt className="text-xs text-slate-500">Điểm</dt><dd className="font-bold" data-testid="score">{hud.score}</dd></div>
             <div className="text-center"><dt className="text-xs text-slate-500">Combo</dt><dd className="font-bold">{hud.combo > 0 ? `🔥${hud.combo}` : "0"}</dd></div>
