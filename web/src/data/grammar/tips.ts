@@ -35,12 +35,14 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   4: {
-    headline: "Gạch bỏ cụm **of + …** và cụm giới từ ở giữa, rồi chia động từ theo **danh từ đầu tiên**.",
+    headline: "Tìm **chủ ngữ chính**. Danh từ thường + of + N (the quality of…) → gạch **of + N**. Nhưng cụm **chỉ lượng + of** có quy tắc riêng, đừng gạch bừa.",
     tips: t(
-      ["The ___ of the + danh từ số nhiều + [chỗ trống]", "Chia theo danh từ **TRƯỚC of**", "The quality of the products **has** improved."],
-      ["Chủ ngữ số ít hoặc không đếm được", "**is / was / has / V-s**", "The list **is** ready."],
-      ["Chủ ngữ số nhiều (đuôi -s)", "**are / were / have / V nguyên mẫu**", "The documents **are** on your desk."],
-      ["Chủ ngữ + that/who … + [chỗ trống]", "Bỏ cả đoạn that/who…, chia theo chủ ngữ chính", "The report that they wrote **is** long."],
+      ["The quality / cost / list + of + N + ___", "Chia theo danh từ **trước of**", "The quality of the products **has** improved."],
+      ["A number of + N số nhiều + ___", "**Số nhiều**: are / have / V", "A number of customers **have** complained."],
+      ["The number of / One of + N số nhiều + ___", "**Số ít**: is / has / V-s", "One of the printers **is** broken."],
+      ["Each / Either / Neither of + N số nhiều + ___", "Thông thường **số ít**", "Each of the rooms **has** a TV."],
+      ["Most / Some / All / Half / The majority of + N + ___", "Chia theo **danh từ sau of**", "Most of the employees **are**… · Most of the money **is**…"],
+      ["Chủ ngữ + that/who … + ___", "Bỏ cả đoạn that/who…, chia theo chủ ngữ chính", "The report that they wrote **is** long."],
     ),
   },
   5: {
@@ -121,23 +123,24 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   13: {
-    headline: "Each / every / **the** number of → động từ **số ít**. **A** number of → động từ **số nhiều**.",
+    headline: "Each / every / **the** number of → động từ **số ít**. **A** number of → động từ **số nhiều**. Danh từ không đếm được → **số ít**.",
     tips: t(
       ["Each / Every + danh từ", "Danh từ số ít + **is / has / V-s**", "Every employee **has** a badge."],
-      ["Each of the + danh từ số nhiều", "**is / has / V-s**", "Each of the rooms **has** a TV."],
+      ["Each / Either / Neither of the + danh từ số nhiều", "Thông thường **is / has / V-s**", "Each of the rooms **has** a TV."],
       ["A number of + danh từ số nhiều", "**are / have / V**", "A number of customers **have** complained."],
       ["The number of + danh từ số nhiều", "**is / has / V-s**", "The number of visitors **has** doubled."],
       ["information, equipment, furniture, advice, luggage", "**Không thêm -s**, động từ số ít", "The equipment **is** new."],
     ),
   },
   14: {
-    headline: "Thấy **nửa đầu** của cặp → tìm **nửa sau**. Đây là dạng câu Part 5 ăn điểm nhanh nhất.",
+    headline: "Thấy **nửa đầu** của cặp → tìm **nửa sau** cho đúng đôi. Nhận ra cặp giúp loại nhanh các liên từ sai đôi mà không cần dịch cả câu; rồi kiểm tra hai vế **cùng dạng** (song song).",
     tips: t(
       ["both … ___", "**and**", "both cheap **and** fast"],
       ["either … ___", "**or**", "either online **or** in person"],
       ["neither … ___", "**nor**", "neither the manager **nor** her assistant"],
       ["not only … ___", "**but (also)**", "not only clean **but also** affordable"],
       ["whether … ___", "**or**", "whether you stay **or** leave"],
+      ["Cặp đã đúng, chỗ trống ở vế sau", "Cùng dạng với vế trước (adj – adj, adv – adv, V-ing – V-ing)", "both quickly and **accurately** (không phải accurate)"],
     ),
   },
   15: {

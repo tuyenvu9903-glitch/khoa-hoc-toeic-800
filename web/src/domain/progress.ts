@@ -28,7 +28,7 @@ export type MissionKindTracked = "vocab" | "grammar" | "listening" | "reading" |
  * Split the whole word list over the 56 days. A day with a pack or a word list gets its own words;
  * the original topic words are spread over the days whose plan topic matches, so every word has a day.
  */
-export function buildWordSchedule(words: readonly VocabWord[] = vocabulary, days = PROGRAM_DAYS): string[][] {
+export function buildWordSchedule(words: readonly VocabWord[] = vocabulary, days = PROGRAM_DAYS, { fitTopics = true } = {}): string[][] {
   const idByWord = new Map(words.map((w) => [w.word, w.id]));
   const packIds = new Set<string>();
   const schedule: string[][] = Array.from({ length: days }, (_, i) => {
@@ -70,7 +70,7 @@ export function buildWordSchedule(words: readonly VocabWord[] = vocabulary, days
       schedule[lightest]!.push(q.shift()!);
     }
   }
-  return moveMisfits(schedule, words, packIds);
+  return fitTopics ? moveMisfits(schedule, words, packIds) : schedule;
 }
 
 /** A day may grow up to this many words when misplaced words move onto it (days run 30–43 words). */
@@ -81,6 +81,12 @@ const MAX_DAY_WORDS = 45;
  * their own (hotel words on a tech day). Move each such word to the closest-fitting day: the same
  * topic first, then the same group, then a near topic; the nearest day wins, then the lightest.
  * Words of the day packs and word lists never move, and a word that already fits stays where it is.
+ *
+ * A word only ever moves to a LATER day. Learners already in the course were scheduled with the old
+ * plan: a word moved to an earlier day would never be shown to someone who has passed that day, and
+ * one moved onto their current day would turn a finished vocabulary step back into "not done".
+ * Moving later is safe: whoever passed the old day already has the word in SRS.
+ * A misfit with no later fitting day stays where it is.
  */
 function moveMisfits(schedule: string[][], words: readonly VocabWord[], fixedIds: ReadonlySet<string>): string[][] {
   const topicOf = new Map(words.map((w) => [w.id, w.topic]));
@@ -92,7 +98,7 @@ function moveMisfits(schedule: string[][], words: readonly VocabWord[], fixedIds
       if (!topic || fixedIds.has(id) || topicFit(dayTopics[d]!, topic) !== null) continue;
       let best = -1;
       let bestKey: [number, number, number] | null = null;
-      for (let t = 0; t < result.length; t++) {
+      for (let t = d + 1; t < result.length; t++) {
         const fit = topicFit(dayTopics[t]!, topic);
         if (fit === null || result[t]!.length >= MAX_DAY_WORDS) continue;
         const key: [number, number, number] = [fit, Math.abs(t - d), result[t]!.length];
