@@ -139,4 +139,136 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
       ["whether … ___", "**or**", "whether you stay **or** leave"],
     ),
   },
+  15: {
+    headline: "Sau when / before / after / as soon as / until / once / if → dùng **HIỆN TẠI**, kể cả khi nói về tương lai.",
+    tips: t(
+      ["as soon as / when / before / after / until + người/vật + ___", "**Hiện tại**: V, V-s hoặc is + V3", "as soon as the order **arrives**"],
+      ["if + người/vật + ___ (điều kiện có thể xảy ra)", "**Hiện tại**", "If the weather **is** good, …"],
+      ["Vế còn lại của câu (không có when/if)", "**will + V**", "we **will call** you"],
+      ["Đáp án \"will + V\" ngay sau when / as soon as / before", "**Loại ngay**, đây là bẫy", "as soon as it will arrive ✗"],
+    ),
+  },
+  16: {
+    headline: "Hai đáp án đều là danh từ? Hỏi: chỗ trống cần **NGƯỜI** hay **VIỆC**?",
+    tips: t(
+      ["hire / contact / an experienced / each + ___", "**Người**: đuôi -er, -or, -ant, -ee, -ist", "hire an **accountant**"],
+      ["submit / review / approve / fill out + ___", "**Việc, giấy tờ**: đuôi -tion, -ment, -ance", "submit an **application**"],
+      ["___ + was/is… (nói chung về việc tham gia, sự giám sát)", "**Danh từ chỉ việc**", "**Attendance** was high."],
+      ["a / an / each + ___ (đếm được số ít)", "Thường là **người**", "each **participant**"],
+    ),
+  },
+  17: {
+    headline: "Sau giới từ (for, of, in, by, about, before, after, without) → **V-ing**. Nhớ: look forward to / be committed to + **V-ing**.",
+    tips: t(
+      ["for / of / about / by / without + ___", "**V-ing**", "thank you for **attending**"],
+      ["before / after + ___ (không có chủ ngữ phía sau)", "**V-ing**", "before **leaving** the office"],
+      ["look forward to / be committed to / be used to / be dedicated to + ___", "**V-ing** (to ở đây là giới từ)", "look forward to **meeting** you"],
+      ["Không chắc \"to\" là gì? Thử đặt một danh từ vào sau to", "Đặt được → to là giới từ → **V-ing**", "committed to the plan → committed to **reducing**"],
+    ),
+  },
+  18: {
+    headline: "Bị động luôn là **be + V3**. Chỉ cần chia **be** theo dấu hiệu thời gian.",
+    tips: t(
+      ["now / currently / at the moment + bị động", "**is / are being + V3**", "is **being repaired**"],
+      ["have / has / had + ___ + V3", "**been**", "has **been** shipped"],
+      ["will / can / must / should + ___ + V3", "**be**", "will **be** sent"],
+      ["yesterday / last week + bị động", "**was / were + V3**", "were **delivered** yesterday"],
+    ),
+  },
+  19: {
+    headline: "Việc làm **một lần** (nộp, xong, đến) → **by**. Việc **kéo dài** (mở cửa, ở lại, chờ) → **until**.",
+    tips: t(
+      ["submit / finish / arrive / complete + ___ + mốc", "**by**", "submit **by** Friday"],
+      ["stay / remain / wait / be closed + ___ + mốc", "**until**", "closed **until** Monday"],
+      ["___ + khoảng thời gian (three years, two weeks)", "**for**", "**for** ten years"],
+      ["___ + mốc bắt đầu (2020, January, last year)", "**since**", "**since** 2020"],
+      ["___ + 24 hours / five days (trong vòng)", "**within**", "**within** 24 hours"],
+      ["___ + sự kiện (the meeting, the flight)", "**during**", "**during** the meeting"],
+    ),
+  },
+  20: {
+    headline: "Chỉ **A and B** chắc chắn số nhiều. **or / nor** → chia theo danh từ **gần nhất**. **as well as / along with** → chia theo danh từ **đầu**.",
+    tips: t(
+      ["A and B + ___", "**Số nhiều**: are / have / V", "The report and the budget **are** ready."],
+      ["Either A or B / Neither A nor B + ___", "Chia theo **B**", "Neither the staff nor the manager **was** told."],
+      ["A, as well as / along with / together with B, + ___", "Chia theo **A**", "The CEO, along with two directors, **is** here."],
+      ["Each / Every + A and B", "**Số ít**", "Every desk and chair **is** new."],
+    ),
+  },
+  21: {
+    headline: "**By the time / before / after + quá khứ** → vế kia dùng **had + V3**.",
+    tips: t(
+      ["By the time + người + V2, ___", "**had + V3**", "the meeting **had started**"],
+      ["___ before + người + V2", "**had + V3** (việc xảy ra trước)", "She **had left** before I arrived."],
+      ["had + already + ___", "**V3**", "had already **left**"],
+      ["By the time + hiện tại / by + mốc tương lai", "**will have + V3** (không phải had)", "By next week, we **will have finished**."],
+    ),
+  },
+  22: {
+    headline: "Có **dấu chấm phẩy (;)** hoặc dấu chấm trước chỗ trống, **dấu phẩy** sau → cần **trạng từ nối**.",
+    tips: t(
+      ["; ___ , (ý trái ngược)", "**however / nevertheless**", "; **however**, …"],
+      ["; ___ , (kết quả)", "**therefore / as a result / consequently**", "; **therefore**, …"],
+      ["; ___ , (thêm ý)", "**moreover / in addition / furthermore**", ". **In addition**, …"],
+      ["Hãy làm X. ___ , (nếu không thì)", "**otherwise**", "Please confirm. **Otherwise**, …"],
+      ["___ + câu, + câu (nối 2 vế trong một câu, không có ;)", "**Liên từ** (although, because…), không phải however", "**Although** it rained, …"],
+    ),
+  },
+  23: {
+    headline: "Sau chỗ trống **CÓ danh từ** (cái bị làm) → **chủ động**. **KHÔNG có** → **bị động**.",
+    tips: t(
+      ["___ + the / a + danh từ", "**Chủ động**", "The team **launched** a campaign."],
+      ["___ + by / giới từ / trạng từ / dấu chấm", "**Bị động**: be + V3", "The rules **were explained** on Monday."],
+      ["Chủ ngữ là vật (report, rule, order…) + ___", "Gần như luôn **bị động**", "The order **was shipped**."],
+      ["Chủ ngữ là người + ___ + danh từ", "**Chủ động**", "Ms. Kim **updated** the schedule."],
+    ),
+  },
+  24: {
+    headline: "Người **CẢM THẤY** → **-ed**. Vật/việc **GÂY RA** cảm giác → **-ing**.",
+    tips: t(
+      ["___ + người (customers, staff, applicants)", "**-ed**: interested, satisfied, qualified, experienced", "**interested** applicants"],
+      ["___ + vật/việc (results, news, trip)", "**-ing**: interesting, disappointing, exciting", "**disappointing** results"],
+      ["___ + file / document (được gửi kèm, được sửa)", "**-ed**: attached, enclosed, revised", "the **attached** file"],
+      ["___ + demand / prices (đang tăng)", "**-ing**: increasing, rising, growing", "**rising** prices"],
+    ),
+  },
+  25: {
+    headline: "allow / ask / encourage + người + **TO V**. Nhưng let / make / have + người + **V** (không có to).",
+    tips: t(
+      ["allow / ask / encourage / require / remind / invite + người + ___", "**to V**", "allow staff **to work** from home"],
+      ["be asked / be required / be reminded + ___", "**to V**", "Guests are reminded **to leave** their keys."],
+      ["let / make / have + người + ___", "**V nguyên mẫu** (không to)", "Please let us **know**."],
+      ["help + người + ___", "**V** hoặc **to V** đều đúng", "help you **find** a seat"],
+    ),
+  },
+  26: {
+    headline: "Hình dung đường đi: băng qua → **across**, dọc theo → **along**, xuyên qua → **through**, khắp → **throughout**.",
+    tips: t(
+      ["___ the street / the river (ở bên kia)", "**across**", "a bank **across** the street"],
+      ["___ the river / the road (dọc theo)", "**along**", "trees **along** the river"],
+      ["___ the building / the year (khắp, suốt)", "**throughout**", "Wi-Fi **throughout** the hotel"],
+      ["___ walking distance / 5 kilometers", "**within**", "**within** walking distance"],
+      ["___ A and B (hai thứ) / ___ the staff (nhiều người)", "**between** / **among**", "**between** the bank and the café"],
+    ),
+  },
+  27: {
+    headline: "Trước danh từ → **my / its / their…**. Không có danh từ phía sau → **mine / yours / theirs…**. Tự mình → **-self**.",
+    tips: t(
+      ["___ + danh từ", "**Tính từ sở hữu**: my, your, his, her, its, our, their", "**its** results"],
+      ["___ (đứng một mình, không có danh từ sau)", "**mine, yours, his, hers, ours, theirs**", "You may borrow **mine**."],
+      ["động từ / giới từ + ___", "**Tân ngữ**: me, him, her, us, them", "send it to **them**"],
+      ["by + ___ / tự làm cho chính mình", "**-self / -selves**", "by **herself**"],
+      ["___ + động từ (đứng đầu câu)", "**Chủ ngữ**: I, he, she, we, they", "**They** agreed."],
+    ),
+  },
+  28: {
+    headline: "Người → **who**. Vật → **which**. Sau chỗ trống là **danh từ** rồi tới động từ → **whose**.",
+    tips: t(
+      ["người + ___ + động từ", "**who**", "the woman **who** called"],
+      ["vật + ___ + động từ", "**which / that**", "the printer **which** broke"],
+      ["___ + danh từ + động từ (của ai đó)", "**whose**", "the client **whose** order was late"],
+      ["dấu phẩy + ___", "**which / who** (không dùng that sau dấu phẩy)", "The car, **which** is new, …"],
+      ["người + ___ + người khác + động từ", "**whom / who / that**", "the candidate **whom** we met"],
+    ),
+  },
 };

@@ -16,7 +16,7 @@ describe("grammar lessons", () => {
     for (const l of grammarLessons) {
       expect(l.points.length + (l.steps?.length ?? 0), `day ${l.day}`).toBeGreaterThanOrEqual(2);
       expect(l.examples.length + (l.tips?.length ?? 0), `day ${l.day}`).toBeGreaterThanOrEqual(2);
-      if (l.day <= 14) expect(l.tips?.length, `day ${l.day} tips`).toBeGreaterThanOrEqual(3);
+      if (l.day <= 28) expect(l.tips?.length, `day ${l.day} tips`).toBeGreaterThanOrEqual(3);
       expect(l.trap.length, `day ${l.day}`).toBeGreaterThan(20);
       for (const c of l.checks) {
         expect(c.sentence.split("-------"), `day ${l.day}: ${c.sentence}`).toHaveLength(2);
