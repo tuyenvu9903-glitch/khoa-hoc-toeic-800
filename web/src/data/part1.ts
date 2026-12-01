@@ -82,3 +82,12 @@ export const part1Items: Part1Item[] = [
     ["She's reaching for a folder.", "She's sitting on a shelf.", "She's carrying a stack of folders.", "She's locking a cabinet."], 0,
     "Cô ấy kiễng chân, giơ tay lên với tập hồ sơ trên kệ cao → reaching for a folder. Tay chưa cầm chồng hồ sơ nào nên \"carrying\" sai.", "W"),
 ];
+
+/** Pictures per day in the daily listening of days with a day pack. */
+export const PART1_PER_DAY = 2;
+
+/** The day's Part 1 pictures: a fixed pair per day, cycling through the bank (days 1–6 see all 12). */
+export function part1ForDay(day: number): Part1Item[] {
+  const start = ((Math.max(1, day) - 1) * PART1_PER_DAY) % part1Items.length;
+  return Array.from({ length: PART1_PER_DAY }, (_, i) => part1Items[(start + i) % part1Items.length]!);
+}

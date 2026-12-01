@@ -1,6 +1,7 @@
 // The guided daily session: the day's steps in order, with real completion state.
 import { missionLink, planForDay } from "../data/dailyPlan";
 import { packByDay } from "../data/dayPacks";
+import { part1ForDay } from "../data/part1";
 import { PART5_SKILLS } from "../data/reading";
 import { dayTestPassed, isKindDone, requiredKinds, wordsForDay, type MissionKindTracked } from "../domain/progress";
 import { isDue } from "../domain/srs";
@@ -42,7 +43,7 @@ export function buildJourney(state: AppState, day = state.progress.day): Journey
     vocab: `${learned}/${words.length} từ mới · Test: ${dayTestPassed(state.progress, day) ? "đạt" : state.dayTests[String(day)] !== undefined ? `chưa đạt (${state.dayTests[String(day)]}%)` : "chưa làm"}${due > 0 ? ` · ${due} từ cần ôn` : ""}`,
     grammar: pack ? `${pack.part5.length} câu Part 5 · ${skill}` : `Part 5 · ${skill}`,
     listening: pack
-      ? `${pack.part2.length} câu Part 2${pack.talk ? ` + 1 ${pack.talk.part === "3" ? "hội thoại" : "bài nói"}` : ""}`
+      ? `${part1ForDay(day).length} tranh Part 1 + ${pack.part2.length} câu Part 2${pack.talk ? ` + 1 ${pack.talk.part === "3" ? "hội thoại" : "bài nói"}` : ""}`
       : `Part ${plan.listeningPart}`,
     reading: pack ? `${pack.part7.title} · ${pack.part7.questions.length} câu hỏi` : `Part ${plan.readingPart}`,
     mini_test: "Làm theo giao diện thi thật",

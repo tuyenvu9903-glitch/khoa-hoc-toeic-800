@@ -9,7 +9,7 @@ import {
   type ScriptSpeaker,
 } from "../data/listening";
 import { packByDay } from "../data/dayPacks";
-import { part1Items, type Part1Item } from "../data/part1";
+import { part1ForDay, part1Items, type Part1Item } from "../data/part1";
 import { Part1Picture } from "../components/Part1Scene";
 import { shuffle, shuffleOptions } from "../domain/learn";
 import { firstListeningDay, listeningUnlocked } from "../domain/progress";
@@ -489,12 +489,27 @@ function ModeCard({
   );
 }
 
-/** Today's listening: the day pack's Part 2 items, then its conversation or talk if it has one. */
+/** Today's listening: two Part 1 pictures, the day pack's Part 2 items, then its conversation or talk if it has one. */
 function TodaySession({ day, rate, onDone, onExit }: { day: number; rate: number; onDone: (r: Result) => void; onExit: () => void }) {
   const pack = packByDay.get(day)!;
-  const [stage, setStage] = useState<"p2" | "talk">("p2");
-  const [first, setFirst] = useState<Result | null>(null);
+  const pictures = useMemo(() => part1ForDay(day), [day]);
+  const [stage, setStage] = useState<"p1" | "p2" | "talk">("p1");
+  const [sofar, setSofar] = useState<Result>({ correct: 0, total: 0 });
   const talk = useMemo(() => (pack.talk ? [pack.talk] : []), [pack]);
+  const add = (r: Result): Result => ({ correct: sofar.correct + r.correct, total: sofar.total + r.total });
+  if (stage === "p1") {
+    return (
+      <Part1Session
+        items={pictures}
+        rate={rate}
+        onExit={onExit}
+        onDone={(r) => {
+          setSofar(add(r));
+          setStage("p2");
+        }}
+      />
+    );
+  }
   if (stage === "p2") {
     return (
       <Part2Session
@@ -502,24 +517,16 @@ function TodaySession({ day, rate, onDone, onExit }: { day: number; rate: number
         rate={rate}
         onExit={onExit}
         onDone={(r) => {
-          if (talk.length === 0) onDone(r);
+          if (talk.length === 0) onDone(add(r));
           else {
-            setFirst(r);
+            setSofar(add(r));
             setStage("talk");
           }
         }}
       />
     );
   }
-  return (
-    <SetSession
-      part={pack.talk!.part}
-      sets={talk}
-      rate={rate}
-      onExit={onExit}
-      onDone={(r) => onDone({ correct: r.correct + (first?.correct ?? 0), total: r.total + (first?.total ?? 0) })}
-    />
-  );
+  return <SetSession part={pack.talk!.part} sets={talk} rate={rate} onExit={onExit} onDone={(r) => onDone(add(r))} />;
 }
 
 export function ListeningPage() {
@@ -590,7 +597,7 @@ export function ListeningPage() {
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Bài nghe hôm nay · Ngày {day}</p>
               <h2 className="mt-1 text-lg font-bold text-slate-900">{pack.theme}</h2>
               <p className="mt-1 text-sm text-slate-600">
-                {pack.part2.length} câu Part 2{pack.talk ? ` + 1 ${pack.talk.part === "3" ? "hội thoại Part 3" : "bài nói Part 4"}` : ""}, dùng từ vựng của hôm nay.
+                {part1ForDay(day).length} tranh Part 1 + {pack.part2.length} câu Part 2{pack.talk ? ` + 1 ${pack.talk.part === "3" ? "hội thoại Part 3" : "bài nói Part 4"}` : ""}, dùng từ vựng của hôm nay.
               </p>
               <button
                 onClick={() => {

@@ -60,3 +60,14 @@ describe("plan", () => {
     for (const d of p1) expect(missionLink("listening", d)).toBe("/listening?part=1");
   });
 });
+
+import { part1ForDay } from "./part1";
+
+describe("daily Part 1 pictures", () => {
+  it("gives each day two pictures and covers the whole bank over days 1-6", () => {
+    expect(part1ForDay(1)).toHaveLength(2);
+    const seen = new Set([1, 2, 3, 4, 5, 6].flatMap((d) => part1ForDay(d).map((i) => i.id)));
+    expect(seen.size).toBe(part1Items.length);
+    expect(part1ForDay(7)).toEqual(part1ForDay(1));
+  });
+});

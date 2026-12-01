@@ -163,7 +163,7 @@ export function DashboardPage({ profile }: { profile: Profile }) {
             ))}
           </ol>
           <details className="mt-4 rounded-xl bg-slate-50 p-4 text-sm">
-            <summary className="cursor-pointer font-medium text-slate-700">📘 3 ý chính hôm nay</summary>
+            <summary className="cursor-pointer font-medium text-slate-700">📘 {plan.lesson.length} ý chính hôm nay</summary>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-700">
               {plan.lesson.map((l, i) => <li key={i}>{l}</li>)}
             </ul>

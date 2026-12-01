@@ -94,7 +94,7 @@ export function TodayPage() {
       </ol>
 
       <details className="card p-5">
-        <summary className="cursor-pointer font-semibold">📘 3 ý chính cần nhớ hôm nay</summary>
+        <summary className="cursor-pointer font-semibold">📘 {plan.lesson.length} ý chính cần nhớ hôm nay</summary>
         <ul className="mt-3 space-y-2 text-sm text-slate-700">
           {plan.lesson.map((l, i) => (
             <li key={i} className="flex gap-2">
