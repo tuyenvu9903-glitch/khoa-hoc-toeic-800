@@ -14,8 +14,9 @@ describe("grammar lessons", () => {
 
   it("has rules, examples, a trap and three well-formed checks", () => {
     for (const l of grammarLessons) {
-      expect(l.points.length, `day ${l.day}`).toBeGreaterThanOrEqual(2);
-      expect(l.examples.length, `day ${l.day}`).toBeGreaterThanOrEqual(2);
+      expect(l.points.length + (l.steps?.length ?? 0), `day ${l.day}`).toBeGreaterThanOrEqual(2);
+      expect(l.examples.length + (l.tips?.length ?? 0), `day ${l.day}`).toBeGreaterThanOrEqual(2);
+      if (l.day <= 14) expect(l.tips?.length, `day ${l.day} tips`).toBeGreaterThanOrEqual(3);
       expect(l.trap.length, `day ${l.day}`).toBeGreaterThan(20);
       for (const c of l.checks) {
         expect(c.sentence.split("-------"), `day ${l.day}: ${c.sentence}`).toHaveLength(2);

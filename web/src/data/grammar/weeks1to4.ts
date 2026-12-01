@@ -1,20 +1,40 @@
-import { lesson, type GrammarLesson } from "./types";
+import { lesson, richLesson, type GrammarLesson } from "./types";
 
 export const weeks1to4: GrammarLesson[] = [
   // ---------------------------------------------------------------- Week 1
-  lesson(1, "wordform", "Nhận diện 4 loại từ qua đuôi từ", [
-    "Danh từ (N) thường có đuôi: -tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or (người), -ee.",
-    "Tính từ (Adj) thường có đuôi: -ive, -ful, -less, -able/-ible, -al, -ous, -ic, -ent/-ant.",
-    "Trạng từ (Adv) thường là tính từ + -ly: quick → quickly, careful → carefully.",
-    "Động từ (V) hay có đuôi: -ize, -ify, -en, -ate (organize, simplify, widen, create).",
-  ], [
-    ["The manager approved the proposal.", "Quản lý đã phê duyệt đề xuất. (approve = V, approval = N)"],
-    ["Ms. Lin is a very careful driver.", "Cô Lin là người lái xe rất cẩn thận. (careful = Adj)"],
-  ], "Part 5 hay cho 4 đáp án cùng gốc (decide, decision, decisive, decisively). Đừng dịch cả câu: nhìn vị trí chỗ trống trước, rồi chọn loại từ phù hợp.", [
-    ["We are waiting for the board's final ------- on the budget.", ["decision", "decide", "decisive", "decisively"], "Sau tính từ final và sở hữu cách board's cần danh từ → decision."],
-    ["The new printer is much more ------- than the old one.", ["reliable", "rely", "reliably", "reliance"], "Sau more và trước than, đứng sau to be (is) → tính từ reliable."],
-    ["Please read the safety instructions -------.", ["carefully", "careful", "care", "carefulness"], "Bổ nghĩa cho động từ read → trạng từ carefully."],
-  ]),
+  richLesson({
+    day: 1,
+    skill: "wordform",
+    title: "Nhận diện loại từ: danh từ, động từ, tính từ, trạng từ",
+    intro: [
+      "Trong tiếng Anh, một từ gốc thường có nhiều \"anh em\" chỉ khác nhau ở **phần đuôi**. Ví dụ từ gốc **decide** (quyết định) có 4 dạng: **decide** – **decision** – **decisive** – **decisively**. Nghĩa na ná nhau, nhưng mỗi dạng đứng ở một **vị trí khác nhau** trong câu.",
+      "Part 5 rất hay cho 4 đáp án là 4 anh em như vậy. Bạn **không cần dịch cả câu**: chỉ cần biết chỗ trống cần loại từ nào, rồi nhìn đuôi để chọn.",
+    ],
+    table: [
+      ["Loại từ", "Dùng để", "Đuôi hay gặp", "Ví dụ"],
+      ["Danh từ", "gọi tên người, vật, sự việc", "-tion, -sion, -ment, -ness, -ity, -ance; người: -er, -or, -ee", "decision (sự quyết định), payment (khoản thanh toán), manager (người quản lý)"],
+      ["Động từ", "chỉ hành động", "-ize, -ify, -ate, -en", "organize (tổ chức), simplify (đơn giản hóa), widen (mở rộng)"],
+      ["Tính từ", "mô tả người/vật đó thế nào", "-ive, -ful, -able, -al, -ous", "decisive (quả quyết), careful (cẩn thận), reliable (đáng tin)"],
+      ["Trạng từ", "mô tả hành động diễn ra thế nào", "tính từ + -ly", "carefully (một cách cẩn thận), quickly (nhanh chóng)"],
+    ],
+    steps: [
+      "Nhìn 4 đáp án. Nếu chúng cùng gốc, chỉ khác đuôi → đây là câu hỏi loại từ.",
+      "Nhìn từ đứng ngay TRƯỚC và ngay SAU chỗ trống.",
+      "Sau the / a / your / their / tính từ → cần **danh từ**. Đứng trước một danh từ để mô tả nó → cần **tính từ**. Mô tả một hành động diễn ra thế nào → cần **trạng từ**.",
+      "Chọn đáp án có đuôi đúng loại từ đó.",
+    ],
+    examples: [
+      { en: "We are waiting for the board's final **decision**.", vi: "Chúng tôi đang chờ quyết định cuối cùng của hội đồng.", why: "Ngay trước là final (tính từ). Sau tính từ phải là danh từ → decision (đuôi -sion)." },
+      { en: "Ms. Lin is a very **careful** driver.", vi: "Cô Lin là người lái xe rất cẩn thận.", why: "Đứng trước danh từ driver để nói người lái xe thế nào → tính từ careful (đuôi -ful)." },
+      { en: "Please drive **carefully** in the parking lot.", vi: "Vui lòng lái xe cẩn thận trong bãi đỗ.", why: "Nói hành động drive diễn ra thế nào → trạng từ carefully (đuôi -ly)." },
+    ],
+    trap: "4 đáp án đều mang nghĩa \"quyết định\" hay \"cẩn thận\", nên dịch nghĩa không giúp được gì. Chỉ vị trí trong câu mới cho biết đáp án đúng.",
+    checks: [
+      ["We are waiting for the board's final ------- on the budget.", ["decision", "decide", "decisive", "decisively"], "Trước chỗ trống là final (tính từ) → cần danh từ → decision."],
+      ["The new printer is much more ------- than the old one.", ["reliable", "rely", "reliably", "reliance"], "Sau is (to be) và more, dùng để mô tả cái máy in thế nào → tính từ reliable."],
+      ["Please read the safety instructions -------.", ["carefully", "careful", "care", "carefulness"], "Mô tả hành động read diễn ra thế nào → trạng từ carefully."],
+    ],
+  }),
   lesson(2, "wordform", "Vị trí của danh từ", [
     "Danh từ đứng sau: mạo từ (a/an/the), tính từ sở hữu (my, your, their, its), sở hữu cách ('s), từ chỉ lượng (some, many, several, each).",
     "Danh từ đứng sau tính từ: a successful launch, the annual meeting.",

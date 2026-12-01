@@ -9,6 +9,17 @@ import { CoachReaction } from "./Voice";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 
+/** Text with **double stars** shown as highlighted bold. */
+function Rich({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+        i % 2 === 1 ? <strong key={i} className="rounded bg-amber-100 px-0.5 font-bold text-slate-900">{part}</strong> : <span key={i}>{part}</span>,
+      )}
+    </>
+  );
+}
+
 /** A day's grammar lesson: rules, examples, the TOEIC trap, then three quick-check questions. */
 export function GrammarLessonView({
   lesson,
@@ -61,29 +72,177 @@ export function GrammarLessonView({
         <p className="text-xs font-medium uppercase tracking-wide text-brand-700">📘 Ngữ pháp hôm nay{skill ? ` · ${skill}` : ""}</p>
         <h2 className="mt-1 text-xl font-extrabold text-slate-900">{lesson.title}</h2>
 
-        <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-slate-800">
-          {lesson.points.map((p, i) => (
-            <li key={i} className="flex gap-2">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-800">{i + 1}</span>
-              <span>{p}</span>
-            </li>
-          ))}
-        </ul>
-
-        <h3 className="mt-6 text-sm font-semibold text-slate-500">Ví dụ</h3>
-        <ul className="mt-2 space-y-2">
-          {lesson.examples.map((e, i) => (
-            <li key={i} className="rounded-xl bg-p-blue px-4 py-2.5">
-              <p className="font-medium text-slate-900">{e.en}</p>
-              <p className="text-sm text-slate-600">{e.vi}</p>
-            </li>
-          ))}
-        </ul>
+        {lesson.headline && (
+          <p className="mt-4 rounded-xl bg-brand-50 px-4 py-3 text-[15px] leading-relaxed text-slate-900 ring-1 ring-brand-200">
+            <span className="font-bold text-brand-800">⚡ Mẹo chính: </span>
+            <Rich text={lesson.headline} />
+          </p>
+        )}
+        {lesson.tips && (
+          <ol className="mt-4 space-y-2">
+            {lesson.tips.map((tip, i) => (
+              <li key={i} className="rounded-xl border border-slate-200 px-4 py-3">
+                <div className="grid gap-1 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-3">
+                  <p className="text-[15px] text-slate-800">
+                    <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-slate-400">Thấy</span>
+                    <Rich text={tip.see} />
+                  </p>
+                  <span className="hidden text-lg text-brand-600 sm:block" aria-hidden>→</span>
+                  <p className="text-[15px] text-slate-900">
+                    <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-brand-700">Chọn</span>
+                    <Rich text={tip.pick} />
+                  </p>
+                </div>
+                {tip.ex && <p className="mt-1.5 text-sm text-slate-600">Ví dụ: <Rich text={tip.ex} /></p>}
+              </li>
+            ))}
+          </ol>
+        )}
 
         <p className="mt-5 rounded-xl bg-p-cream px-4 py-3 text-sm text-amber-950">
           <span className="font-semibold">⚠️ Bẫy TOEIC: </span>
           {lesson.trap}
         </p>
+        {lesson.tips ? (
+          <details className="mt-5 rounded-xl border border-slate-200 px-4 py-3">
+            <summary className="cursor-pointer text-sm font-semibold text-slate-600">📖 Giải thích thêm (không bắt buộc)</summary>
+        {lesson.intro && (
+          <section className="mt-5">
+            <h3 className="text-sm font-bold text-slate-900">💡 Hiểu nhanh</h3>
+            <div className="mt-2 space-y-2 text-[15px] leading-relaxed text-slate-800">
+              {lesson.intro.map((p, i) => (
+                <p key={i}><Rich text={p} /></p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {lesson.table && (
+          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[32rem] text-left text-sm">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>{lesson.table[0]!.map((h, i) => <th key={i} className="px-3 py-2 font-semibold">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {lesson.table.slice(1).map((row, r) => (
+                  <tr key={r} className="border-t border-slate-100 align-top">
+                    {row.map((c, i) => (
+                      <td key={i} className={`px-3 py-2 ${i === 0 ? "whitespace-nowrap font-semibold text-slate-900" : "text-slate-700"}`}><Rich text={c} /></td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {lesson.steps && (
+          <section className="mt-5 rounded-xl bg-p-mint px-4 py-3">
+            <h3 className="text-sm font-bold text-slate-900">🧭 Cách làm câu Part 5</h3>
+            <ol className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-slate-800">
+              {lesson.steps.map((p, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="shrink-0 font-semibold text-brand-800">Bước {i + 1}.</span>
+                  <span><Rich text={p} /></span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {lesson.points.length > 0 && (
+          <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-slate-800">
+            {lesson.points.map((p, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-800">{i + 1}</span>
+                <span><Rich text={p} /></span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <h3 className="mt-6 text-sm font-bold text-slate-900">✍️ Ví dụ</h3>
+        <ul className="mt-2 space-y-2">
+          {lesson.examples.map((e, i) => (
+            <li key={i} className="rounded-xl bg-p-blue px-4 py-2.5">
+              <p className="font-medium text-slate-900"><Rich text={e.en} /></p>
+              <p className="text-sm text-slate-600">{e.vi}</p>
+              {e.why && <p className="mt-1 text-sm text-brand-800">→ {e.why}</p>}
+            </li>
+          ))}
+        </ul>
+
+          </details>
+        ) : (
+          <>
+        {lesson.intro && (
+          <section className="mt-5">
+            <h3 className="text-sm font-bold text-slate-900">💡 Hiểu nhanh</h3>
+            <div className="mt-2 space-y-2 text-[15px] leading-relaxed text-slate-800">
+              {lesson.intro.map((p, i) => (
+                <p key={i}><Rich text={p} /></p>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {lesson.table && (
+          <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full min-w-[32rem] text-left text-sm">
+              <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>{lesson.table[0]!.map((h, i) => <th key={i} className="px-3 py-2 font-semibold">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {lesson.table.slice(1).map((row, r) => (
+                  <tr key={r} className="border-t border-slate-100 align-top">
+                    {row.map((c, i) => (
+                      <td key={i} className={`px-3 py-2 ${i === 0 ? "whitespace-nowrap font-semibold text-slate-900" : "text-slate-700"}`}><Rich text={c} /></td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {lesson.steps && (
+          <section className="mt-5 rounded-xl bg-p-mint px-4 py-3">
+            <h3 className="text-sm font-bold text-slate-900">🧭 Cách làm câu Part 5</h3>
+            <ol className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-slate-800">
+              {lesson.steps.map((p, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="shrink-0 font-semibold text-brand-800">Bước {i + 1}.</span>
+                  <span><Rich text={p} /></span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {lesson.points.length > 0 && (
+          <ul className="mt-4 space-y-2 text-[15px] leading-relaxed text-slate-800">
+            {lesson.points.map((p, i) => (
+              <li key={i} className="flex gap-2">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-800">{i + 1}</span>
+                <span><Rich text={p} /></span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <h3 className="mt-6 text-sm font-bold text-slate-900">✍️ Ví dụ</h3>
+        <ul className="mt-2 space-y-2">
+          {lesson.examples.map((e, i) => (
+            <li key={i} className="rounded-xl bg-p-blue px-4 py-2.5">
+              <p className="font-medium text-slate-900"><Rich text={e.en} /></p>
+              <p className="text-sm text-slate-600">{e.vi}</p>
+              {e.why && <p className="mt-1 text-sm text-brand-800">→ {e.why}</p>}
+            </li>
+          ))}
+        </ul>
+
+          </>
+        )}
       </article>
 
       <section className="card mt-5 p-6 sm:p-8" aria-labelledby="quick-check">

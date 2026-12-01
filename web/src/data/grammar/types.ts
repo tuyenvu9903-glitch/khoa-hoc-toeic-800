@@ -10,14 +10,30 @@ export type GrammarCheck = {
   explainVi: string;
 };
 
+/** Example sentence. Wrap the word to notice in **double stars**; `why` explains it step by step. */
+export type GrammarExample = { en: string; vi: string; why?: string };
+
+/** A pattern-spotting trick: what you see around the blank → what to choose. */
+export type GrammarTip = { see: string; pick: string; ex?: string };
+
 export type GrammarLesson = {
   day: number;
   /** The Part 5 skill this lesson belongs to (same as the day's plan.grammar). */
   skill: string;
   title: string;
-  /** Rules in Vietnamese, short. A line may hold a pattern such as "S + have/has + V3". */
+  /** The one trick to remember (shown first). **double stars** = bold. */
+  headline?: string;
+  /** "Mẹo": when you SEE this around the blank, PICK that; `ex` is a short example. */
+  tips?: GrammarTip[];
+  /** "Hiểu nhanh": what the point is, in plain Vietnamese, for a beginner. **double stars** = bold. */
+  intro?: string[];
+  /** An optional summary table (first row is the header). */
+  table?: string[][];
+  /** "Cách làm câu Part 5": the steps to follow in the test. */
+  steps?: string[];
+  /** "Ghi nhớ": short rules. A line may hold a pattern such as "S + have/has + V3". */
   points: string[];
-  examples: { en: string; vi: string }[];
+  examples: GrammarExample[];
   /** The trap TOEIC sets with this point. */
   trap: string;
   checks: [GrammarCheck, GrammarCheck, GrammarCheck];
@@ -42,4 +58,14 @@ export const lesson = (
   examples: examples.map(([en, vi]) => ({ en, vi })),
   trap,
   checks: checks.map(([sentence, options, explainVi]) => ({ sentence, options, answer: 0, explainVi })) as GrammarLesson["checks"],
+});
+
+/** A lesson written in the beginner-friendly format: plain explanation, table, steps, examples with reasons. */
+export const richLesson = (
+  l: Omit<GrammarLesson, "skill" | "checks" | "points"> & { skill: string; points?: string[]; checks: [CheckRow, CheckRow, CheckRow] },
+): GrammarLesson => ({
+  ...l,
+  skill: `R.P5.${l.skill}`,
+  points: l.points ?? [],
+  checks: l.checks.map(([sentence, options, explainVi]) => ({ sentence, options, answer: 0, explainVi })) as GrammarLesson["checks"],
 });
