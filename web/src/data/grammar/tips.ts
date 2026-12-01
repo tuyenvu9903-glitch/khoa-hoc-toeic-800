@@ -9,18 +9,19 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
   1: {
     headline: "4 đáp án cùng gốc, chỉ khác đuôi → **KHÔNG dịch**. Chỉ nhìn từ đứng ngay trước và ngay sau chỗ trống.",
     tips: t(
-      ["the / a / your / their / its + ___", "**Danh từ** (đuôi -tion, -ment, -ness, -ity, -ance)", "the **decision**, their **payment**"],
-      ["___ + danh từ", "**Tính từ** (đuôi -ive, -ful, -able, -al, -ous)", "a **careful** driver"],
+      ["the / a / your / their / its + ___ (sau chỗ trống chưa có danh từ nào)", "**Danh từ** (đuôi -tion, -ment, -ness, -ity, -ance)", "the **decision**, their **payment**"],
+      ["___ + danh từ (chỗ trống đứng ngay trước một danh từ)", "**Tính từ** (đuôi -ive, -ful, -able, -al, -ous)", "a **careful** driver, the **annual** report"],
       ["is / are / was / be + ___ (rồi hết câu, hoặc + than)", "**Tính từ**", "The printer is **reliable**."],
       ["Câu đã đủ ý (có người làm, việc làm, cái bị làm) mà vẫn còn chỗ trống", "**Trạng từ** (đuôi -ly)", "Read the manual **carefully**."],
     ),
   },
   2: {
-    headline: "Sau the / a / your / their / sở hữu cách 's → **luôn là danh từ**, kể cả khi dịch ra nghe giống động từ.",
+    headline: "Cụm danh từ: **the / a / your / their + (trạng từ) + (tính từ) + DANH TỪ chính**. Tìm **danh từ chính** (đứng cuối cụm), đừng chỉ nhìn từ đứng liền sau the/a.",
     tips: t(
       ["the ___ of", "**Danh từ**", "the **opening** of the store"],
-      ["your / their / its / Ms. Kim's + ___", "**Danh từ**", "your **participation**"],
-      ["a / the + tính từ + ___", "**Danh từ**", "a successful **launch**"],
+      ["your / their / its / Ms. Kim's + ___ (sau chỗ trống chưa có danh từ)", "**Danh từ**, kể cả khi dịch nghe giống động từ", "your **participation**"],
+      ["a / the + (trạng từ) + tính từ + ___", "**Danh từ**", "a successful **launch**, the recently renovated **office**"],
+      ["their / the + ___ + danh từ (đã có danh từ chính phía sau)", "**Tính từ** (hoặc danh từ bổ nghĩa), chưa phải danh từ chính", "their annual **financial** report"],
       ["several / many / each / some + ___", "**Danh từ** (several/many → thêm -s)", "several **applicants**"],
     ),
   },
@@ -76,7 +77,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     tips: t(
       ["avoid, consider, enjoy, finish, mind, suggest, recommend, postpone, keep + ___", "**V-ing**", "avoid **parking** here"],
       ["agree, decide, plan, hope, expect, want, offer, refuse, promise, need + ___", "**to V**", "decided **to postpone**"],
-      ["suggest / recommend + ___", "**V-ing** (không bao giờ to V)", "suggested **moving** the meeting"],
+      ["suggest / recommend + ___ (chưa có tân ngữ)", "**V-ing** (không dùng suggest to V; recommend + người + to V vẫn có)", "suggested **moving** the meeting"],
       ["Không nhớ? Động từ nói về ý định, kế hoạch, lời hứa cho tương lai", "Thường là **to V**", "plan **to open** a store"],
     ),
   },
@@ -140,12 +141,12 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   15: {
-    headline: "Sau when / before / after / as soon as / until / once / if → dùng **HIỆN TẠI**, kể cả khi nói về tương lai.",
+    headline: "Trong mệnh đề chỉ **thời gian / điều kiện** (when = khi, before, after, as soon as, until, once, if = nếu) → dùng **HIỆN TẠI**, kể cả khi nói về tương lai.",
     tips: t(
       ["as soon as / when / before / after / until + người/vật + ___", "**Hiện tại**: V, V-s hoặc is + V3", "as soon as the order **arrives**"],
       ["if + người/vật + ___ (điều kiện có thể xảy ra)", "**Hiện tại**", "If the weather **is** good, …"],
       ["Vế còn lại của câu (không có when/if)", "**will + V**", "we **will call** you"],
-      ["Đáp án \"will + V\" ngay sau when / as soon as / before", "**Loại ngay**, đây là bẫy", "as soon as it will arrive ✗"],
+      ["Đáp án \"will + V\" ngay sau when / as soon as / before / if (nghĩa \"khi\", \"nếu\")", "Thường là **bẫy**: dùng hiện tại. Ngoại lệ: when/if mở mệnh đề danh từ (biết/hỏi \"khi nào\", \"liệu có\")", "as soon as it will arrive ✗ · nhưng: I wonder if it **will** rain ✓"],
     ),
   },
   16: {
@@ -167,7 +168,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   18: {
-    headline: "Bị động luôn là **be + V3**. Chỉ cần chia **be** theo dấu hiệu thời gian.",
+    headline: "Bị động thường là **be + V3** (còn có *get + V3*, ít gặp hơn). Chỉ cần chia **be** theo dấu hiệu thời gian.",
     tips: t(
       ["now / currently / at the moment + bị động", "**is / are being + V3**", "is **being repaired**"],
       ["have / has / had + ___ + V3", "**been**", "has **been** shipped"],
@@ -187,7 +188,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   20: {
-    headline: "Chỉ **A and B** chắc chắn số nhiều. **or / nor** → chia theo danh từ **gần nhất**. **as well as / along with** → chia theo danh từ **đầu**.",
+    headline: "**A and B** (nối bằng and) → thường số nhiều, trừ khi đi sau each / every. **or / nor** → chia theo danh từ **gần nhất**. **as well as / along with** → chia theo danh từ **đầu**.",
     tips: t(
       ["A and B + ___", "**Số nhiều**: are / have / V", "The report and the budget **are** ready."],
       ["Either A or B / Neither A nor B + ___", "Chia theo **B**", "Neither the staff nor the manager **was** told."],
@@ -215,11 +216,11 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   23: {
-    headline: "Sau chỗ trống **CÓ danh từ** (cái bị làm) → **chủ động**. **KHÔNG có** → **bị động**.",
+    headline: "Sau chỗ trống **CÓ danh từ** (cái bị làm) → **chủ động**. **KHÔNG có danh từ** → thường là **bị động**, trừ **nội động từ** (arrive, occur, rise…) chỉ có dạng chủ động.",
     tips: t(
       ["___ + the / a + danh từ", "**Chủ động**", "The team **launched** a campaign."],
       ["___ + by / giới từ / trạng từ / dấu chấm", "**Bị động**: be + V3", "The rules **were explained** on Monday."],
-      ["Chủ ngữ là vật (report, rule, order…) + ___", "Gần như luôn **bị động**", "The order **was shipped**."],
+      ["Chủ ngữ là vật (report, rule, order…) + ___ + by / giới từ / hết câu", "**Bị động** nếu động từ cần tân ngữ (ship, send, approve); **chủ động** nếu là nội động từ (arrive, rise, begin)", "The order **was shipped**. · The shipment **arrived**."],
       ["Chủ ngữ là người + ___ + danh từ", "**Chủ động**", "Ms. Kim **updated** the schedule."],
     ),
   },

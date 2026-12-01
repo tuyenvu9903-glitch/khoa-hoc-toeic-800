@@ -56,6 +56,29 @@ describe("Part 6 bank", () => {
   });
 });
 
+describe("Part 6 originality", () => {
+  const words = (t: string) => t.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+  const shingles = (t: string) => {
+    const w = words(t);
+    return new Set(Array.from({ length: Math.max(0, w.length - 5) }, (_, i) => w.slice(i, i + 6).join(" ")));
+  };
+
+  it("has no two passages that share long runs of words (no near-copies)", () => {
+    const grams = part6Sets.map((s) => shingles(s.passage));
+    for (let a = 0; a < part6Sets.length; a++) {
+      for (let b = a + 1; b < part6Sets.length; b++) {
+        const shared = [...grams[a]!].filter((g) => grams[b]!.has(g)).length;
+        expect(shared, `${part6Sets[a]!.id} vs ${part6Sets[b]!.id}`).toBeLessThanOrEqual(2);
+      }
+    }
+  });
+
+  it("never offers the same sentence as the right insert in two passages", () => {
+    const right = part6Sets.flatMap((s) => s.questions.filter((q) => q.skill === "R.P6.insert").map((q) => q.options[q.answer]));
+    expect(new Set(right).size).toBe(right.length);
+  });
+});
+
 describe("plan", () => {
   it("schedules Part 6 in week 4 and links Part 1/6 days to their practice", () => {
     const p6 = dailyPlan.filter((d) => d.readingPart === "6");

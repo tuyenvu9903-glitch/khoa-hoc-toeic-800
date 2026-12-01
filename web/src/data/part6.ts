@@ -115,8 +115,8 @@ Sign up before March 31 and receive your first month at half price. This offer i
         "Cụm cố định in advance = trước, đặt trước. \"in front\" là phía trước (vị trí)."),
       q6("insert", [
         "Our downtown office will be closed next month.",
-        "We are currently hiring experienced chefs.",
-        "Please return the borrowed equipment by Friday.",
+        "We are currently hiring experienced chefs for our downtown kitchen.",
+        "Please return the borrowed equipment to the front desk by Friday.",
         "Each room is equipped with a large screen and a whiteboard.",
       ], 3,
         "Câu trước nói về phòng họp → câu mô tả thiết bị trong phòng họp nối tiếp tự nhiên. Các câu khác lạc đề."),
@@ -175,8 +175,8 @@ A training session on ExpenseNow will be held on Thursday at 3 P.M. in Room 204.
       q6("insert", [
         "Room 204 is currently being used as a storage area.",
         "Attendance is strongly recommended for anyone who travels for work.",
-        "Paper receipts should be mailed to the head office.",
-        "The sales conference has been moved to Friday.",
+        "Paper receipts should be mailed to the head office within ten days.",
+        "The sales conference for regional managers has been moved to Friday.",
       ], 1,
         "Sau thông tin về buổi hướng dẫn, câu khuyến khích ai nên tham dự là hợp mạch. (A) và (C) mâu thuẫn với đoạn văn."),
       q6("vocab", ["possible", "capable", "eligible", "available"], 3,
@@ -199,9 +199,9 @@ Residents who would like to suggest locations for future stations can do so on t
         "by + mốc thời gian = chậm nhất vào lúc đó. \"open until\" sai vì mở cửa là việc xảy ra một lần; since dùng cho mốc trong quá khứ."),
       q6("insert", [
         "The remaining stations will be added gradually over the next two years.",
-        "The bus service was canceled last year.",
-        "Rental cars can be picked up at the airport.",
-        "Ms. Lee thanked her family for their support.",
+        "The bus service between the two towns was canceled last year due to low demand.",
+        "Rental cars can be picked up at the airport terminal on weekdays.",
+        "Ms. Lee thanked her family and her colleagues for their support.",
       ], 0,
         "Câu trước nói \"the first stations\" mở cuối hè → câu nói phần trạm còn lại sẽ thêm dần là phần tiếp theo tự nhiên. (B) mâu thuẫn vì trạm đặt gần bến xe buýt."),
       q6("grammar", ["which", "what", "where", "when"], 2,
@@ -232,7 +232,7 @@ Brightway Energy Customer Accounts`,
         "Câu thiếu động từ chính, việc đổi lịch diễn ra từ tháng sau → tương lai will allow. Allowing/to allow không làm động từ chính; allowed là quá khứ."),
       q6("insert", [
         "Your payments will continue to be made on the usual date.",
-        "Our office will be closed on public holidays.",
+        "Our office will be closed on all public holidays this year.",
         "Please return the enclosed form with your signature.",
         "We are pleased to welcome you as a new customer.",
       ], 0,
@@ -255,13 +255,13 @@ The drill should last about twenty minutes. Employees may return to their desks 
     questions: [
       q6("grammar", ["through", "between", "along", "across"], 0,
         "Ra khỏi tòa nhà QUA lối thoát hiểm → through. Between cần hai vật; along là dọc theo; across là băng ngang."),
-      q6("grammar", ["reaches", "reach", "reaching", "have reached"], 0,
-        "Chủ ngữ \"everyone\" là số ít → reaches. Reach/have reached dùng cho số nhiều; reaching không phải động từ chính."),
+      q6("grammar", ["reaches", "reaching", "to reach", "are reached"], 0,
+        "Sau \"making sure that\" cần một mệnh đề đủ: chủ ngữ \"everyone\" (số ít) + động từ chia → reaches. Reaching/to reach không phải động từ chia; are reached là bị động và sai số."),
       q6("insert", [
         "They should then report any missing staff to the safety officer.",
-        "The north parking lot will be repainted next month.",
+        "The north parking lot will be repainted next month by an outside company.",
         "Visitors are not allowed in the building after 6:00 P.M.",
-        "The new elevators were installed last year.",
+        "The new elevators in the east wing were installed last year.",
       ], 0,
         "Câu trước nói quản lý phải chắc mọi người tới điểm tập trung → bước tiếp theo là báo ai còn thiếu. Các câu khác không liên quan đến buổi diễn tập."),
       q6("connector", ["once", "unless", "although", "whether"], 0,
@@ -284,14 +284,14 @@ The new shop will be twice the size of the original. {2} It will also have a sma
         "Bổ nghĩa cho động từ \"has grown\" → trạng từ steadily."),
       q6("insert", [
         "This will allow the Ferrers to offer a wider selection of cakes.",
-        "Riverside Mall was built more than forty years ago.",
-        "Prices at the Mill Street shop have been lowered.",
-        "Mr. Ferrer studied business at a local university.",
+        "Riverside Mall was built more than forty years ago by a local developer.",
+        "Prices at the Mill Street shop have been lowered for the summer.",
+        "Mr. Ferrer studied business at a local university before opening the bakery.",
       ], 0,
         "Câu trước nói cửa hàng mới rộng gấp đôi → hệ quả: bày được nhiều loại bánh hơn. Câu sau \"also\" nói thêm về quán cà phê, nên câu chèn phải nói về lợi ích của diện tích."),
       q6("vocab", ["applicants", "investors", "suppliers", "critics"], 0,
         "Tuyển 10 nhân viên → người ứng tuyển (applicants) được khuyến khích nộp đơn trực tiếp."),
-      q6("vocab", ["transition", "warranty", "probation", "vacation"], 0,
+      q6("vocab", ["transition", "warranty", "probation", "delegation"], 0,
         "Cửa hàng cũ vẫn mở trong giai đoạn chuyển tiếp (transition) mở chi nhánh mới."),
     ],
   },
@@ -317,9 +317,9 @@ Human Resources`,
         "\"The interview will be ___ by…\" → bị động will be + V3: conducted."),
       q6("insert", [
         "During this time, you will also have a chance to ask questions about the role.",
-        "Our office is closed on weekends and public holidays.",
-        "We regret to inform you that the position has been filled.",
-        "Your first day of work will be June 2.",
+        "Our office is closed on weekends and public holidays, including May 1.",
+        "We regret to inform you that the position has been filled by another candidate.",
+        "Your first day of work will be June 2 at the main office.",
       ], 0,
         "Câu trước nói buổi phỏng vấn kéo dài 1 giờ → \"During this time…\" nối tự nhiên. (C) mâu thuẫn với lời mời; (D) quá sớm vì chưa nhận việc."),
       q6("connector", ["In addition", "However", "For example", "As a result"], 0,
@@ -346,9 +346,9 @@ Sign up this month and get your first two weeks free. Memberships can be cancele
         "Chủ ngữ \"each one\" số ít → comes with. Các dạng còn lại không hợp với chủ ngữ số ít hoặc không phải động từ chính."),
       q6("insert", [
         "Helmets are available free of charge at every station.",
-        "Our head office has moved to a new building.",
-        "Cars may not be parked in bicycle lanes.",
-        "The city opened its first subway line in 1985.",
+        "Our head office has moved to a new building on Mill Street.",
+        "Cars may not be parked in bicycle lanes at any time.",
+        "The city opened its first subway line in 1985, long before the bike program.",
       ], 0,
         "Đoạn đang liệt kê tiện ích kèm xe → mũ bảo hiểm miễn phí tại mỗi trạm là hợp mạch quảng cáo."),
       q6("vocab", ["today", "yesterday", "recently", "previously"], 0,
@@ -360,29 +360,29 @@ Sign up this month and get your first two weeks free. Memberships can be cancele
     kind: "memo",
     title: "Memo",
     passage: `MEMO
-To: Sales Department
-From: Rita Gómez, Sales Director
-Re: New expense system
+To: All employees
+From: Rita Gómez, Operations Director
+Re: Visitor badges
 
-Beginning June 1, all travel expenses must be submitted through our new online system, ExpensePro. Paper expense reports will no longer {1}.
+Beginning June 1, every visitor to our headquarters must wear a badge at all times. Badges {1} at the front desk when the visitor signs in.
 
-The new system is simple to use. Employees take a photo of each receipt with their phone and upload it directly. {2} Approved expenses will be reimbursed within five business days, {3} the current two weeks.
+Hosts are asked to meet their guests in the lobby {2} sending them upstairs. {3} All badges must be returned to the front desk when the visit ends.
 
-A training session will be held on May 27 in Conference Room B. Attendance is {4} for anyone who travels for work.`,
+A short briefing will be held on May 27 in Conference Room B. Attendance is {4} for all employees who regularly host visitors.`,
     questions: [
-      q6("grammar", ["be accepted", "accept", "accepting", "have accepted"], 0,
-        "Báo cáo giấy KHÔNG ĐƯỢC chấp nhận nữa → bị động will no longer be accepted."),
+      q6("grammar", ["will be issued", "will issue", "issuing", "have issued"], 0,
+        "Huy hiệu được phát (bị động), việc bắt đầu từ 1/6 (tương lai) → will be issued. Will issue/have issued là chủ động; issuing không phải động từ chia."),
+      q6("connector", ["before", "unless", "despite", "while"], 0,
+        "Đón khách ở sảnh TRƯỚC KHI đưa lên lầu → before + V-ing. Unless (trừ khi) và despite (mặc dù) sai nghĩa; while + V-ing nghĩa là làm hai việc cùng lúc, không hợp."),
       q6("insert", [
-        "Managers will then review and approve the claims online.",
-        "Our sales grew by twelve percent last year.",
-        "Please book your flights at least two weeks in advance.",
-        "The finance department has moved to the fourth floor.",
+        "Guests should never be left alone in areas where company records are kept.",
+        "Employees who lose their own badges should contact Human Resources immediately.",
+        "The lobby will be repainted in July while the east entrance is closed.",
+        "Parking permits are available at the front desk during business hours.",
       ], 0,
-        "Quy trình: nhân viên tải hóa đơn lên → quản lý duyệt trực tuyến → câu sau nói khoản đã duyệt được hoàn tiền. Câu chèn phải là bước duyệt."),
-      q6("connector", ["compared with", "because of", "in spite of", "according to"], 0,
-        "So sánh 5 ngày làm việc với 2 tuần hiện nay → compared with. Các giới từ khác sai nghĩa."),
-      q6("vocab", ["mandatory", "optional", "occasional", "temporary"], 0,
-        "Buổi đào tạo BẮT BUỘC với ai đi công tác → mandatory. Optional là không bắt buộc."),
+        "Đoạn đang nói về trách nhiệm của người tiếp khách (host) → quy định không để khách một mình là hợp mạch. (B) nói về huy hiệu của nhân viên, không phải của khách; (C) và (D) lạc đề."),
+      q6("vocab", ["required", "reluctant", "comparable", "apparent"], 0,
+        "Buổi hướng dẫn BẮT BUỘC với người thường tiếp khách → Attendance is required for…. Các tính từ còn lại không đi với attendance."),
     ],
   },
 ];

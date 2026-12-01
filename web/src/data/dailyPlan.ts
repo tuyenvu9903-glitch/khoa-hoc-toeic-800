@@ -30,32 +30,32 @@ const rows: Row[] = [
     "Đề Listening & Reading: 200 câu, 120 phút. Nghe 100 câu (Part 1–4, 45 phút), Đọc 100 câu (Part 5–7, 75 phút).",
     "Mục tiêu 800 ≈ Nghe 420 + Đọc 380: cần đúng khoảng 85/100 câu nghe và 78/100 câu đọc.",
     "Part 5 (30 câu): mỗi câu chỉ nên mất 20–30 giây. Đọc đáp án trước để biết câu hỏi về từ loại, thì hay từ vựng.",
-    "Part 1 (6 câu, tranh): nhìn tranh trước khi nghe, đoán người đang làm gì, vật ở đâu. Tranh không có người thì loại ngay câu có \"is being + V3\" hay nhắc tới người.",
+    "Part 1 (6 câu, tranh): nhìn tranh trước khi nghe, đoán người đang làm gì, vật ở đâu. Nếu ảnh không có người, câu nói về việc một người đang làm gì thường sai. Với \"is/are being + V3\" (đang được làm), hãy đối chiếu với những gì ảnh thực sự cho thấy trước khi loại.",
   ], "workplace", G("wordform"), "2", "5"],
   ["Từ loại: danh – tính – trạng", [
     "Đuôi danh từ: -tion, -ment, -ness, -ity, -ance. Tính từ: -ive, -ful, -able, -al, -ous. Trạng từ: thường là tính từ + -ly.",
-    "Vị trí: sau a/the/tính từ sở hữu → danh từ; trước danh từ hoặc sau to be → tính từ; bổ nghĩa động từ → trạng từ.",
-    "Part 2: nghe kỹ TỪ ĐẦU câu hỏi (Who/What/Where…). Bỏ qua đáp án lặp lại từ trong câu hỏi, vì đó thường là bẫy.",
+    "Vị trí: a/the/tính từ sở hữu + (trạng từ) + (tính từ) + DANH TỪ chính (the recently renovated office); đứng trước danh từ hoặc sau to be → tính từ; bổ nghĩa động từ → trạng từ.",
+    "Part 2: nghe kỹ TỪ ĐẦU câu hỏi (Who/What/Where…). Hãy cảnh giác với đáp án lặp lại từ trong câu hỏi: đó thường là bẫy âm thanh, nhưng vẫn phải nghe nghĩa của cả câu.",
   ], "office", G("wordform"), "2", "5"],
   ["Thì hiện tại", [
     "Hiện tại đơn: thói quen, lịch trình (usually, every day). Hiện tại tiếp diễn: đang xảy ra (now, currently).",
     "Hiện tại hoàn thành: have/has + V3, đi với since, for, already, yet, recently.",
-    "Part 2 câu Where/When: Where → địa điểm hoặc người giữ đồ; When → mốc thời gian. Đáp án Yes/No luôn sai với câu hỏi Wh-.",
+    "Part 2 câu Where/When: Where → địa điểm hoặc người giữ đồ; When → mốc thời gian. Câu hỏi Wh- (Where/When/Who/What…) không trả lời bằng Yes/No, nên đáp án Yes/No hầu như không phù hợp.",
   ], "schedule", G("tense"), "2", "5"],
   ["Hòa hợp chủ ngữ – động từ", [
     "Tìm chủ ngữ CHÍNH, bỏ qua cụm \"of + N\" ở giữa: The results of the survey ARE …",
     "Each/Every/Everyone, The number of + N → số ít. A number of + N → số nhiều. Danh từ không đếm được (equipment, information) → số ít.",
-    "Part 2 câu Why: \"Why don't we…?\" là lời đề nghị, không hỏi lý do. Đáp án có \"Because\" thường là bẫy.",
+    "Part 2 câu Why: \"Why is/did…?\" hỏi lý do, nên đáp án nêu nguyên nhân (Because…) là hợp lý. \"Why don't we…?\" là lời đề nghị, không hỏi lý do: đáp án đồng ý hoặc từ chối (Good idea. / I'd rather not.) mới hợp, còn Because… ở đây thường lạc.",
   ], "meeting", G("sva"), "2", "5"],
   ["Giới từ thời gian & nơi chốn", [
     "in + tháng/năm, on + ngày/thứ, at + giờ. by = trước hạn chót; until = kéo dài tới.",
     "during + danh từ (during the meeting); while + mệnh đề. between A and B, among (nhiều hơn 2).",
-    "Part 2 câu Yes/No: đáp án đúng thường KHÔNG có Yes/No mà trả lời gián tiếp (\"Tôi sẽ làm chiều nay\").",
+    "Part 2 câu Yes/No: đáp án có thể là Yes/No trực tiếp, hoặc trả lời gián tiếp (\"Tôi sẽ làm chiều nay\"). Hãy nghe nghĩa chứ đừng chờ từ Yes/No.",
   ], "travel", G("prep"), "2", "5"],
   ["Liên từ và giới từ dễ nhầm", [
     "Although/Because/If + MỆNH ĐỀ (S + V). Despite/Because of/In spite of + DANH TỪ hoặc V-ing.",
     "Trạng từ nối đứng sau dấu chấm phẩy: however (trái ý), therefore (kết quả), moreover (thêm ý).",
-    "Part 2 câu lựa chọn (A or B): chọn một bên, cả hai, hoặc phương án thứ ba. Không trả lời Yes/No.",
+    "Part 2 câu lựa chọn (A or B): chọn một bên, cả hai, hoặc phương án thứ ba. Yes/No thường không phù hợp với kiểu câu hỏi này.",
   ], "restaurant", G("conj"), "2", "5"],
   ["Ôn tập tuần 1 + Mini test", [
     "Làm mini test, rồi xem lại từng câu sai trong phần giải thích.",
@@ -66,7 +66,7 @@ const rows: Row[] = [
   // ---- Week 2: Ngữ pháp nâng cao + Part 2/5
   ["V-ing và to V", [
     "+ to V: decide, plan, want, hope, agree, offer, need, be required to.",
-    "+ V-ing: avoid, suggest, consider, finish, enjoy, recommend; sau giới từ luôn là V-ing.",
+    "+ V-ing: avoid, suggest, consider, finish, enjoy, recommend; sau giới từ thường là V-ing (before leaving, by using); ngoại lệ ít gặp: except/but + V nguyên mẫu.",
     "Bẫy hay gặp: look forward to / be committed to / be used to + V-ing (to là giới từ).",
   ], "customer_service", G("gerund"), "2", "5"],
   ["Câu bị động", [
@@ -87,7 +87,7 @@ const rows: Row[] = [
   ["Cụm giới từ cố định", [
     "in charge of, responsible for, according to, in addition to, prior to, due to, on behalf of.",
     "experience in, interest in, increase in, demand for, access to, reply to.",
-    "Part 2: câu trả lời \"Tôi không biết / Hỏi anh A đi / Chưa quyết định\" thường là đáp án ĐÚNG.",
+    "Part 2: câu trả lời kiểu \"Tôi không biết / Hỏi anh A đi / Chưa quyết định\" khá hay là đáp án đúng. Đừng loại chúng chỉ vì không trả lời thẳng.",
   ], "office", G("prep"), "2", "5"],
   ["Hòa hợp chủ – vị nâng cao", [
     "Either A or B / Neither A nor B / Not only A but also B → động từ chia theo B.",
@@ -189,7 +189,7 @@ const LATER_WEEKS: { theme: string; points: [string, string, string] }[] = [
     "Ghi lại vì sao sai: thiếu từ vựng, ngữ pháp, nghe sót hay đọc ẩu?",
   ] },
   { theme: "700 → 800: câu khó", points: [
-    "Câu khó Part 5: từ vựng gần nghĩa (affect/effect, rise/raise), cấu trúc đặc biệt.",
+    "Câu khó Part 5: từ gần nghĩa hoặc gần hình thức (rise/raise ở Ngày 47; economic/economical ở Ngày 43), cấu trúc đặc biệt.",
     "Part 3/4 câu có bảng biểu: nhìn bảng trước, dự đoán thông tin cần nghe.",
     "Luyện dưới áp lực thời gian: tốc độ nghe \"Như thi thật\", không nghe lại.",
   ] },

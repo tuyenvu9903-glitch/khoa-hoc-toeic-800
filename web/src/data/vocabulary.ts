@@ -94,6 +94,27 @@ export const VOCAB_GROUPS: { name: string; target: number; topics: VocabTopic[] 
   { name: "General vocabulary", target: 200, topics: ["schedule", "general"] },
 ];
 
+/**
+ * Topics that sit close enough to share a study day even though they are different topics
+ * (a payroll word on an HR day, an invoice word on a finance day). Same topic and same
+ * `VOCAB_GROUPS` group always fit; this list only adds the near neighbours across groups.
+ */
+const NEAR_TOPICS: [VocabTopic, VocabTopic][] = [
+  ["hr", "workplace"], ["hr", "office"], ["finance", "contracts"], ["finance", "shopping"], ["finance", "office"],
+  ["contracts", "office"], ["contracts", "workplace"], ["marketing", "shopping"], ["marketing", "events"],
+  ["marketing", "product"], ["marketing", "customer_service"], ["tech", "office"], ["tech", "product"],
+  ["travel", "hotel"], ["travel", "events"], ["travel", "schedule"], ["travel", "delivery"], ["schedule", "meeting"],
+  ["schedule", "delivery"], ["delivery", "shopping"], ["product", "shopping"], ["events", "meeting"],
+];
+
+/** How well a word of `wordTopic` fits a study day on `dayTopic`: 0 same topic, 1 same group, 2 near topic, null = does not fit. */
+export function topicFit(dayTopic: VocabTopic, wordTopic: VocabTopic): 0 | 1 | 2 | null {
+  if (dayTopic === wordTopic) return 0;
+  if (VOCAB_GROUPS.some((g) => g.topics.includes(dayTopic) && g.topics.includes(wordTopic))) return 1;
+  if (NEAR_TOPICS.some(([a, b]) => (a === dayTopic && b === wordTopic) || (b === dayTopic && a === wordTopic))) return 2;
+  return null;
+}
+
 // [topic, word, pos, Vietnamese, English definition, paraphrase ("" if none), example]
 type Row = [VocabTopic, string, string, string, string, string, string];
 

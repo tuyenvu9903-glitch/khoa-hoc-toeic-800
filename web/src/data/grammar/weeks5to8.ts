@@ -10,7 +10,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], [
     ["This model is far lighter than the previous one.", "Mẫu này nhẹ hơn nhiều so với mẫu trước."],
     ["It was the most successful product launch in our history.", "Đó là lần ra mắt sản phẩm thành công nhất trong lịch sử công ty."],
-  ], "Thấy than → chọn dạng so sánh hơn. Thấy the + … + of/in/ever → so sánh nhất. \"very cheaper\" luôn sai.", [
+  ], "Thấy than → chọn dạng so sánh hơn. Thấy the + … + of/in/ever → so sánh nhất. \"very cheaper\" là sai (dùng much/far cheaper).", [
     ["The new route is ------- than the old one by about ten minutes.", ["shorter", "short", "shortest", "more short"], "Có than → so sánh hơn shorter (adj ngắn thêm -er)."],
     ["This is the ------- hotel we have ever stayed at.", ["most comfortable", "more comfortable", "comfortable", "comfortably"], "The + … + ever → so sánh nhất the most comfortable."],
     ["Online sales were ------- higher this year than last year.", ["significantly", "very", "most", "more"], "Nhấn mạnh so sánh hơn (higher) → significantly. Very không đi với so sánh hơn."],
@@ -45,7 +45,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], [
     ["There has been a sharp rise in demand for electric cars.", "Nhu cầu xe điện tăng mạnh."],
     ["All staff have access to the online library.", "Mọi nhân viên đều truy cập được thư viện trực tuyến."],
-  ], "Access to (không phải access of/for); solution to (không phải solution for trong văn TOEIC chuẩn).", [
+  ], "Hay gặp: access to, solution to (a solution to the problem). Lưu ý solution for cũng dùng được khi nói \"giải pháp cho ai/nhu cầu nào\" (a solution for small businesses), nên hãy dựa vào các phương án trong câu.", [
     ["The report shows a 10 percent increase ------- profits.", ["in", "of", "on", "at"], "Increase in + thứ tăng → in."],
     ["We have found a solution ------- the scheduling problem.", ["to", "of", "at", "with"], "Solution to → to."],
     ["The new law will have a major impact ------- small businesses.", ["on", "in", "to", "for"], "Impact on → on."],
@@ -53,11 +53,12 @@ export const weeks5to8: GrammarLesson[] = [
   lesson(33, "passive", "Bị động với động từ khuyết thiếu", [
     "Mẫu: can / could / must / should / may / might / will + be + V3.",
     "Thường gặp trong thông báo, quy định: Forms must be submitted…, Tickets can be purchased…, Items may be returned…",
-    "Hoàn thành: should / must + have been + V3 (lẽ ra đã được…).",
+    "Hoàn thành: should have been + V3 = lẽ ra đã được… (nhưng thực tế chưa); must have been + V3 = chắc hẳn đã được… (suy đoán về việc đã xảy ra).",
   ], [
     ["Tickets can be purchased at the box office.", "Có thể mua vé ở quầy vé."],
     ["All expense reports must be approved by a manager.", "Mọi báo cáo chi phí phải được quản lý duyệt."],
-  ], "Sau động từ khuyết thiếu luôn là V nguyên mẫu: must be submitted (không phải must submitted, must is submitted).", [
+    ["The parcel must have been delivered already; the receipt is signed.", "Bưu kiện chắc hẳn đã được giao rồi; biên nhận đã có chữ ký. (must have been = suy đoán)"],
+  ], "Sau can/could/must/should/may/might/will/would là V nguyên mẫu: must be submitted (không phải must submitted, must is submitted). Đừng nhầm should have been (lẽ ra đã được) với must have been (chắc hẳn đã được).", [
     ["Unused items may ------- within 30 days for a full refund.", ["be returned", "return", "returned", "have returned"], "Món hàng được trả lại, sau may → be returned."],
     ["Visitor badges must ------- at all times in the factory.", ["be worn", "wear", "wearing", "worn"], "Thẻ được đeo → must be worn."],
     ["The error should ------- before the brochures were printed.", ["have been corrected", "be corrected", "corrected", "correcting"], "Lẽ ra đã được sửa (trong quá khứ) → should have been corrected."],
@@ -70,7 +71,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], [
     ["Please remember to lock the door when you leave.", "Nhớ khóa cửa khi ra về."],
     ["We regret to inform you that the event has been canceled.", "Chúng tôi rất tiếc phải thông báo sự kiện đã bị hủy."],
-  ], "Câu nhắc nhở trong thông báo (Please remember…, Don't forget…) luôn là + to V.", [
+  ], "Câu nhắc việc CẦN làm (Please remember…, Don't forget…) dùng + to V. Chỉ khi nói nhớ/quên một việc ĐÃ làm mới dùng V-ing (I remember meeting her last year).", [
     ["Please remember ------- your timesheet before Friday.", ["to submit", "submitting", "submit", "submitted"], "Nhắc việc phải làm → remember to submit."],
     ["The company stopped ------- paper invoices last year.", ["sending", "to send", "send", "sent"], "Dừng hẳn việc gửi → stopped sending."],
     ["We regret ------- you that your application was not successful.", ["to inform", "informing", "inform", "informed"], "Thông báo tin không vui → regret to inform."],
@@ -85,7 +86,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], "Unless đã mang nghĩa phủ định, nên vế sau unless không thêm not: Unless you HURRY (không phải unless you don't hurry).", [
     ["The event will be held outdoors ------- it rains.", ["unless", "as long as", "once", "because"], "Tổ chức ngoài trời trừ khi trời mưa → unless."],
     ["------- the contract is signed, work on the project can begin.", ["Once", "Unless", "Although", "Even if"], "Một khi hợp đồng được ký thì bắt đầu → Once."],
-    ["Keep a copy of the invoice ------- there is a problem with the payment.", ["in case", "unless", "so that not", "even though"], "Giữ bản sao phòng khi có vấn đề → in case."],
+    ["Keep a copy of the invoice ------- there is a problem with the payment.", ["in case", "unless", "so that", "even though"], "Giữ bản sao phòng khi có vấn đề → in case."],
   ]),
 
   // ---------------------------------------------------------------- Week 6
@@ -116,13 +117,13 @@ export const weeks5to8: GrammarLesson[] = [
   lesson(38, "sva", "V-ing / to V làm chủ ngữ; danh từ tập hợp", [
     "V-ing hoặc to V làm chủ ngữ → động từ SỐ ÍT: Reading reviews helps customers decide.",
     "Mệnh đề làm chủ ngữ cũng chia số ít: What we need is more time.",
-    "Danh từ tập hợp (staff, team, committee, company, audience, management) thường chia số ít trong TOEIC khi nói cả nhóm như một đơn vị.",
+    "Danh từ tập hợp (staff, team, committee, company, audience, management) thường chia số ít khi nói cả nhóm như một đơn vị (kiểu tiếng Anh Mỹ hay gặp trong TOEIC); tiếng Anh Anh có thể chia số nhiều khi nhấn từng thành viên, nên hãy xem đại từ đi kèm (its → số ít).",
   ], [
     ["Reducing costs is the main goal this year.", "Cắt giảm chi phí là mục tiêu chính năm nay."],
     ["The committee has approved the new design.", "Ủy ban đã phê duyệt thiết kế mới."],
   ], "\"Hiring new engineers ARE…\" sai: chủ ngữ là hành động hiring (số ít), không phải engineers.", [
     ["Attending industry conferences ------- employees build useful contacts.", ["helps", "help", "are helping", "have helped"], "V-ing làm chủ ngữ → số ít helps."],
-    ["The selection committee ------- its decision next Monday.", ["will announce", "announce", "are announcing", "have announced"], "Ủy ban như một đơn vị; next Monday → will announce (không có lựa chọn số ít hiện tại nào khác đúng)."],
+    ["The marketing team ------- its progress report every Friday.", ["submits", "submit", "are submitting", "have submitted"], "Team là một đơn vị (đi với its) → số ít; every Friday là thói quen → hiện tại đơn có -s: submits. Submit/are submitting hợp với chủ ngữ số nhiều; have submitted sai thì."],
     ["What the customers want ------- faster delivery.", ["is", "are", "were", "have"], "Mệnh đề làm chủ ngữ → số ít is."],
   ]),
   lesson(39, "prep", "Giới từ kép: prior to, due to, according to, instead of…", [
@@ -136,7 +137,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], "Due to + danh từ (due to bad weather), không + mệnh đề. Nếu sau chỗ trống có S + V → cần liên từ because.", [
     ["------- the guidelines, all visitors must wear a hard hat.", ["According to", "Because", "Although", "Unless"], "Theo hướng dẫn, sau là cụm danh từ → According to."],
     ["The meeting was rescheduled ------- a conflict with the CEO's travel plans.", ["due to", "because", "since", "so that"], "Sau chỗ trống là cụm danh từ → giới từ due to."],
-    ["------- January 1, all invoices will be sent electronically.", ["As of", "Prior", "Since to", "Due"], "Kể từ một mốc thời gian → As of."],
+    ["------- January 1, all invoices will be sent electronically.", ["As of", "In spite of", "Because of", "On behalf of"], "Kể từ một mốc thời gian → As of. In spite of (bất chấp), Because of (vì), On behalf of (thay mặt) đều đúng dạng giới từ nhưng sai nghĩa."],
   ]),
   lesson(40, "passive", "Bị động + giới từ khác \"by\"", [
     "be located in/at, be based in, be involved in, be interested in, be satisfied with, be pleased with, be equipped with, be filled with.",
@@ -172,7 +173,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], "Phía trước có danh từ → dùng which/that/who/where; phía trước KHÔNG có danh từ → what/whoever/whatever.", [
     ["The hotel ------- the conference will be held has a large parking area.", ["where", "which", "what", "when"], "Thay cho nơi chốn và sau là mệnh đề đầy đủ → where."],
     ["------- you decide, please let us know by Friday.", ["Whatever", "What", "Which", "That"], "Bất cứ điều gì bạn quyết định → Whatever."],
-    ["The survey shows ------- customers value most is fast delivery.", ["what", "which", "that it", "where"], "Không có danh từ phía trước, nghĩa \"điều mà\" → what."],
+    ["------- our customers value most is fast and reliable delivery.", ["What", "That", "Whose", "Where"], "Mệnh đề làm chủ ngữ, thiếu tân ngữ của value và không có danh từ đứng trước → What (= điều mà). That cần một mệnh đề đầy đủ; Whose cần danh từ theo sau; Where chỉ nơi chốn."],
   ]),
 
   // ---------------------------------------------------------------- Week 7
@@ -184,7 +185,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], [
     ["The project required a considerable amount of time.", "Dự án tốn một lượng thời gian đáng kể."],
     ["This car is very economical to run.", "Chiếc xe này rất tiết kiệm khi vận hành."],
-  ], "Câu 700+ hay cho hai tính từ cùng gốc đều đúng ngữ pháp. Phải dựa vào nghĩa của danh từ được bổ nghĩa.", [
+  ], "Với hai tính từ cùng gốc đều đúng ngữ pháp, phải dựa vào nghĩa của danh từ được bổ nghĩa.", [
     ["Sales have grown for three ------- years.", ["successive", "successful", "success", "succeed"], "Ba năm liên tiếp → successive."],
     ["The guide provides a ------- overview of the city's history.", ["comprehensive", "comprehensible", "comprehend", "comprehension"], "Tổng quan toàn diện → comprehensive."],
     ["Thank you for being so ------- of our neighbors during the renovation.", ["considerate", "considerable", "considering", "consideration"], "Chu đáo với hàng xóm → considerate."],
@@ -233,10 +234,10 @@ export const weeks5to8: GrammarLesson[] = [
   ], [
     ["Prices rose sharply last quarter.", "Giá tăng mạnh trong quý trước."],
     ["The company raised its prices last quarter.", "Công ty đã tăng giá trong quý trước."],
-  ], "Đáp án bị động nhìn \"rất trang trọng\" với arrive/occur/expire là bẫy. Các động từ này luôn ở dạng chủ động.", [
-    ["Your subscription ------- at the end of this month.", ["expires", "is expired", "will be expired", "is expiring by"], "Expire là nội động từ → chủ động expires."],
+  ], "Đáp án bị động nhìn \"rất trang trọng\" với arrive/occur/expire là bẫy. Các động từ này chỉ dùng ở dạng chủ động.", [
+    ["Your subscription ------- at the end of this month.", ["expires", "is expired", "will be expired", "has been expired"], "Expire là nội động từ → chủ động expires."],
     ["The power outage ------- during the night shift.", ["occurred", "was occurred", "has been occurred", "is occurred"], "Occur không có bị động → occurred."],
-    ["Fuel costs have ------- by 8 percent since January.", ["risen", "been risen", "raised", "been rising by"], "Chi phí tự tăng (không có tân ngữ) → nội động từ rise: have risen."],
+    ["Fuel costs have ------- by 8 percent since January.", ["risen", "been risen", "raised", "rose"], "Chi phí tự tăng (không có tân ngữ) → nội động từ rise: have risen."],
   ]),
   lesson(48, "gerund", "Cụm phân từ: V-ing và V3 bổ nghĩa cho danh từ", [
     "N + V-ing = N đang/đã CHỦ ĐỘNG làm: employees working night shifts (nhân viên làm ca đêm).",
@@ -278,13 +279,14 @@ export const weeks5to8: GrammarLesson[] = [
     ["Our team responded as ------- as possible to the complaint.", ["quickly", "quick", "quicker", "quickness"], "Bổ nghĩa động từ responded, giữa as … as → trạng từ quickly."],
   ]),
   lesson(51, "tense", "Giả định: recommend / request / require that + V nguyên mẫu", [
-    "Sau suggest, recommend, request, require, insist, ask, demand + that: S + V NGUYÊN MẪU (không chia, không -s).",
+    "Sau suggest, recommend, request, require, insist, ask, demand + that, khi nói về việc đề nghị/yêu cầu một hành động: S + V NGUYÊN MẪU (không chia, không -s). Khi suggest/insist mang nghĩa \"cho thấy/khẳng định một sự thật\" thì động từ chia bình thường: The data suggests that sales are rising; He insisted that he was right.",
     "Sau It is important / essential / necessary / vital + that: S + V nguyên mẫu.",
     "Bị động: that S + be + V3 (It is required that all bags be checked).",
   ], [
     ["The manager requested that each employee submit a weekly report.", "Quản lý yêu cầu mỗi nhân viên nộp báo cáo hằng tuần. (submit, không phải submits)"],
     ["It is essential that the contract be signed today.", "Điều cốt yếu là hợp đồng phải được ký hôm nay."],
-  ], "Chủ ngữ số ít (each employee, he) mà động từ không có -s trông như lỗi, nhưng đó chính là đáp án đúng trong cấu trúc giả định.", [
+    ["The report suggests that sales are rising.", "Báo cáo cho thấy doanh số đang tăng. (suggest = cho thấy, không phải đề nghị → chia bình thường, không phải giả định)"],
+  ], "Chủ ngữ số ít (each employee, he) mà động từ không có -s trông như lỗi, nhưng đó chính là đáp án đúng trong cấu trúc giả định, khi that-clause nói về việc được đề nghị/yêu cầu. Nếu that-clause nêu một sự thật hay số liệu, hãy chia động từ như bình thường.", [
     ["The doctor recommended that Mr. Haas ------- more often.", ["exercise", "exercises", "exercised", "will exercise"], "Recommend that + S + V nguyên mẫu → exercise."],
     ["It is important that every guest ------- the safety briefing.", ["attend", "attends", "attended", "is attending"], "It is important that + V nguyên mẫu → attend."],
     ["The client has requested that the meeting ------- to next week.", ["be moved", "is moved", "moves", "was moved"], "Giả định ở dạng bị động: be + V3 → be moved."],
@@ -323,7 +325,7 @@ export const weeks5to8: GrammarLesson[] = [
     ["It is expected that sales will improve next quarter.", "Doanh số dự kiến sẽ cải thiện vào quý sau."],
   ], "Sau be scheduled/expected/required là to + V NGUYÊN MẪU (to depart), không phải V-ing.", [
     ["All participants are required ------- a photo ID at check-in.", ["to present", "presenting", "present", "presented"], "Be required + to V → to present."],
-    ["The new bridge is expected ------- next spring.", ["to open", "opening", "opened", "to be open by"], "Be expected + to V → to open."],
+    ["The new bridge is expected ------- next spring.", ["to open", "opening", "opened", "open"], "Be expected + to V → to open."],
     ["It ------- that the merger will be completed by June.", ["is reported", "reports", "is reporting", "reported"], "Mẫu It is reported that… → is reported."],
   ]),
   lesson(55, "gerund", "It is + adj + to V; too / enough + to V", [
