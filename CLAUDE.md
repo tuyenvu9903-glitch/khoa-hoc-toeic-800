@@ -28,6 +28,10 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
   - `part1.ts`: Part 1 items. Each `scene` is a photo in `web/public/photos/<scene>.jpg`, free under the
     Unsplash License, with its source in `PHOTO_CREDITS`. Only use Unsplash/Pexels photos (never random
     web images), resized to ~1080px wide, and write the statements from what the photo really shows.
+  - `stories.ts`: the optional daily bilingual story ("Minh's first two weeks at Brightline", days 1–14),
+    a Gen Z office drama. English lines are correct TOEIC-level English using that day's pack words in
+    `**…**` (tested); the Vietnamese side carries the jokes and follows the Voice rules below.
+  - `grammar/tips.ts`: the "Thấy … → Chọn …" tricks shown first in each lesson (days 1–14 so far).
   - `grammar/`: one grammar lesson per day (`weeks1to4.ts`, `weeks5to8.ts`), on that day's `plan.grammar`
     skill: rules, examples, a TOEIC trap and 3 quick checks (correct option first). The lesson must be
     finished (`GRAMMAR_LESSON` in `progress.done`) before the day's grammar mission counts.

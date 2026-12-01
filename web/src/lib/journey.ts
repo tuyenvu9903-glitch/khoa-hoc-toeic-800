@@ -3,6 +3,7 @@ import { missionLink, planForDay } from "../data/dailyPlan";
 import { packByDay } from "../data/dayPacks";
 import { part1ForDay } from "../data/part1";
 import { lessonByDay } from "../data/grammar";
+import { storyByDay } from "../data/stories";
 import { PART5_SKILLS } from "../data/reading";
 import { dayTestPassed, grammarLessonDone, isKindDone, requiredKinds, wordsForDay, type MissionKindTracked } from "../domain/progress";
 import { isDue } from "../domain/srs";
@@ -10,7 +11,7 @@ import { errorsDue, type AppState } from "./state";
 
 export type JourneyStep = {
   /** "error_review" is optional: it never blocks the next day. */
-  kind: MissionKindTracked | "error_review";
+  kind: MissionKindTracked | "error_review" | "story";
   optional?: boolean;
   n: number;
   title: string;
@@ -74,6 +75,22 @@ export function buildJourney(state: AppState, day = state.progress.day): Journey
       to: "/errors?due=1",
       done: dueErrors === 0,
       detail: dueErrors > 0 ? `${dueErrors} câu đến hạn ôn` : "Không có câu đến hạn",
+    });
+  }
+  // Today's bilingual story, when there is one (optional, does not gate the next day).
+  const story = storyByDay.get(day);
+  if (story) {
+    steps.push({
+      kind: "story",
+      optional: true,
+      n: 0,
+      title: "Truyện hôm nay",
+      icon: "🍿",
+      tone: "bg-p-purple",
+      minutes: 10,
+      to: `/story?day=${day}`,
+      done: (state.progress.done[String(day)] ?? []).includes("story"),
+      detail: story.title,
     });
   }
   return steps.map((s, i) => ({ ...s, n: i + 1 }));

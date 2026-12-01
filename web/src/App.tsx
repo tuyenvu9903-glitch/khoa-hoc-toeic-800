@@ -17,6 +17,7 @@ import { OnboardingPage } from "./pages/OnboardingPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { VocabPage } from "./pages/VocabPage";
 import { ImportPage } from "./pages/ImportPage";
+import { StoryPage } from "./pages/StoryPage";
 
 export function App() {
   const { profile } = useAppState();
@@ -50,6 +51,7 @@ export function App() {
         <Route path="/exam" element={<MockTestPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/achievements" element={<AchievementsPage />} />
+        <Route path="/story" element={<StoryPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
