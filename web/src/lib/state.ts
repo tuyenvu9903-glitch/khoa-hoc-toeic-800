@@ -2,6 +2,7 @@ import { z } from "zod";
 import { errorClassSchema, toeicPartSchema } from "../domain/question";
 import { advanceProgress, studyAhead, DAY_TEST_PASS, GRAMMAR_LESSON, initialProgress, markDayKindDone, markKindDone, VOCAB_TEST } from "../domain/progress";
 import { reviewCard, type Grade } from "../domain/srs";
+import { VOCAB_ID_RENAMES } from "../data/vocabulary";
 
 export const STORAGE_KEY = "toeic800.state";
 export const STATE_VERSION = 1;
@@ -147,9 +148,22 @@ export function emptyState(): AppState {
   return { version: STATE_VERSION, profile: null, skillStats: {}, errors: [], scores: [], srs: {}, shooterBest: null, typingBest: null, missionDone: {}, progress: initialProgress(), dayTests: {}, prefs: { humor: "normal", celebrations: true, mascotVoice: true, music: true, musicStyle: "remix" }, game: emptyGame() };
 }
 
+/** Move SRS cards saved under a renamed word id to the new id (an existing new-id card wins). */
+function renameVocabIds(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || !("srs" in raw)) return raw;
+  const srs = (raw as { srs: unknown }).srs;
+  if (!srs || typeof srs !== "object") return raw;
+  const out: Record<string, unknown> = {};
+  for (const [id, card] of Object.entries(srs)) {
+    const to = VOCAB_ID_RENAMES[id] ?? id;
+    if (!(to in out) || to === id) out[to] = card;
+  }
+  return { ...raw, srs: out };
+}
+
 /** Validate untrusted JSON (storage or an imported backup). Throws a readable error. */
 export function parseState(raw: unknown): AppState {
-  const result = stateSchema.safeParse(raw);
+  const result = stateSchema.safeParse(renameVocabIds(raw));
   if (!result.success) {
     const first = result.error.issues[0];
     throw new Error(first ? `${first.path.join(".") || "file"}: ${first.message}` : "invalid state");

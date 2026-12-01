@@ -1,0 +1,356 @@
+{
+ "reviewed": "2026-12-01",
+ "approvedBy": "owner (\"Áp dụng tất cả\")",
+ "decisions": {
+  "round-trip": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Rất thường gặp trong ngữ cảnh du lịch. Wiktionary ghi là danh từ/động từ; dạng 'round-trip ticket' là danh từ dùng như tính từ: đề xuất ghi chú từ loại."
+  },
+  "entry-level": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Cụm chuẩn trong mô tả vị trí; Wiktionary có mục từ (adj)."
+  },
+  "inbox": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Từ cơ bản của email văn phòng; Wiktionary có mục từ (n)."
+  },
+  "whiteboard": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Vật thể văn phòng hay xuất hiện trong mô tả tranh; Wiktionary có mục từ (n)."
+  },
+  "so-that": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Điểm ngữ pháp thật của Part 5 (so that + mệnh đề). Không có trong các danh sách vì danh sách chỉ ghi từ đơn; Wiktionary có mục từ (conj). Dạng 'so that' có trong ETS Handbook."
+  },
+  "non-refundable": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Thường gặp trong điều kiện vé/đặt chỗ; Wiktionary có mục từ (adj)."
+  },
+  "overbooked": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Tình huống quen thuộc trong bài nói Part 4; Wiktionary có mục từ (adj)."
+  },
+  "cost-cutting": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Dạng 'cost-cutting' xuất hiện trong ETS L&R Sample Test; WordNet có mục từ (n)."
+  },
+  "high-quality": {
+   "priority": "high",
+   "group": "A",
+   "reason": "Tính từ ghép rất phổ biến trong quảng cáo; WordNet có 'high quality' (n). Các thành phần đều thông dụng."
+  },
+  "backorder": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có giá trị trong chủ đề giao hàng nhưng không có bằng chứng tần suất; Wiktionary có mục từ (n, v)."
+  },
+  "onboarding": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Từ công sở hiện đại; Wiktionary có mục từ. Không có trong TSL (corpus 2016)."
+  },
+  "sticky-note": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Vật thể văn phòng; Wiktionary có mục từ (n)."
+  },
+  "mailroom": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; tần suất chưa có bằng chứng."
+  },
+  "kickoff-meeting": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; hữu ích nhưng không cốt lõi."
+  },
+  "breakout-session": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; xuất hiện trong lịch hội thảo."
+  },
+  "legroom": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; phạm vi hẹp."
+  },
+  "in-flight": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Hữu ích trong chủ đề bay. Wiktionary ghi 'in flight' (cụm giới từ); 'in-flight' viết gạch nối khi đứng trước danh từ."
+  },
+  "e-ticket": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "self-checkout": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "barcode": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (n, v)."
+  },
+  "reroute": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "beachfront": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có trong WordNet và Wiktionary."
+  },
+  "non-disclosure-agreement": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; thuật ngữ hợp đồng thực tế nhưng không cốt lõi."
+  },
+  "maternity-leave": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "on-the-job-training": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Cụm hay gặp trong quảng cáo việc làm; chưa có mục từ riêng ở các nguồn đã tra."
+  },
+  "severance-pay": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "work-life-balance": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "telecommute": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "energy-efficient": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (adj)."
+  },
+  "free-up": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Cụm động từ có mục từ Wiktionary; hữu ích trong hội thoại lịch họp."
+  },
+  "time-sensitive": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (adj)."
+  },
+  "dietary-restriction": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Gặp trong mẫu đăng ký tiệc/hội nghị; chưa có mục từ riêng."
+  },
+  "rebook": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "upsell": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; thuật ngữ nghiệp vụ, không cốt lõi."
+  },
+  "high-end": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "overqualified": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "app": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Từ thông dụng hiện đại; Wiktionary có mục từ. Không có trong danh sách 2016."
+  },
+  "username": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "cybersecurity": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary; phạm vi hẹp."
+  },
+  "carpool": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "ride-sharing": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "keyword": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "unsubscribe": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "rebrand": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "showcase": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Wiktionary có cả danh từ và động từ; WordNet chỉ ghi danh từ."
+  },
+  "webinar": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "self-motivated": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "offline": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "uninstall": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "team-building": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Wiktionary ghi 'team building' (n); 'team-building' dùng trước danh từ."
+  },
+  "multitask": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (v)."
+  },
+  "overworked": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (adj)."
+  },
+  "burnout": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "rollout": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "timesheet": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "pre-order": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary (n, v, adj)."
+  },
+  "cashless": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "interest-free": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "tech-savvy": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Có mục từ Wiktionary."
+  },
+  "rsvp": {
+   "priority": "supporting",
+   "group": "B",
+   "reason": "Viết tắt thường gặp trong thư mời; Wiktionary có mục từ (v, n)."
+  },
+  "pop-up": {
+   "priority": "low",
+   "group": "E",
+   "reason": "Chờ quyết định: Hai nghĩa khác hẳn nhau; app chỉ có một mục. Cần quyết định giữ nghĩa nào hoặc tách."
+  },
+  "cc": {
+   "priority": "low",
+   "group": "E",
+   "reason": "Chờ quyết định: Viết tắt; trong đề thường xuất hiện ở phần đầu email (cc:) hơn là động từ. Cần quyết định giữ dạng động từ hay đổi sang ghi chú định dạng email."
+  },
+  "markdown": {
+   "priority": "low",
+   "group": "E",
+   "reason": "Chờ quyết định: Đa nghĩa: giảm giá (bán lẻ) và ngôn ngữ định dạng văn bản. Nghĩa bán lẻ hợp TOEIC nhưng chưa có nguồn tần suất."
+  },
+  "upfront": {
+   "priority": "low",
+   "group": "E",
+   "reason": "Chờ quyết định: Từ loại thay đổi theo vị trí (adv/adj); Wiktionary ghi nhiều từ loại. Cần chọn nhãn từ loại và ví dụ đúng."
+  },
+  "two-factor-authentication": {
+   "priority": "low",
+   "group": "E",
+   "reason": "Chờ quyết định: Chưa tìm được mục từ cho cả cụm; nghĩa rõ nhưng phạm vi hẹp. Cân nhắc giữ ở Supporting hoặc thay."
+  },
+  "minutes": {
+   "priority": "high",
+   "group": "inflected",
+   "reason": "Nghĩa 'biên bản họp'; bằng chứng NGSL/ETS chỉ khớp mặt chữ 'minute' (phút)."
+  },
+  "customs": {
+   "priority": "high",
+   "group": "inflected",
+   "reason": "Nghĩa 'hải quan'; bằng chứng chỉ khớp mặt chữ 'custom' (phong tục)."
+  },
+  "directions": {
+   "priority": "high",
+   "group": "inflected",
+   "reason": "Nghĩa 'chỉ đường'; bằng chứng chỉ khớp mặt chữ 'direction'."
+  },
+  "staffing": {
+   "priority": "high",
+   "group": "inflected",
+   "reason": "Danh từ 'bố trí nhân sự'; bằng chứng chỉ khớp mặt chữ 'staff'."
+  },
+  "grounded": {
+   "priority": "low",
+   "group": "E",
+   "reason": "Chờ quyết định: dạng bị động của 'ground' (cấm bay); 'ground' rất đa nghĩa."
+  }
+ }
+}

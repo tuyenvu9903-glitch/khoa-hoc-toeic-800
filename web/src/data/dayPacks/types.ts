@@ -4,8 +4,11 @@ import type { ListeningSet, Part2Item } from "../listening";
 import type { Part5Item, Part7Set } from "../reading";
 import type { VocabTopic } from "../vocabulary";
 
-/** [word, pos, meaningVi, meaningEn, paraphrase ("" if none), example] — the topic comes from the pack. */
-export type WordRow = [string, string, string, string, string, string];
+/**
+ * [word, pos, meaningVi, meaningEn, paraphrase ("" if none), example, topic?] — the topic comes from the
+ * pack or day list unless the row names its own (a word that does not fit the day's theme).
+ */
+export type WordRow = [string, string, string, string, string, string, VocabTopic?];
 
 export type DayPack = {
   day: number;

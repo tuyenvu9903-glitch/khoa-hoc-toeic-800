@@ -1,0 +1,422 @@
+{
+ "source": "English Wiktionary via the MediaWiki API (action=parse), checked 2026-12-01: entry exists in the English section + part-of-speech headings only; no definitions copied.",
+ "entries": {
+  "entr-e": {
+   "entry": "entrée",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "backorder": {
+   "entry": "backorder",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "round-trip": {
+   "entry": "round-trip",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "entry-level": {
+   "entry": "entry-level",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "onboarding": {
+   "entry": "onboarding",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "inbox": {
+   "entry": "inbox",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "sticky-note": {
+   "entry": "sticky note",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "whiteboard": {
+   "entry": "whiteboard",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "mailroom": {
+   "entry": "mailroom",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "kickoff-meeting": {
+   "entry": "kickoff meeting",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "breakout-session": {
+   "entry": "breakout session",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "legroom": {
+   "entry": "legroom",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "in-flight": {
+   "entry": "in flight",
+   "pos": [
+    "Prepositional phrase"
+   ]
+  },
+  "overbooked": {
+   "entry": "overbooked",
+   "pos": [
+    "Adjective",
+    "Verb"
+   ]
+  },
+  "e-ticket": {
+   "entry": "e-ticket",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "markdown": {
+   "entry": "markdown",
+   "pos": [
+    "Noun",
+    "Proper noun"
+   ]
+  },
+  "self-checkout": {
+   "entry": "self-checkout",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "barcode": {
+   "entry": "barcode",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "reroute": {
+   "entry": "reroute",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "beachfront": {
+   "entry": "beachfront",
+   "pos": [
+    "Adjective",
+    "Noun"
+   ]
+  },
+  "non-disclosure-agreement": {
+   "entry": "non-disclosure agreement",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "maternity-leave": {
+   "entry": "maternity leave",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "severance-pay": {
+   "entry": "severance pay",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "work-life-balance": {
+   "entry": "work-life balance",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "telecommute": {
+   "entry": "telecommute",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "energy-efficient": {
+   "entry": "energy-efficient",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "free-up": {
+   "entry": "free up",
+   "pos": [
+    "Verb"
+   ]
+  },
+  "time-sensitive": {
+   "entry": "time-sensitive",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "rebook": {
+   "entry": "rebook",
+   "pos": [
+    "Verb"
+   ]
+  },
+  "upsell": {
+   "entry": "upsell",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "high-end": {
+   "entry": "high-end",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "overqualified": {
+   "entry": "overqualified",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "app": {
+   "entry": "app",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "username": {
+   "entry": "username",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "cybersecurity": {
+   "entry": "cybersecurity",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "carpool": {
+   "entry": "carpool",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "ride-sharing": {
+   "entry": "ridesharing",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "keyword": {
+   "entry": "keyword",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "pop-up": {
+   "entry": "pop-up",
+   "pos": [
+    "Adjective",
+    "Noun"
+   ]
+  },
+  "unsubscribe": {
+   "entry": "unsubscribe",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "rebrand": {
+   "entry": "rebrand",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "showcase": {
+   "entry": "showcase",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "webinar": {
+   "entry": "webinar",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "self-motivated": {
+   "entry": "self-motivated",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "offline": {
+   "entry": "offline",
+   "pos": [
+    "Adjective",
+    "Adverb",
+    "Verb"
+   ]
+  },
+  "uninstall": {
+   "entry": "uninstall",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "cc": {
+   "entry": "cc",
+   "pos": [
+    "Noun",
+    "Verb"
+   ]
+  },
+  "team-building": {
+   "entry": "team building",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "multitask": {
+   "entry": "multitask",
+   "pos": [
+    "Adjective",
+    "Verb"
+   ]
+  },
+  "overworked": {
+   "entry": "overworked",
+   "pos": [
+    "Adjective",
+    "Verb"
+   ]
+  },
+  "burnout": {
+   "entry": "burnout",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "cost-cutting": {
+   "entry": "cost-cutting",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "rollout": {
+   "entry": "rollout",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "timesheet": {
+   "entry": "timesheet",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "high-quality": {
+   "entry": "high-quality",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "pre-order": {
+   "entry": "pre-order",
+   "pos": [
+    "Adjective",
+    "Noun",
+    "Verb"
+   ]
+  },
+  "so-that": {
+   "entry": "so that",
+   "pos": [
+    "Conjunction"
+   ]
+  },
+  "cashless": {
+   "entry": "cashless",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "interest-free": {
+   "entry": "interest-free",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "two-factor-authentication": {
+   "entry": "two-factor authentication",
+   "pos": [
+    "Noun"
+   ]
+  },
+  "tech-savvy": {
+   "entry": "tech-savvy",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "non-refundable": {
+   "entry": "non-refundable",
+   "pos": [
+    "Adjective"
+   ]
+  },
+  "upfront": {
+   "entry": "upfront",
+   "pos": [
+    "Adjective",
+    "Adverb",
+    "Noun",
+    "Verb"
+   ]
+  },
+  "rsvp": {
+   "entry": "RSVP",
+   "pos": [
+    "Noun",
+    "Phrase",
+    "Proper noun",
+    "Verb"
+   ]
+  }
+ }
+}

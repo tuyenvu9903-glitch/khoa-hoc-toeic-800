@@ -4,6 +4,25 @@ Báo cáo này trả lời: 2.001 từ trong app có bằng chứng gì, lấy t
 [`vocab_source_audit.csv`](vocab_source_audit.csv) (CC BY-SA 4.0, xem `THIRD_PARTY_NOTICES.md`).
 Metadata cho app: `web/src/data/vocabSources.ts`. Tạo lại bằng `tools/vocab-audit/audit.py`.
 
+## Cập nhật sau rà soát đã duyệt (2026-12-01)
+
+Áp dụng toàn bộ đề xuất trong [VOCAB_RECOMMENDED_CHANGES.md](VOCAB_RECOMMENDED_CHANGES.md); sửa lỗi đọc mã hóa file TSL;
+thêm kết quả tra Wiktionary (chỉ có/không và từ loại). Các số liệu bên dưới mục này là của lần audit đầu.
+
+| Chỉ số | Lần đầu | Hiện tại |
+|---|---:|---:|
+| Có trong TSL / BSL / NGSL | 401 / 345 / 682 | 425 / 357 / 682 |
+| Có trong ít nhất một danh sách | 1.188 | 1212 |
+| Dạng từ có trong ETS Sample Test / Handbook | 241 / 432 | 241 / 437 |
+| Xác minh bằng từ điển (WordNet hoặc Wiktionary, không có trong danh sách) | 429 | 494 |
+| Chỉ xác minh được từ thành phần | 293 | 293 |
+| Chưa xác minh | 91 | 2 |
+| Core / High / Supporting / Low | 591 / 597 / 722 / 91 | 611 / 609 / 775 / 6 |
+
+Low còn 6: 5 từ nhóm E và 'grounded' đang chờ quyết định. Mức ưu tiên đã duyệt nằm trong
+`tools/vocab-audit/review_decisions.json` (audit chạy lại vẫn giữ). 2 từ chưa xác minh (on-the-job training, dietary
+restriction) được giữ ở Supporting theo quyết định rà soát.
+
 ## Nguồn đã thực sự dùng
 
 | Nguồn | Dùng để | Phạm vi |

@@ -206,7 +206,7 @@ export const week7: DayWords[] = [
     words: [
       ["buyer", "n", "người mua; nhân viên thu mua", "a person who buys something, often for a company", "purchaser", "The store's buyer chose the new fashion range."],
       ["seller", "n", "người bán", "a person or business that sells something", "vendor", "Check the seller's ratings before you buy online."],
-      ["window-shopping", "n", "đi ngắm hàng", "looking at goods in shops without buying", "browsing", "We spent the afternoon window-shopping downtown."],
+      ["boardroom", "n", "phòng họp hội đồng quản trị", "a room where a company's directors meet", "", "The directors are meeting in the boardroom.", "meeting"],
       ["apparel", "n", "quần áo, trang phục", "clothing, especially for sale", "clothing", "The mall has several sports apparel stores."],
       ["clothing", "n", "quần áo", "clothes in general", "apparel", "Children's clothing is on the third floor."],
       ["garment", "n", "món đồ may mặc", "one piece of clothing", "item of clothing", "Each garment is checked before it is shipped."],
@@ -232,8 +232,8 @@ export const week7: DayWords[] = [
       ["store manager", "n", "quản lý cửa hàng", "the person in charge of a shop", "", "Please ask to speak with the store manager."],
       ["shopkeeper", "n", "chủ cửa hàng", "a person who owns or runs a small shop", "storekeeper", "The shopkeeper gave us a small discount."],
       ["merchant", "n", "thương nhân, người bán", "a person or business that sells goods", "trader", "Online merchants must protect customer data."],
-      ["shopping spree", "n", "đợt mua sắm thả ga", "a short time of buying a lot of things", "", "She went on a shopping spree after getting her bonus."],
-      ["impulse buy", "n", "món mua theo cảm hứng", "something bought without planning", "", "Candy near the checkout encourages impulse buys."],
+      ["booklet", "n", "tập sách nhỏ", "a small thin book with information", "pamphlet", "The welcome booklet explains the company's policies.", "marketing"],
+      ["utility", "n", "tiện ích công cộng (điện, nước, gas)", "a service such as electricity, water or gas", "", "The rent does not include utilities.", "finance"],
     ],
   },
   {

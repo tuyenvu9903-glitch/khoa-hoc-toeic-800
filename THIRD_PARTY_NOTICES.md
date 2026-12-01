@@ -17,7 +17,7 @@ record evidence taken from the open sources below. Their licences apply to those
   (downloaded 2026-12-01; not stored in this repository).
 - Licence: **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)**,
   https://creativecommons.org/licenses/by-sa/4.0/
-- Used in: `web/src/data/vocabSources.ts` and `docs/vocab-audit/vocab_source_audit.csv` (list
+- Used in: `web/src/data/vocabSources.ts`, `docs/vocab-audit/vocab_source_audit.csv` and the review files in `docs/vocab-audit/` (list
   membership and the ranks/SFI printed in the stats files). As adaptations, **these two files are
   shared under CC BY-SA 4.0**.
 
@@ -29,6 +29,12 @@ record evidence taken from the open sources below. Their licences apply to those
   WordNet under the WordNet License. Attribution: Princeton WordNet and the Open English WordNet team.
 - Used in: the same two files, only to record whether a word and its part of speech are listed.
   No WordNet definitions are copied into the app.
+
+## Wiktionary (checked, not redistributed)
+
+- English Wiktionary, https://en.wiktionary.org/ , queried through the MediaWiki API on 2026-12-01 for 91 words.
+- Only whether an English entry exists and its part-of-speech headings were recorded
+  (`tools/vocab-audit/wiktionary_check.json`). No definitions or other text were copied.
 
 ## ETS documents (checked, not redistributed)
 

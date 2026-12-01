@@ -22,14 +22,24 @@ STOP = {"a", "an", "the", "of", "to", "for", "on", "in", "at", "by", "with", "an
         "do", "not", "all", "same", "further", "short", "free"}
 
 
+def read_text(path):
+    """The list files mix encodings (TSL uses Latin-1 for entrée, résumé): try UTF-8 first."""
+    raw = Path(path).read_bytes()
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252")
+
+
 def load_list(prefix, rank_col):
     ranks, form2lemma = {}, {}
-    with open(SRC / f"ngsl/{prefix}_stats.csv", encoding="utf-8-sig", errors="replace") as f:
+    import io
+    with io.StringIO(read_text(SRC / f"ngsl/{prefix}_stats.csv")) as f:
         for row in csv.DictReader(f):
             w = (row.get("Word") or row.get("Lemma") or "").strip().lower()
             if w and row.get(rank_col):
                 ranks[w] = {"rank": int(float(row[rank_col])), "sfi": row.get("SFI", "").strip()}
-    for line in open(SRC / f"ngsl/{prefix}_lemmatized_for_research.csv", encoding="utf-8-sig", errors="replace"):
+    for line in read_text(SRC / f"ngsl/{prefix}_lemmatized_for_research.csv").splitlines():
         if line.startswith("##") or not line.strip():
             continue
         forms = [x.strip().lower() for x in line.split(",") if x.strip()]
@@ -77,12 +87,18 @@ def in_ets(word, text):
     return any(f" {fm} " in text for fm in forms_of(word))
 
 
+# Headwords whose meaning in the app is listed under another spelling (resume "CV" = TSL "résumé";
+# TSL "resume" is the verb "continue").
+SENSE_SPELLING = {"resume": "résumé"}
+
+
 def list_match(word):
     """Exact lemma, inflected form of a lemma, or nothing — per list."""
-    w = word.lower()
+    w = SENSE_SPELLING.get(word.lower(), word.lower())
     res = {}
     for name, (ranks, f2l) in LISTS.items():
-        for cand in (w, w.replace("-", ""), w.replace("-", " ")):
+        plain = w.replace("é", "e").replace("è", "e")
+        for cand in dict.fromkeys((w, w.replace("-", ""), w.replace("-", " "), plain)):
             if cand in ranks:
                 res[name] = {"how": "exact", "lemma": cand, **ranks[cand]}
                 break
@@ -107,6 +123,10 @@ def wordnet(word, pos):
             return True, sorted(WN[c]), (pos in WN_SKIP_POS or pos in WN[c])
     return False, [], False
 
+
+WIKT = json.load(open(ROOT / "tools/vocab-audit/wiktionary_check.json"))["entries"]
+_dec = json.load(open(ROOT / "tools/vocab-audit/review_decisions.json"))
+DECISIONS, REVIEWED = _dec["decisions"], _dec["reviewed"]
 
 SOURCE_REF = {
     "TSL": ("TOEIC Service List 1.2 (Browne, C. & Culligan, B., 2016) — corpus of TOEIC preparation materials, not ETS tests",
@@ -148,6 +168,8 @@ def context(r):
             parts.append(f"{label} #{r[k + '_rank']}")
     if r["wordnet"] == "yes":
         parts.append("WordNet " + r["wordnet_pos"])
+    if r["wiktionary"].startswith("yes"):
+        parts.append("Wiktionary " + r["wiktionary"][5:-1])
     if r["ets_sample_test"] == "yes":
         parts.append("word form occurs in ETS L&R Sample Test PDF")
     elif r["ets_handbook"] == "yes":
@@ -196,9 +218,10 @@ def main():
             priority = "supporting"
         else:
             priority = "low"
+        wk = WIKT.get(w["id"])
         if hit:
             status = "list-verified"
-        elif wn_in and wn_pos_ok:
+        elif (wn_in and wn_pos_ok) or wk:
             status = "dictionary-verified"
         elif comp_ok:
             status = "components-only"
@@ -212,6 +235,12 @@ def main():
             notes.append(f"pos-check: app says {pos}, WordNet has {'/'.join(wn_pos)}")
         if pos in ("prep", "conj"):
             notes.append("function word: WordNet does not list prepositions/conjunctions")
+        if word.lower() in SENSE_SPELLING:
+            notes.append(f"matched under the spelling '{SENSE_SPELLING[word.lower()]}' (same meaning as in the app)")
+        review = DECISIONS.get(w["id"])
+        if review:
+            priority = review["priority"]
+            notes.append(f"priority set by review {REVIEWED}: {review['reason']}")
         best = next((n for n in ("TSL", "BSL", "NGSL") if n in hit), None)
         src_name, src_url = SOURCE_REF[best] if best else ("unverified", "unverified")
         rows.append({
@@ -225,6 +254,7 @@ def main():
             "priority": priority, "verification_status": status,
             "source_name": src_name, "source_url": src_url,
             "frequency_evidence": (f"{best} rank {hit[best]['rank']}" + (f", SFI {hit[best]['sfi']}" if hit[best].get("sfi") else "")) if best else "unverified",
+            "wiktionary": ("yes (" + "/".join(wk["pos"]) + ")") if wk else "not checked",
             "notes": " | ".join(notes),
             "origin": "added-2026-12" if w["id"] in added else "original",
         })

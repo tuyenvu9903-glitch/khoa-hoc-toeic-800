@@ -157,7 +157,7 @@ const rows: Row[] = [
   // hotel
   ["hotel", "accommodation", "n", "chỗ ở", "a place to stay, such as a hotel room", "lodging", "Accommodation is included in the tour price."],
   ["hotel", "complimentary", "adj", "miễn phí (được tặng kèm)", "given free as a courtesy", "free of charge", "Complimentary breakfast is served daily."],
-  ["hotel", "amenities", "n", "tiện nghi", "useful or pleasant features of a place", "facilities", "The hotel offers amenities such as a pool and gym."],
+  ["hotel", "amenity", "n", "tiện nghi (thường dùng số nhiều: amenities)", "useful or pleasant features of a place", "facilities", "The hotel offers amenities such as a pool and gym."],
   ["hotel", "occupancy", "n", "tỷ lệ/mức sử dụng phòng", "the number of rooms in use at a given time", "", "Hotel occupancy is highest in July."],
   ["hotel", "concierge", "n", "nhân viên hỗ trợ khách (khách sạn)", "a hotel employee who helps guests with requests", "", "Ask the concierge to book a taxi."],
   ["hotel", "facility", "n", "cơ sở vật chất, tiện ích", "a building or service provided for a purpose", "", "The fitness facility opens at 6 a.m."],
@@ -313,8 +313,8 @@ function slug(s: string): string {
 }
 
 for (const pack of [...dayPacks, ...dayWordLists]) {
-  for (const [word, pos, meaningVi, meaningEn, paraphrase, example] of pack.words) {
-    rows.push([pack.topic, word, pos, meaningVi, meaningEn, paraphrase, example]);
+  for (const [word, pos, meaningVi, meaningEn, paraphrase, example, topic] of pack.words) {
+    rows.push([topic ?? pack.topic, word, pos, meaningVi, meaningEn, paraphrase, example]);
   }
 }
 
@@ -330,3 +330,18 @@ export const vocabulary: VocabWord[] = rows.map(([topic, word, pos, meaningVi, m
 }));
 
 export const vocabById = new Map(vocabulary.map((w) => [w.id, w]));
+
+/**
+ * Word ids renamed by the vocabulary review of 2026-12-01 (headword normalised to its lemma, see
+ * docs/vocab-audit/VOCAB_RECOMMENDED_CHANGES.md). Saved progress under an old id moves to the new one.
+ */
+export const VOCAB_ID_RENAMES: Record<string, string> = {
+  utensils: "utensil",
+  "probation-period": "probation",
+  "id-badge": "badge",
+  amenities: "amenity",
+  figures: "figure",
+  deliverables: "deliverable",
+  liquids: "liquid",
+  diverted: "divert",
+};

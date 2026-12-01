@@ -262,3 +262,17 @@ describe("day-by-day progression", () => {
     expect(advanceDay(s, nextDay).progress.day).toBe(8);
   });
 });
+
+describe("renamed word ids", () => {
+  it("moves saved cards from an old word id to the new one, keeping cards of removed words", () => {
+    const now = new Date("2026-12-01T09:00:00Z");
+    let s = gradeVocab(emptyState(), "colleague", "good", now);
+    const card = s.srs["colleague"]!;
+    const raw = JSON.parse(JSON.stringify({ ...s, srs: { utensils: card, airtime: card, amenities: card, amenity: { ...card, repetitions: 7 } } }));
+    s = parseState(raw);
+    expect(s.srs["utensil"]).toEqual(card);
+    expect(s.srs["utensils"]).toBeUndefined();
+    expect(s.srs["amenity"]!.repetitions).toBe(7);
+    expect(s.srs["airtime"]).toEqual(card);
+  });
+});

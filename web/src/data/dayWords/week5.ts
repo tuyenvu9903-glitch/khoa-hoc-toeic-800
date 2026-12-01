@@ -36,7 +36,7 @@ export const week5: DayWords[] = [
       ["break even", "phr", "hòa vốn", "to make neither a profit nor a loss", "", "The new store should break even in its first year."],
       ["bottom line", "n", "lợi nhuận cuối cùng; điều cốt lõi", "a company's final profit or loss", "net profit", "The new pricing has improved our bottom line."],
       ["annual report", "n", "báo cáo thường niên", "a yearly report on a company's activities and finances", "", "The annual report is available on our website."],
-      ["figures", "n", "số liệu", "numbers, especially official amounts", "numbers", "The latest sales figures look very good."],
+      ["figure", "n", "con số; số liệu (thường dùng số nhiều)", "a number, especially an official amount", "number", "The latest sales figures look very good."],
       ["accounts payable", "n", "các khoản phải trả", "money a company owes to suppliers", "", "Invoices are processed by the accounts payable team."],
     ],
   },
