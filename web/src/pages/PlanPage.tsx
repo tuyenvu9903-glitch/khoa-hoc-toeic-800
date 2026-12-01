@@ -7,10 +7,12 @@ import { useAppState } from "../lib/store";
 import type { Profile } from "../lib/state";
 
 const PART_LABEL: Record<string, string> = {
+  "1": "Part 1 · Mô tả tranh",
   "2": "Part 2 · Hỏi – đáp",
   "3": "Part 3 · Hội thoại",
   "4": "Part 4 · Bài nói",
   "5": "Part 5 · Điền câu",
+  "6": "Part 6 · Điền đoạn văn",
   "7": "Part 7 · Đọc hiểu",
 };
 

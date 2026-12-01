@@ -44,6 +44,8 @@ npm run build
 - `web/src/data/curriculum.ts`: giáo trình 8 tuần, 56 ngày, skill tree, mẫu nhiệm vụ.
 - `web/src/data/vocabulary.ts`: từ vựng theo chủ đề.
 - `web/src/data/listening.ts`, `reading.ts`: câu luyện Nghe (Part 2–4) và Đọc (Part 5, 7), tự soạn.
+- `web/src/data/part1.ts`: Part 1 (mô tả tranh). Tranh là hình minh họa SVG tự vẽ trong `web/src/components/Part1Scene.tsx`.
+- `web/src/data/part6.ts`: Part 6 (điền đoạn văn), mỗi đoạn 4 chỗ trống gồm 1 câu chèn câu.
 - `web/src/data/dailyPlan.ts`: bài học từng ngày của lộ trình 56 ngày.
 - `CLAUDE.md` và `.claude/skills/`: hướng dẫn cho Claude Code (thêm từ vựng, thêm câu hỏi, push).
 - `web/src/domain/`: adaptive, nhiệm vụ hằng ngày, ngày/tuần, điểm, SRS, phiên luyện từ, chế độ Học, game Bắn gà và Gõ từ.

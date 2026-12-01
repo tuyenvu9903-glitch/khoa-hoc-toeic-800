@@ -9,6 +9,8 @@ import {
   type ScriptSpeaker,
 } from "../data/listening";
 import { packByDay } from "../data/dayPacks";
+import { part1Items, type Part1Item } from "../data/part1";
+import { Part1Picture } from "../components/Part1Scene";
 import { shuffle, shuffleOptions } from "../domain/learn";
 import { firstListeningDay, listeningUnlocked } from "../domain/progress";
 import { localDateKey, markMissionDone, recordAnswer } from "../lib/state";
@@ -18,6 +20,7 @@ import { stopMascot } from "../voice/mascotVoice";
 import { canSpeech, playScript, type ScriptLine } from "../lib/speech";
 import { update, useAppState } from "../lib/store";
 
+const PART1_COUNT = 6;
 const PART2_COUNT = 10;
 const SETS_PER_SESSION = 3;
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -28,7 +31,7 @@ const SPEEDS = [
 ];
 const SPEAKER_LABEL: Record<ScriptSpeaker, string> = { M: "Man", W: "Woman", M2: "Man 2", W2: "Woman 2" };
 
-type Mode = { kind: "p2"; items: Part2Item[] } | { kind: "sets"; part: "3" | "4"; sets: ListeningSet[] } | null;
+type Mode = { kind: "p1"; items: Part1Item[] } | { kind: "p2"; items: Part2Item[] } | { kind: "sets"; part: "3" | "4"; sets: ListeningSet[] } | null;
 type Result = { correct: number; total: number };
 
 function usePlayer(rate: number) {
@@ -203,6 +206,119 @@ export function Part2Session({ items: raw, rate, onDone, onExit }: { items: Part
         )}
       </div>
       <p className="mt-3 text-xs text-slate-500">Phím tắt: A / B / C để chọn, Enter để sang câu tiếp.</p>
+    </div>
+  );
+}
+
+/** Part 1: look at the picture, hear four statements (not printed), pick the one that fits. */
+export function Part1Session({ items: raw, rate, onDone, onExit }: { items: Part1Item[]; rate: number; onDone: (r: Result) => void; onExit: () => void }) {
+  const items = useMemo(() => raw.map((i) => shuffleOptions(i)), [raw]);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [correct, setCorrect] = useState(0);
+  const startedAt = useRef(Date.now());
+  const player = usePlayer(rate);
+  const coach = useCoach();
+  const item = items[index]!;
+
+  const script = (it: Part1Item): ScriptLine[] => it.options.map((o, i) => ({ speaker: it.speaker, text: `${LETTERS[i]}. ${o}` }));
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+    player.play(script(item));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index]);
+
+  const choose = (i: number) => {
+    if (picked !== null) return;
+    player.stop();
+    setPicked(i);
+    const ok = i === item.answer;
+    if (ok) setCorrect((c) => c + 1);
+    coach.react({ correct: ok, skillCode: item.skill, responseMs: Date.now() - startedAt.current });
+    update((s) =>
+      recordAnswer(s, { questionId: item.id, skillCode: item.skill, part: "1", correct: ok, responseMs: Date.now() - startedAt.current, chosen: item.options[i] }),
+    );
+  };
+
+  const next = () => {
+    if (index + 1 >= items.length) {
+      player.stop();
+      onDone({ correct, total: items.length });
+      return;
+    }
+    setPicked(null);
+    setIndex(index + 1);
+  };
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const k = e.key.toLowerCase();
+      const i = ["a", "b", "c", "d"].indexOf(k);
+      if (picked === null && i >= 0) choose(i);
+      else if (picked !== null && (k === "enter" || k === " ")) {
+        e.preventDefault();
+        next();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  return (
+    <div>
+      <div className="mb-3 flex items-center justify-between text-sm text-slate-500">
+        <button onClick={onExit} className="hover:text-slate-800">← Thoát</button>
+        <span>Câu {index + 1}/{items.length}</span>
+      </div>
+      <div className="card p-6 sm:p-8">
+        <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Part 1 · Mô tả tranh</p>
+        <p className="mt-2 text-slate-700">Nhìn tranh, nghe 4 câu mô tả và chọn câu đúng nhất. Đề thi thật không in chữ.</p>
+        <Part1Picture scene={item.scene} alt={item.alt} className="mx-auto mt-4 max-w-md" />
+        <div className="mt-4"><PlayerBar playing={player.playing} onPlay={() => player.play(script(item))} onStop={player.stop} /></div>
+
+        <div className="mt-5 grid grid-cols-4 gap-3">
+          {item.options.map((_, i) => {
+            const state =
+              picked === null
+                ? "border-slate-200 bg-white hover:border-brand-400"
+                : i === item.answer
+                  ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+                  : i === picked
+                    ? "border-rose-400 bg-rose-50 text-rose-800"
+                    : "border-slate-200 bg-white opacity-60";
+            return (
+              <button
+                key={i}
+                onClick={() => choose(i)}
+                disabled={picked !== null}
+                className={`rounded-xl border py-4 text-2xl font-bold transition ${state}`}
+              >
+                {LETTERS[i]}
+              </button>
+            );
+          })}
+        </div>
+
+        {picked !== null && (
+          <div className="mt-5">
+            <p className={`font-semibold ${picked === item.answer ? "text-emerald-700" : "text-rose-700"}`}>
+              {picked === item.answer ? "✓ Chính xác" : `✗ Đáp án đúng là ${LETTERS[item.answer]}`}
+            </p>
+            <CoachReaction line={coach.line} className="mt-3" />
+            <div className="mt-3 space-y-1 text-sm">
+              {item.options.map((o, i) => (
+                <p key={i} className={i === item.answer ? "font-medium text-emerald-800" : "text-slate-600"}>
+                  ({LETTERS[i]}) {o}
+                </p>
+              ))}
+            </div>
+            <Explain text={item.explainVi} />
+            <button onClick={next} className="btn-primary mt-5">{index + 1 >= items.length ? "Xem kết quả" : "Câu tiếp →"}</button>
+          </div>
+        )}
+      </div>
+      <p className="mt-3 text-xs text-slate-500">Phím tắt: A / B / C / D để chọn, Enter để sang câu tiếp.</p>
     </div>
   );
 }
@@ -412,11 +528,12 @@ export function ListeningPage() {
   const pack = packByDay.get(day);
   const [params, setParams] = useSearchParams();
   const [mode, setMode] = useState<Mode | { kind: "today" }>(null);
-  const open = (part: "2" | "3" | "4") => listeningUnlocked(day, part);
-  // Deep links from the daily plan: /listening?today=1 or /listening?part=2|3|4 (only parts already reached).
+  const open = (part: "1" | "2" | "3" | "4") => listeningUnlocked(day, part);
+  // Deep links from the daily plan: /listening?today=1 or /listening?part=1|2|3|4 (only parts already reached).
   useEffect(() => {
     const part = params.get("part");
     if (params.get("today") && pack) setMode({ kind: "today" });
+    else if (part === "1" && open("1")) setMode({ kind: "p1", items: shuffle(part1Items).slice(0, PART1_COUNT) });
     else if (part === "2" && open("2")) setMode({ kind: "p2", items: shuffle(part2Items).slice(0, PART2_COUNT) });
     else if (part === "3" && open("3")) setMode({ kind: "sets", part: "3", sets: shuffle(part3Sets).slice(0, SETS_PER_SESSION) });
     else if (part === "4" && open("4")) setMode({ kind: "sets", part: "4", sets: shuffle(part4Sets).slice(0, SETS_PER_SESSION) });
@@ -425,7 +542,7 @@ export function ListeningPage() {
   }, []);
   const [rate, setRate] = useState(0.95);
   const [result, setResult] = useState<Result | null>(null);
-  const counts = useMemo(() => ({ p2: part2Items.length, p3: part3Sets.length, p4: part4Sets.length }), []);
+  const counts = useMemo(() => ({ p1: part1Items.length, p2: part2Items.length, p3: part3Sets.length, p4: part4Sets.length }), []);
 
   const leave = () => {
     setMode(null);
@@ -451,6 +568,9 @@ export function ListeningPage() {
       {mode !== null && <StartLine />}
       {mode?.kind === "today" && (
         <div className="mt-5"><TodaySession day={day} rate={rate} onDone={finish} onExit={leave} /></div>
+      )}
+      {mode?.kind === "p1" && (
+        <div className="mt-5"><Part1Session items={mode.items} rate={rate} onDone={finish} onExit={leave} /></div>
       )}
       {mode?.kind === "p2" && (
         <div className="mt-5"><Part2Session items={mode.items} rate={rate} onDone={finish} onExit={leave} /></div>
@@ -498,7 +618,19 @@ export function ListeningPage() {
           </div>
 
           <h2 className="mt-6 text-sm font-semibold text-slate-500">Luyện thêm (các phần đã học tới)</h2>
-          <section className="mt-3 grid gap-4 sm:grid-cols-3" aria-label="Chọn phần luyện">
+          <section className="mt-3 grid gap-4 sm:grid-cols-2" aria-label="Chọn phần luyện">
+            <ModeCard
+              icon="🖼️"
+              tone="bg-p-purple"
+              title="Part 1 · Mô tả tranh"
+              desc={`Nhìn tranh, nghe 4 câu mô tả không in chữ. ${PART1_COUNT} tranh mỗi lượt (có ${counts.p1} tranh).`}
+              action="Bắt đầu"
+              lockedUntil={open("1") ? null : firstListeningDay("1")}
+              onClick={() => {
+                setResult(null);
+                setMode({ kind: "p1", items: shuffle(part1Items).slice(0, PART1_COUNT) });
+              }}
+            />
             <ModeCard
               icon="💬"
               tone="bg-p-blue"

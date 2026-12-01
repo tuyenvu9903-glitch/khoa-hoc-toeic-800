@@ -2,8 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { PART5_SKILLS, part5Items, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
 import { packByDay } from "../data/dayPacks";
+import { fillBlanks, PART6_SKILLS, part6Sets, type Part6Set } from "../data/part6";
+import { printedBlank } from "../domain/exam";
+import { PassageText } from "../components/PassageText";
 import { shuffle, shuffleOptions } from "../domain/learn";
-import { firstGrammarDay, part7BankUnlocked, unlockedGrammar } from "../domain/progress";
+import { firstGrammarDay, firstPart6Day, part6Unlocked, part7BankUnlocked, unlockedGrammar } from "../domain/progress";
 import { localDateKey, markMissionDone, recordAnswer } from "../lib/state";
 import { CoachReaction, SessionResult as ResultCard, StartLine } from "../components/Voice";
 import { useCoach } from "../voice/useVoice";
@@ -11,6 +14,7 @@ import { update, useAppState } from "../lib/store";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 const PART5_COUNT = 10;
+const PART6_SETS = 2;
 const PART7_SETS = 2;
 
 export type SessionResult = { correct: number; total: number };
@@ -241,8 +245,102 @@ export function Part7Session({
   );
 }
 
-type Kind = "p5" | "p7";
-type Mode = { kind: "p5"; items: Part5Item[] } | { kind: "p7"; sets: Part7Set[] } | null;
+/** Part 6: a passage with four numbered blanks (one is a whole sentence), answered together then checked. */
+export function Part6Session({ sets: raw, onDone, onExit }: { sets: Part6Set[]; onDone: (r: SessionResult) => void; onExit: () => void }) {
+  const sets = useMemo(() => raw.map((st) => ({ ...st, questions: st.questions.map((qq) => shuffleOptions(qq)) })), [raw]);
+  const [index, setIndex] = useState(0);
+  const set = sets[index]!;
+  const [picks, setPicks] = useState<(number | null)[]>([null, null, null, null]);
+  const [submitted, setSubmitted] = useState(false);
+  const [correct, setCorrect] = useState(0);
+  const startedAt = useRef(Date.now());
+  const coach = useCoach();
+
+  const submit = () => {
+    setSubmitted(true);
+    const ms = (Date.now() - startedAt.current) / set.questions.length;
+    update((s) =>
+      set.questions.reduce(
+        (st, qq, i) =>
+          recordAnswer(st, {
+            questionId: `${set.id}-q${i + 1}`,
+            skillCode: qq.skill,
+            part: "6",
+            correct: picks[i] === qq.answer,
+            chosen: picks[i] != null ? qq.options[picks[i]!] : undefined,
+            responseMs: ms,
+            errorClass: qq.skill.endsWith("vocab") ? "vocabulary_gap" : qq.skill.endsWith("grammar") ? "grammar_gap" : "reading_gap",
+          }),
+        s,
+      ),
+    );
+    setCorrect((c) => c + set.questions.filter((qq, i) => picks[i] === qq.answer).length);
+    set.questions.forEach((qq, i) => coach.react({ correct: picks[i] === qq.answer, skillCode: qq.skill, responseMs: ms }));
+  };
+  const next = () => {
+    if (index + 1 >= sets.length) {
+      onDone({ correct, total: sets.length * 4 });
+      return;
+    }
+    setPicks([null, null, null, null]);
+    setSubmitted(false);
+    setIndex(index + 1);
+    startedAt.current = Date.now();
+  };
+  const skillLabel = (code: string) => PART6_SKILLS.find((s) => s.code === code)?.label ?? "";
+
+  return (
+    <div>
+      <div className="mb-3 flex items-center justify-between text-sm text-slate-500">
+        <button onClick={onExit} className="hover:text-slate-800">← Thoát</button>
+        <span>Đoạn văn {index + 1}/{sets.length}</span>
+      </div>
+      <div className="grid gap-5 lg:grid-cols-2">
+        <article className="card p-6">
+          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Part 6 · {set.title}</p>
+          <PassageText text={fillBlanks(set.passage, printedBlank)} className="mt-3 text-[15px] leading-relaxed text-slate-800" />
+        </article>
+        <div className="card p-6">
+          <ol className="space-y-5">
+            {set.questions.map((qq, qi) => (
+              <li key={qi}>
+                <p className="font-semibold text-slate-900">
+                  Chỗ trống ({qi + 1})
+                  {submitted && <span className="ml-2 text-xs font-medium text-slate-400">{skillLabel(qq.skill)}</span>}
+                </p>
+                <div className="mt-2 grid gap-2">
+                  {qq.options.map((o, oi) => (
+                    <button
+                      key={oi}
+                      disabled={submitted}
+                      onClick={() => setPicks((p) => p.map((v, i) => (i === qi ? oi : v)))}
+                      className={`rounded-xl border px-4 py-2 text-left text-sm transition ${optionStyle(submitted, oi === qq.answer, picks[qi] === oi)}`}
+                    >
+                      <span className="mr-2 font-semibold text-slate-400">({LETTERS[oi]})</span>
+                      {o}
+                    </button>
+                  ))}
+                </div>
+                {submitted && <Explain text={qq.explainVi} />}
+              </li>
+            ))}
+          </ol>
+          {!submitted ? (
+            <button onClick={submit} disabled={picks.some((p) => p === null)} className="btn-primary mt-6">Chốt đáp án</button>
+          ) : (
+            <>
+              <CoachReaction line={coach.line} className="mt-6" />
+              <button onClick={next} className="btn-primary mt-4">{index + 1 >= sets.length ? "Xem kết quả" : "Đoạn tiếp →"}</button>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type Kind = "p5" | "p6" | "p7";
+type Mode = { kind: "p5"; items: Part5Item[] } | { kind: "p6"; sets: Part6Set[] } | { kind: "p7"; sets: Part7Set[] } | null;
 
 function pickPart5(skills: Set<string>, only: string | null): Part5Item[] {
   const pool = part5Items.filter((i) => (only ? i.skill === only : skills.has(i.skill)));
@@ -255,11 +353,12 @@ export function ReadingPage() {
   const pack = packByDay.get(day);
   const skills = useMemo(() => unlockedGrammar(day), [day]);
   const bank7Open = part7BankUnlocked(day);
+  const bank6Open = part6Unlocked(day);
   const [params, setParams] = useSearchParams();
   const [mode, setMode] = useState<Mode>(null);
   const [result, setResult] = useState<(SessionResult & { kind: Kind }) | null>(null);
 
-  // Deep links from the daily plan: /reading?today=p5|p7, /reading?part=5&skill=…, /reading?part=7
+  // Deep links from the daily plan: /reading?today=p5|p7, /reading?part=5&skill=…, /reading?part=6|7
   useEffect(() => {
     const today = params.get("today");
     const part = params.get("part");
@@ -267,6 +366,7 @@ export function ReadingPage() {
     if (today === "p5" && pack) setMode({ kind: "p5", items: pack.part5 });
     else if (today === "p7" && pack) setMode({ kind: "p7", sets: [pack.part7] });
     else if (part === "5") setMode({ kind: "p5", items: pickPart5(skills, skill && skills.has(skill) ? skill : null) });
+    else if (part === "6" && bank6Open) setMode({ kind: "p6", sets: shuffle(part6Sets).slice(0, PART6_SETS) });
     else if (part === "7" && bank7Open) setMode({ kind: "p7", sets: shuffle(part7Sets).slice(0, PART7_SETS) });
     // Run once on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -289,6 +389,7 @@ export function ReadingPage() {
       {mode !== null && <StartLine />}
 
       {mode?.kind === "p5" && <div className="mx-auto mt-5 max-w-3xl"><Part5Session items={mode.items} onDone={finish("p5")} onExit={exit} /></div>}
+      {mode?.kind === "p6" && <div className="mt-5"><Part6Session sets={mode.sets} onDone={finish("p6")} onExit={exit} /></div>}
       {mode?.kind === "p7" && <div className="mt-5"><Part7Session sets={mode.sets} onDone={finish("p7")} onExit={exit} /></div>}
 
       {mode === null && (
@@ -352,6 +453,28 @@ export function ReadingPage() {
                 );
               })}
             </div>
+          </section>
+
+          <section className={`card mt-4 p-5 ${bank6Open ? "" : "opacity-60"}`}>
+            <div className="flex items-start gap-3">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-p-mint text-xl" aria-hidden>{bank6Open ? "🧩" : "🔒"}</span>
+              <div className="flex-1">
+                <h2 className="font-bold">Part 6 · Điền vào đoạn văn</h2>
+                <p className="mt-1 text-sm text-slate-600">
+                  E-mail, thông báo, thư, bài báo. Mỗi đoạn 4 chỗ trống: ngữ pháp, từ vựng, từ nối và chèn câu. {PART6_SETS} đoạn mỗi lượt (có {part6Sets.length} đoạn).
+                </p>
+              </div>
+            </div>
+            <button
+              disabled={!bank6Open}
+              onClick={() => {
+                setResult(null);
+                setMode({ kind: "p6", sets: shuffle(part6Sets).slice(0, PART6_SETS) });
+              }}
+              className="btn-primary mt-4"
+            >
+              {bank6Open ? "Bắt đầu" : `Mở từ Ngày ${firstPart6Day() ?? "?"}`}
+            </button>
           </section>
 
           <section className={`card mt-4 p-5 ${bank7Open ? "" : "opacity-60"}`}>

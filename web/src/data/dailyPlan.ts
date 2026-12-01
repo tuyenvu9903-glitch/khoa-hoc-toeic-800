@@ -12,13 +12,13 @@ export type DayPlan = {
   vocabTopic: VocabTopic;
   /** Part 5 skill code drilled in the grammar mission. */
   grammar: string;
-  listeningPart: "2" | "3" | "4";
-  readingPart: "5" | "7";
+  listeningPart: "1" | "2" | "3" | "4";
+  readingPart: "5" | "6" | "7";
   /** Weekend checkpoint days take the mini test. */
   test?: boolean;
 };
 
-type Row = [title: string, lesson: string[], vocab: VocabTopic, grammar: string, listening: "2" | "3" | "4", reading: "5" | "7", test?: boolean];
+type Row = [title: string, lesson: string[], vocab: VocabTopic, grammar: string, listening: DayPlan["listeningPart"], reading: DayPlan["readingPart"], test?: boolean];
 
 const G = (s: string) => `R.P5.${s}`;
 
@@ -28,6 +28,7 @@ const rows: Row[] = [
     "Đề Listening & Reading: 200 câu, 120 phút. Nghe 100 câu (Part 1–4, 45 phút), Đọc 100 câu (Part 5–7, 75 phút).",
     "Mục tiêu 800 ≈ Nghe 420 + Đọc 380: cần đúng khoảng 85/100 câu nghe và 78/100 câu đọc.",
     "Part 5 (30 câu): mỗi câu chỉ nên mất 20–30 giây. Đọc đáp án trước để biết câu hỏi về từ loại, thì hay từ vựng.",
+    "Part 1 (6 câu, tranh): nhìn tranh trước khi nghe, đoán người đang làm gì, vật ở đâu. Tranh không có người thì loại ngay câu có \"is being + V3\" hay nhắc tới người.",
   ], "workplace", G("wordform"), "2", "5"],
   ["Từ loại: danh – tính – trạng", [
     "Đuôi danh từ: -tion, -ment, -ness, -ity, -ance. Tính từ: -ive, -ful, -able, -al, -ous. Trạng từ: thường là tính từ + -ly.",
@@ -160,11 +161,12 @@ const rows: Row[] = [
     "Câu hỏi về trích dẫn (\"According to Ms. X…\") → tìm đoạn có tên người đó.",
     "Từ đồng nghĩa (\"The word 'X' is closest in meaning to\"): thay vào câu xem có hợp nghĩa không.",
   ], "restaurant", G("prep"), "4", "7"],
-  ["Quản lý thời gian phần Đọc", [
-    "Phân bổ 75 phút: Part 5 ~10 phút, Part 6 ~8 phút, Part 7 ~55 phút.",
-    "Câu Part 5 quá 30 giây → đoán rồi đi tiếp, đánh dấu để quay lại.",
-    "Tô hết đáp án trước khi hết giờ: TOEIC không trừ điểm câu sai.",
-  ], "customer_service", G("sva"), "2", "5"],
+  ["Part 6: điền vào đoạn văn + quản lý thời gian", [
+    "Part 6 có 4 đoạn văn, mỗi đoạn 4 chỗ trống: ngữ pháp, từ vựng, từ nối và một câu chèn cả câu.",
+    "Đừng chỉ đọc câu có chỗ trống: thì của động từ và từ nối thường phụ thuộc câu trước/sau (ví dụ email nói về việc SẮP xảy ra → thì tương lai).",
+    "Câu chèn câu: chọn câu nối được với ý ngay trước và ngay sau; loại câu mâu thuẫn hoặc lạc đề. Đại từ (it, this, they) phải có thứ để thay thế.",
+    "Phân bổ 75 phút: Part 5 ~10 phút, Part 6 ~8 phút, Part 7 ~55 phút. Tô hết đáp án trước khi hết giờ: TOEIC không trừ điểm câu sai.",
+  ], "customer_service", G("sva"), "2", "6"],
   ["Ôn tập tuần 4 + Mini test", [
     "Làm mini test. Đánh giá Part 7: mất bao nhiêu phút mỗi bài?",
     "Xem lại câu sai: sai do không tìm được thông tin hay do bẫy paraphrase?",
@@ -195,13 +197,13 @@ const LATER_WEEKS: { theme: string; points: [string, string, string] }[] = [
     "Ngủ đủ, ôn từ vựng nhẹ nhàng; ngày trước khi thi không luyện đề nặng.",
   ] },
 ];
-const CYCLE: { grammar: string; listening: "2" | "3" | "4"; reading: "5" | "7"; vocab: VocabTopic; label: string }[] = [
+const CYCLE: { grammar: string; listening: DayPlan["listeningPart"]; reading: DayPlan["readingPart"]; vocab: VocabTopic; label: string }[] = [
   { grammar: G("wordform"), listening: "2", reading: "5", vocab: "workplace", label: "Part 2 + Part 5" },
   { grammar: G("tense"), listening: "3", reading: "7", vocab: "meeting", label: "Part 3 + Part 7" },
   { grammar: G("sva"), listening: "4", reading: "7", vocab: "travel", label: "Part 4 + Part 7" },
-  { grammar: G("prep"), listening: "2", reading: "5", vocab: "hotel", label: "Part 2 + Part 5" },
+  { grammar: G("prep"), listening: "1", reading: "5", vocab: "hotel", label: "Part 1 + Part 5" },
   { grammar: G("passive"), listening: "3", reading: "7", vocab: "delivery", label: "Part 3 + Part 7" },
-  { grammar: G("gerund"), listening: "4", reading: "5", vocab: "customer_service", label: "Part 4 + Part 5" },
+  { grammar: G("gerund"), listening: "4", reading: "6", vocab: "customer_service", label: "Part 4 + Part 6" },
 ];
 
 for (const [wi, w] of LATER_WEEKS.entries()) {
@@ -242,7 +244,7 @@ export function missionLink(kind: string, plan: DayPlan): string | null {
     case "listening":
       return pack ? "/listening?today=1" : `/listening?part=${plan.listeningPart}`;
     case "reading":
-      return pack ? "/reading?today=p7" : plan.readingPart === "5" ? "/reading?part=5" : "/reading?part=7";
+      return pack ? "/reading?today=p7" : `/reading?part=${plan.readingPart}`;
     case "mini_test":
       return "/mini-test";
     default:

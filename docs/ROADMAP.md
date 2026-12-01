@@ -8,8 +8,8 @@ Status as of 2026-11-19. Work is incremental on the existing React/TS/Vite/Tailw
 |------|------|-----|
 | Curriculum | 56-day plan, day-by-day gating (`domain/progress.ts`), lesson notes per day | Day packs only for weeks 1–2; no per-day review/assessment step; workload not adjusted by weaknesses |
 | Vocabulary | 628 words, 18 topics, SRS, Learn/Flash/2 games, 11-group 2,000 target | No IPA, VI example translation, synonyms/antonyms, collocations, difficulty; no notebook; no weekly test |
-| Listening | Part 2 (24 + 56 in packs), Part 3 (6), Part 4 (5); browser TTS with 2 voices | No Part 1 (photos); no exam-mode playback rules; TTS only (no recorded audio) |
-| Reading | Part 5 (42 + 56 in packs), Part 7 single passages (5 + 14 in packs) | No Part 6; no double/triple passages; no NOT/EXCEPT or vocabulary-in-context items; no evidence highlighting |
+| Listening | Part 1 (12, original SVG pictures), Part 2 (24 + 56 in packs), Part 3 (6), Part 4 (5); browser TTS with 2 voices | Part 1 in day packs; TTS only (no recorded audio) |
+| Reading | Part 5 (42 + 56 in packs), Part 6 (6 passages, opens day 27), Part 7 single passages (5 + 14 in packs) | More Part 6 sets; no double/triple passages; no NOT/EXCEPT or vocabulary-in-context items; no evidence highlighting |
 | Exam | Mini test (16 q, 20 min) | No realistic exam UI (navigator, answer sheet, flags, auto-submit); no 200-question mock; no L/R score estimate |
 | Adaptive | Skill stats (EMA accuracy, response time), error log, weakest-skill focus in missions | Recommendations not driving which items are served; no retention metric |
 | Analytics | Score ring, top weaknesses, streak | No time studied, weekly accuracy, vocab mastery, weekly report |
@@ -22,7 +22,8 @@ Pages source is set to GitHub Actions (2026-11-19).
 - **Audio (decided 2026-11-19): keep browser speech synthesis for now.** The player already accepts an
   optional MP3 per listening group (`audioSrc`, files in `web/public/audio/`) and falls back to speech, so
   recorded or generated audio can be added later without code changes.
-- **Part 1 photos** must be free to reuse (Unsplash/Pexels licence), stored in `web/public/photos/`.
+- **Part 1 pictures (decided 2026-12-01):** original flat SVG illustrations drawn in code
+  (`components/Part1Scene.tsx`) instead of photos, so there is nothing to license or download.
 - **IPA** is generated from the CMU Pronouncing Dictionary (BSD licence) by a script, not typed by hand.
 - **Scores** are estimates from a conversion table, always labelled as unofficial.
 

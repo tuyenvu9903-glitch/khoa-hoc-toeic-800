@@ -68,7 +68,7 @@ export function MockTestPage() {
         <div className={`card flex flex-col p-5 ${unlocked ? "" : "opacity-60"}`}>
           <h2 className="font-bold">📝 Đề rút gọn</h2>
           <p className="mt-1 flex-1 text-sm text-slate-600">
-            50 câu: Nghe 25 câu (Part 2–4, khoảng 20 phút), Đọc khoảng 25 câu (Part 5, 7, tính giờ theo nhịp thi thật). Mỗi lần làm là một đề trộn mới.
+            Khoảng 50 câu, đủ 7 Part: Nghe 25 câu (Part 1–4, khoảng 20 phút), Đọc khoảng 25 câu (Part 5–7, tính giờ theo nhịp thi thật). Mỗi lần làm là một đề trộn mới.
           </p>
           <button onClick={start} disabled={!unlocked} className="btn-primary mt-4 self-start">Vào phòng thi</button>
         </div>

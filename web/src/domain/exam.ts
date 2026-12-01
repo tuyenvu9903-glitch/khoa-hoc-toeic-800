@@ -1,5 +1,7 @@
 // Exam engine model: papers made of listening/reading sections, scoring and score estimates.
 import type { ListeningSet, Part2Item } from "../data/listening";
+import type { Part1Item, Part1Scene } from "../data/part1";
+import { fillBlanks, type Part6Set } from "../data/part6";
 import type { Part5Item, Part7Set } from "../data/reading";
 import type { ScriptLine } from "../lib/speech";
 import { shuffleOptions, type Rng } from "./learn";
@@ -12,7 +14,7 @@ export type ExamQuestion = {
   number: number;
   part: ExamPart;
   skill: string;
-  /** Printed question text; null for Part 1/2 where only the letters are printed. */
+  /** Printed question text; null for Part 1/2 where only the letters are printed (Part 6: the blank). */
   question: string | null;
   options: string[];
   answer: number;
@@ -26,7 +28,9 @@ export type ExamGroup = {
   script?: ScriptLine[];
   /** Listening: a recorded MP3 under /audio/, used instead of speech synthesis when present. */
   audioSrc?: string;
-  /** Reading: one or more passages (Part 6/7). */
+  /** Part 1: the picture in the test book. */
+  picture?: { scene: Part1Scene; alt: string };
+  /** Reading: one or more passages (Part 6/7). Part 6 blanks are written {1}…{4} until the paper is numbered. */
   passages?: { title: string; text: string }[];
   questions: ExamQuestion[];
 };
@@ -44,6 +48,17 @@ export function answerWindowSeconds(group: { part: ExamPart; questions: readonly
 type Draft = Omit<ExamQuestion, "number">;
 
 const LETTERS = ["A", "B", "C", "D"];
+
+export function groupFromPart1(item: Part1Item, rng: Rng = Math.random): Omit<ExamGroup, "questions"> & { questions: Draft[] } {
+  const q = shuffleOptions(item, rng);
+  return {
+    id: item.id,
+    part: "1",
+    picture: { scene: item.scene, alt: item.alt },
+    script: q.options.map((o, i) => ({ speaker: item.speaker, text: `${LETTERS[i]}. ${o}` })),
+    questions: [{ id: item.id, part: "1", skill: item.skill, question: null, options: [...q.options], answer: q.answer, explainVi: q.explainVi }],
+  };
+}
 
 export function groupFromPart2(item: Part2Item, rng: Rng = Math.random): Omit<ExamGroup, "questions"> & { questions: Draft[] } {
   const q = shuffleOptions(item, rng);
@@ -91,9 +106,24 @@ export function groupFromPart7(set: Part7Set, rng: Rng = Math.random): Omit<Exam
   };
 }
 
+export function groupFromPart6(set: Part6Set, rng: Rng = Math.random): Omit<ExamGroup, "questions"> & { questions: Draft[] } {
+  return {
+    id: set.id,
+    part: "6",
+    passages: [{ title: set.title, text: set.passage }],
+    questions: set.questions.map((raw, i) => {
+      const q = shuffleOptions(raw, rng);
+      return { id: `${set.id}-q${i + 1}`, part: "6", skill: q.skill, question: null, options: [...q.options], answer: q.answer, explainVi: q.explainVi };
+    }),
+  };
+}
+
 type DraftGroup = Omit<ExamGroup, "questions"> & { questions: Draft[] };
 
-/** Number all questions in paper order. */
+/** How a Part 6 blank is printed: the question number between dashes, as in the test book. */
+export const printedBlank = (number: number) => `-------(${number})-------`;
+
+/** Number all questions in paper order; Part 6 blanks get their question numbers. */
 export function buildPaper(id: string, title: string, sections: { kind: "listening" | "reading"; minutes: number; groups: DraftGroup[] }[]): ExamPaper {
   let n = 0;
   return {
@@ -101,7 +131,16 @@ export function buildPaper(id: string, title: string, sections: { kind: "listeni
     title,
     sections: sections.map((s) => ({
       ...s,
-      groups: s.groups.map((g) => ({ ...g, questions: g.questions.map((q) => ({ ...q, number: ++n })) })),
+      groups: s.groups.map((g) => {
+        const questions = g.questions.map((q) => ({ ...q, number: ++n }));
+        if (g.part !== "6") return { ...g, questions };
+        const num = (k: number) => questions[k - 1]?.number ?? k;
+        return {
+          ...g,
+          passages: g.passages?.map((p) => ({ ...p, text: fillBlanks(p.text, (k) => printedBlank(num(k))) })),
+          questions: questions.map((q) => ({ ...q, question: `Chỗ trống (${q.number})` })),
+        };
+      }),
     })),
   };
 }

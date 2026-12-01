@@ -167,12 +167,16 @@ export function programFinished(progress: Progress, srs: Record<string, SrsCard>
 const plansUpTo = (day: number) => dailyPlan.filter((p) => p.day <= day);
 const packsUpTo = (day: number): DayPack[] => plansUpTo(day).flatMap((p) => packByDay.get(p.day) ?? []);
 
-/** First day on which a listening part is studied (null if never). */
-export function firstListeningDay(part: "2" | "3" | "4"): number | null {
+/**
+ * First day on which a listening part is studied (null if never). Part 1 is taught on day 1
+ * (lesson notes of "Làm quen đề TOEIC") although week 1's listening missions are Part 2 packs.
+ */
+export function firstListeningDay(part: "1" | "2" | "3" | "4"): number | null {
+  if (part === "1") return 1;
   return dailyPlan.find((p) => p.listeningPart === part)?.day ?? null;
 }
 
-export function listeningUnlocked(day: number, part: "2" | "3" | "4"): boolean {
+export function listeningUnlocked(day: number, part: "1" | "2" | "3" | "4"): boolean {
   const first = firstListeningDay(part);
   return first !== null && first <= day;
 }
@@ -194,6 +198,16 @@ export function part7BankUnlocked(day: number): boolean {
   return first !== undefined && first <= day;
 }
 
+/** First day of Part 6 (text completion) in the plan, or null if never. */
+export function firstPart6Day(): number | null {
+  return dailyPlan.find((p) => p.readingPart === "6")?.day ?? null;
+}
+
+export function part6Unlocked(day: number): boolean {
+  const first = firstPart6Day();
+  return first !== null && first <= day;
+}
+
 export function firstTestDay(): number {
   return dailyPlan.find((p) => p.test)?.day ?? PROGRAM_DAYS;
 }
@@ -203,6 +217,6 @@ export function miniTestUnlocked(day: number): boolean {
 }
 
 /** Listening parts studied so far, for building a mini test from known material only. */
-export function studiedListeningParts(day: number): ("2" | "3" | "4")[] {
-  return (["2", "3", "4"] as const).filter((p) => listeningUnlocked(day, p));
+export function studiedListeningParts(day: number): ("1" | "2" | "3" | "4")[] {
+  return (["1", "2", "3", "4"] as const).filter((p) => listeningUnlocked(day, p));
 }

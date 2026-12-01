@@ -1,12 +1,14 @@
 // Look up any practice question by the id stored in the error log, across banks and day packs.
 import { dayPacks } from "../data/dayPacks";
 import { listeningSets, part2Items, type ListeningSet, type Part2Item } from "../data/listening";
+import { part1Items, type Part1Item, type Part1Scene } from "../data/part1";
+import { fillBlanks, part6Sets, type Part6Set } from "../data/part6";
 import { part5Items, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
 import type { ScriptLine } from "./speech";
 
 export type IndexedQuestion = {
   id: string;
-  part: "2" | "3" | "4" | "5" | "7";
+  part: "1" | "2" | "3" | "4" | "5" | "6" | "7";
   skill: string;
   /** Printed question, or the spoken prompt for Part 2. */
   question: string;
@@ -16,7 +18,35 @@ export type IndexedQuestion = {
   /** Listening script or reading passage the question belongs to. */
   script?: ScriptLine[];
   passage?: { title: string; text: string };
+  /** Part 1 picture. */
+  picture?: { scene: Part1Scene; alt: string };
 };
+
+function fromPart1(i: Part1Item): IndexedQuestion {
+  return {
+    id: i.id,
+    part: "1",
+    skill: i.skill,
+    question: "Chọn câu mô tả đúng nhất bức tranh.",
+    options: [...i.options],
+    answer: i.answer,
+    explainVi: i.explainVi,
+    picture: { scene: i.scene, alt: i.alt },
+  };
+}
+function fromPart6(s: Part6Set): IndexedQuestion[] {
+  return s.questions.map((q, n) => ({
+    id: `${s.id}-q${n + 1}`,
+    part: "6",
+    skill: q.skill,
+    question: `Chỗ trống (${n + 1}) trong đoạn văn.`,
+    options: [...q.options],
+    answer: q.answer,
+    explainVi: q.explainVi,
+    // The blank being reviewed is numbered; the other blanks show their answers.
+    passage: { title: s.title, text: fillBlanks(s.passage, (k) => (k === n + 1 ? `-------(${k})-------` : s.questions[k - 1]!.options[s.questions[k - 1]!.answer])) },
+  }));
+}
 
 function fromPart2(i: Part2Item): IndexedQuestion {
   return { id: i.id, part: "2", skill: i.skill, question: i.prompt, options: [...i.options], answer: i.answer, explainVi: i.explainVi };
@@ -50,6 +80,8 @@ function fromPart7(s: Part7Set): IndexedQuestion[] {
 }
 
 const all: IndexedQuestion[] = [
+  ...part1Items.map(fromPart1),
+  ...part6Sets.flatMap(fromPart6),
   ...part2Items.map(fromPart2),
   ...listeningSets.flatMap(fromTalk),
   ...part5Items.map(fromPart5),

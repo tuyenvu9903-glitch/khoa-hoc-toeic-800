@@ -25,6 +25,9 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
   - `vocabulary.ts`: words. Rows are `[topic, word, pos, meaningVi, meaningEn, paraphrase, example]`. `VocabTopic`, `TOPIC_LABEL` and `VOCAB_GROUPS` (the 11 groups of the 2,000-word goal) must stay in sync.
   - `listening.ts`: Part 2 items, Part 3/4 sets (scripts read by browser speech).
   - `reading.ts`: Part 5 items (blank written as `-------`), Part 7 passages.
+  - `part1.ts`: Part 1 items. Each points to a `scene` drawn in code in `components/Part1Scene.tsx`
+    (original flat SVG illustrations, no photos); a new scene needs both. Write `alt` for screen readers.
+  - `part6.ts`: Part 6 passages with blanks `{1}`…`{4}` and one sentence-insertion question (`R.P6.insert`) each.
   - `curriculum.ts`: weeks, skill tree (`L.P2.who`, `R.P5.tense`…), mission templates.
   - `dailyPlan.ts`: the 56-day lesson plan and `missionLink()` deep links.
   - `dayPacks/`: one pack per day (`weekN.ts`) tying that day's words, Part 2 items, optional Part 3/4 talk, Part 5 items and a Part 7 passage to one theme. Pack words are merged into `vocabulary`. Write the correct option first; sessions shuffle options (`shuffleOptions`).

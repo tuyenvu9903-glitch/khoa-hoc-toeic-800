@@ -2,6 +2,8 @@ import { useState } from "react";
 import { scorePaper, type ExamPaper, type ExamPart } from "../../domain/exam";
 import { VerdictLine } from "../../components/Voice";
 import { doneContext } from "../../voice/coach";
+import { Part1Picture } from "../../components/Part1Scene";
+import { PassageText } from "../../components/PassageText";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 const SPEAKER: Record<string, string> = { M: "Man", W: "Woman", M2: "Man 2", W2: "Woman 2" };
@@ -99,6 +101,7 @@ export function ExamReview({ paper, answers, actions }: { paper: ExamPaper; answ
               return (
                 <article key={g.id} className="rounded-xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{PART_NAME[g.part]}</p>
+                  {g.picture && <Part1Picture scene={g.picture.scene} alt={g.picture.alt} className="mt-2 max-w-xs" />}
                   {g.script && (
                     <details className="mt-2 text-sm">
                       <summary className="cursor-pointer text-slate-600">Lời thoại</summary>
@@ -115,7 +118,7 @@ export function ExamReview({ paper, answers, actions }: { paper: ExamPaper; answ
                   {g.passages?.map((p, i) => (
                     <details key={i} className="mt-2 text-sm">
                       <summary className="cursor-pointer text-slate-600">{p.title}</summary>
-                      <div className="mt-2 whitespace-pre-line text-slate-700">{p.text}</div>
+                      <PassageText text={p.text} className="mt-2 text-slate-700" />
                     </details>
                   ))}
                   <ol className="mt-3 space-y-4">

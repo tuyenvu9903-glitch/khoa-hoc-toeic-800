@@ -8,6 +8,8 @@ import { playScript, stopSpeech } from "../lib/speech";
 import { errorsDue, recordAnswer, type AppState } from "../lib/state";
 import { update, useAppState } from "../lib/store";
 import { CoachBubble } from "../components/Mascot";
+import { Part1Picture } from "../components/Part1Scene";
+import { PassageText } from "../components/PassageText";
 import { EmptyState } from "../components/Voice";
 import { skillTip } from "../voice/coach";
 import { pickLine, type Line } from "../voice/engine";
@@ -17,12 +19,12 @@ type ErrorEntry = AppState["errors"][number];
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 const PART_LABEL: Record<string, string> = {
-  "1": "Part 1",
+  "1": "Part 1 · Tranh",
   "2": "Part 2 · Hỏi – đáp",
   "3": "Part 3 · Hội thoại",
   "4": "Part 4 · Bài nói",
   "5": "Part 5 · Điền câu",
-  "6": "Part 6",
+  "6": "Part 6 · Điền đoạn văn",
   "7": "Part 7 · Đọc hiểu",
 };
 const CLASS_LABEL: Record<string, string> = {
@@ -83,6 +85,16 @@ function ErrorCard({ entry, q }: { entry: ErrorEntry; q: IndexedQuestion }) {
       </div>
 
       <p className="mt-3 font-medium text-slate-900">{q.question}</p>
+      {q.picture && <Part1Picture scene={q.picture.scene} alt={q.picture.alt} className="mt-2 max-w-sm" />}
+      {q.part === "1" && (
+        <button
+          type="button"
+          className="btn-ghost mt-2 !px-3 !py-1 text-xs"
+          onClick={() => playScript(order.map((i, pos) => ({ speaker: "M" as const, text: `${LETTERS[pos]}. ${q.options[i]}` })))}
+        >
+          🔊 Nghe lại 4 câu mô tả
+        </button>
+      )}
       {listening && q.script && (
         <button type="button" className="btn-ghost mt-2 !px-3 !py-1 text-xs" onClick={() => playScript(q.script!)}>
           🔊 Nghe lại đoạn hội thoại
@@ -153,7 +165,7 @@ function ErrorCard({ entry, q }: { entry: ErrorEntry; q: IndexedQuestion }) {
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer text-slate-600">{q.passage ? `Xem ${q.passage.title.toLowerCase()}` : "Xem lời thoại"}</summary>
           {q.passage ? (
-            <div className="mt-2 whitespace-pre-line text-slate-700">{q.passage.text}</div>
+            <PassageText text={q.passage.text} className="mt-2 text-slate-700" />
           ) : (
             <div className="mt-2 space-y-1 text-slate-700">{q.script!.map((l, i) => <p key={i}>{l.text}</p>)}</div>
           )}

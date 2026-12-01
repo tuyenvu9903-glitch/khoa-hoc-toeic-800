@@ -97,3 +97,34 @@ describe("papers", () => {
     expect(s.errors.length).toBe(paperQuestions(paper).length);
   });
 });
+
+import { part1Items } from "../data/part1";
+import { part6Sets } from "../data/part6";
+import { groupFromPart1, groupFromPart6, printedBlank } from "./exam";
+
+describe("Part 1 and Part 6 in papers", () => {
+  it("reads the four Part 1 statements in shuffled order with the picture attached", () => {
+    const item = part1Items[0]!;
+    const g = groupFromPart1(item, rng);
+    const q = g.questions[0]!;
+    expect(g.picture?.scene).toBe(item.scene);
+    expect(g.script!.map((l) => l.text)).toEqual(q.options.map((o, i) => `${"ABCD"[i]}. ${o}`));
+    expect(q.options[q.answer]).toBe(item.options[item.answer]);
+    expect(answerWindowSeconds(g)).toBe(5);
+  });
+
+  it("prints Part 6 blanks with the paper's question numbers", () => {
+    const set = part6Sets[0]!;
+    const paper = buildPaper("t6", "T6", [
+      { kind: "reading", minutes: 10, groups: [groupFromPart5(part5Items[0]!, rng), groupFromPart6(set, rng)] },
+    ]);
+    const g = paper.sections[0]!.groups[1]!;
+    const text = g.passages![0]!.text;
+    expect(g.questions.map((q) => q.number)).toEqual([2, 3, 4, 5]);
+    for (const n of [2, 3, 4, 5]) expect(text).toContain(printedBlank(n));
+    expect(text).not.toMatch(/\{\d\}/);
+    expect(g.questions[0]!.question).toBe("Chỗ trống (2)");
+    const r = scorePaper(paper, Object.fromEntries(g.questions.map((q) => [q.id, q.answer])));
+    expect(r.byPart["6"]).toEqual({ correct: 4, total: 4 });
+  });
+});

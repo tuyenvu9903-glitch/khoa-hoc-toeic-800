@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { answerWindowSeconds, type ExamGroup, type ExamPaper, type ExamQuestion, type ExamSection } from "../../domain/exam";
 import { playAudioOrScript, voicesReady } from "../../lib/speech";
+import { Part1Picture } from "../../components/Part1Scene";
+import { PassageText } from "../../components/PassageText";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 const fmt = (s: number) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
@@ -127,6 +129,7 @@ function ListeningGroupView({ group, answers, onAnswer }: { group: ExamGroup; an
   const printed = group.part === "3" || group.part === "4";
   return (
     <div className="space-y-5">
+      {group.picture && <Part1Picture scene={group.picture.scene} alt={group.picture.alt} className="mx-auto max-w-md" />}
       {group.questions.map((q) => (
         <QuestionBlock key={q.id} q={q} answer={answers[q.id]} onAnswer={(i) => onAnswer(q.id, i)} showOptionText={printed} />
       ))}
@@ -248,7 +251,7 @@ function ReadingSection({ section, answers, onAnswer, onDone }: { section: ExamS
               {group.passages.map((p, i) => (
                 <article key={i} className="card max-h-[70vh] overflow-y-auto p-5">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{p.title}</p>
-                  <div className="mt-2 whitespace-pre-line text-[15px] leading-relaxed text-slate-800">{p.text}</div>
+                  <PassageText text={p.text} className="mt-2 text-[15px] leading-relaxed text-slate-800" />
                 </article>
               ))}
             </div>

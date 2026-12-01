@@ -36,3 +36,15 @@ describe("unlocking", () => {
     expect(miniTestUnlocked(7)).toBe(true);
   });
 });
+
+import { firstPart6Day, part6Unlocked } from "./progress";
+
+describe("Part 1 and Part 6 unlocking", () => {
+  it("opens Part 1 on day 1 and Part 6 on its first plan day", () => {
+    expect(listeningUnlocked(1, "1")).toBe(true);
+    const first = firstPart6Day()!;
+    expect(first).toBeGreaterThan(21);
+    expect(part6Unlocked(first - 1)).toBe(false);
+    expect(part6Unlocked(first)).toBe(true);
+  });
+});
