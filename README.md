@@ -13,7 +13,7 @@ Phase 1: kiến trúc. Phase 2: lộ trình 56 ngày + Dashboard "Hôm nay tôi 
 
 ## Luyện từ vựng (kiểu Quizlet)
 
-Gần 200 từ TOEIC theo 16 chủ đề, chia vào 11 nhóm của mục tiêu 2.000 từ, kèm nghĩa tiếng Việt, ví dụ và paraphrase hay gặp.
+2.001 từ TOEIC (headword riêng biệt, không tính dạng chia của cùng một từ) theo 18 chủ đề, chia vào 11 nhóm của mục tiêu 2.000 từ, kèm nghĩa tiếng Việt, định nghĩa tiếng Anh, ví dụ và paraphrase hay gặp. Mỗi ngày trong 56 ngày có 30–43 từ riêng; `src/data/vocabularyQuality.test.ts` kiểm tra trùng từ, trùng ví dụ, thiếu nghĩa và lịch phân bổ.
 
 - **Học từ mới:** trắc nghiệm Anh→Việt, Việt→Anh, rồi gõ lại từ (cho phép thử lại một lần nếu sai một chữ). Từ sai sẽ quay lại sớm.
 - **Thẻ ghi nhớ:** thẻ lật 3D, chấm 4 mức (Chưa nhớ / Khó / Nhớ / Dễ). Phím tắt: Space lật thẻ, 1–4 chấm. Có nút nghe phát âm.

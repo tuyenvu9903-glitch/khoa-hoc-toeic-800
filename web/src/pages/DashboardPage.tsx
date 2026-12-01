@@ -6,7 +6,7 @@ import { Ring } from "../components/ui";
 import { planForDay } from "../data/dailyPlan";
 import { packByDay } from "../data/dayPacks";
 import { TOPIC_ICON } from "../data/vocabulary";
-import { PROGRAM_DAYS } from "../domain/progress";
+import { PROGRAM_DAYS, topicForDay } from "../domain/progress";
 import { currentStreak } from "../domain/streak";
 import { buildDashboard, type DashboardView } from "../lib/dashboard";
 import { buildJourney, minutesLeft, nextStep } from "../lib/journey";
@@ -98,7 +98,7 @@ export function DashboardPage({ profile }: { profile: Profile }) {
                 Ngày {day}<span className="text-slate-400">/{PROGRAM_DAYS}</span>
               </h1>
               <p className="mt-1 flex items-center gap-2 text-slate-700">
-                <span aria-hidden>{TOPIC_ICON[pack?.topic ?? plan.vocabTopic]}</span>
+                <span aria-hidden>{TOPIC_ICON[topicForDay(day)]}</span>
                 Tuần {view.week} · {pack?.theme ?? plan.title}
               </p>
             </div>

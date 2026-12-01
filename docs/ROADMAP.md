@@ -7,7 +7,7 @@ Status as of 2026-11-19. Work is incremental on the existing React/TS/Vite/Tailw
 | Area | Have | Gap |
 |------|------|-----|
 | Curriculum | 56-day plan, day-by-day gating (`domain/progress.ts`), lesson notes per day | Day packs only for weeks 1–2; no per-day review/assessment step; workload not adjusted by weaknesses |
-| Vocabulary | 628 words, 18 topics, SRS, Learn/Flash/2 games, 11-group 2,000 target | No IPA, VI example translation, synonyms/antonyms, collocations, difficulty; no notebook; no weekly test |
+| Vocabulary | 2,001 distinct headwords (all 11 groups at target ±1), 30–43 words on each of the 56 days, 18 topics, SRS, Learn/Flash/2 games, data validator | No IPA, VI example translation, synonyms/antonyms, collocations, difficulty; no notebook; no weekly test |
 | Listening | Part 1 (28 Unsplash photos; 2 per day in days 1–14), Part 2 (24 + 56 in packs), Part 3 (6), Part 4 (5); browser TTS with 2 voices | Part 1 in day packs; TTS only (no recorded audio) |
 | Reading | Part 5 (42 + 56 in packs), Part 6 (6 passages, opens day 27), Part 7 single passages (5 + 14 in packs) | More Part 6 sets; no double/triple passages; no NOT/EXCEPT or vocabulary-in-context items; no evidence highlighting |
 | Exam | Mini test (16 q, 20 min) | No realistic exam UI (navigator, answer sheet, flags, auto-submit); no 200-question mock; no L/R score estimate |
@@ -35,7 +35,7 @@ Pages source is set to GitHub Actions (2026-11-19).
    until submit, then review with explanations and estimated L/R scores. Mini test moves onto it.
    Full mock tests unlock in week 5.
 2. **Vocabulary expansion** — extend the word schema (IPA, VI example, synonyms, antonyms,
-   collocations, level); generate IPA; write day packs for weeks 3–8 to reach ≥2,000 words;
+   collocations, level); generate IPA; ~~reach ≥2,000 words~~ (done: day word lists for days 15–56); full day packs (listening/reading) for weeks 3–8;
    vocabulary notebook; weekly vocabulary test.
 3. **Question bank quality** — Part 6 sets; Part 7 double/triple passages and NOT/EXCEPT,
    vocabulary-in-context items with evidence; Part 1 with licensed photos; then Mock Test 1

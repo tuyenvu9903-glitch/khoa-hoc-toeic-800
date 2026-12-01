@@ -3,6 +3,7 @@ import { dailyPlan, missionLink, type DayPlan } from "../data/dailyPlan";
 import { weeks } from "../data/curriculum";
 import { PART5_SKILLS } from "../data/reading";
 import { TOPIC_LABEL } from "../data/vocabulary";
+import { topicForDay } from "../domain/progress";
 import { useAppState } from "../lib/store";
 import type { Profile } from "../lib/state";
 
@@ -19,7 +20,7 @@ const PART_LABEL: Record<string, string> = {
 function PracticeLinks({ plan }: { plan: DayPlan }) {
   const grammar = PART5_SKILLS.find((s) => s.code === plan.grammar)?.label ?? "Ngữ pháp";
   const links = [
-    { to: missionLink("vocab", plan)!, label: `📚 Từ vựng · ${TOPIC_LABEL[plan.vocabTopic]}`, tone: "bg-p-purple text-violet-900" },
+    { to: missionLink("vocab", plan)!, label: `📚 Từ vựng · ${TOPIC_LABEL[topicForDay(plan.day)]}`, tone: "bg-p-purple text-violet-900" },
     { to: missionLink("grammar", plan)!, label: `✏️ Ngữ pháp · ${grammar}`, tone: "bg-p-blue text-sky-900" },
     { to: missionLink("listening", plan)!, label: `🎧 ${PART_LABEL[plan.listeningPart]}`, tone: "bg-p-mint text-emerald-900" },
     { to: missionLink("reading", plan)!, label: `📖 ${PART_LABEL[plan.readingPart]}`, tone: "bg-p-cream text-amber-900" },

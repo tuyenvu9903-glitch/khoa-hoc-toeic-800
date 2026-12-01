@@ -2,6 +2,8 @@
 // opens on a later calendar date, so the course really is one lesson per day.
 import { dailyPlan, planForDay, type DayPlan } from "../data/dailyPlan";
 import { packByDay, type DayPack } from "../data/dayPacks";
+import { wordListByDay } from "../data/dayWords";
+import type { VocabTopic } from "../data/vocabulary";
 import { vocabulary, type VocabWord } from "../data/vocabulary";
 import type { SrsCard } from "./srs";
 
@@ -23,15 +25,15 @@ export type MissionKindTracked = "vocab" | "grammar" | "listening" | "reading" |
 // ---------------------------------------------------------------- vocabulary schedule
 
 /**
- * Split the whole word list over the 56 days. A day with a pack gets its pack's words; the
- * original topic words are spread over the days whose topic matches, so every word has a day.
+ * Split the whole word list over the 56 days. A day with a pack or a word list gets its own words;
+ * the original topic words are spread over the days whose plan topic matches, so every word has a day.
  */
 export function buildWordSchedule(words: readonly VocabWord[] = vocabulary, days = PROGRAM_DAYS): string[][] {
   const idByWord = new Map(words.map((w) => [w.word, w.id]));
   const packIds = new Set<string>();
   const schedule: string[][] = Array.from({ length: days }, (_, i) => {
-    const pack = packByDay.get(i + 1);
-    const ids = (pack?.words ?? []).map(([word]) => idByWord.get(word)).filter((id): id is string => !!id);
+    const own = packByDay.get(i + 1)?.words ?? wordListByDay.get(i + 1)?.words ?? [];
+    const ids = own.map(([word]) => idByWord.get(word)).filter((id): id is string => !!id);
     ids.forEach((id) => packIds.add(id));
     return ids;
   });
@@ -72,6 +74,11 @@ export function buildWordSchedule(words: readonly VocabWord[] = vocabulary, days
 }
 
 export const wordSchedule = buildWordSchedule();
+
+/** The topic of a day's words: its pack's or word list's, else the plan's. */
+export function topicForDay(day: number): VocabTopic {
+  return packByDay.get(day)?.topic ?? wordListByDay.get(day)?.topic ?? planForDay(day).vocabTopic;
+}
 
 const wordById = new Map(vocabulary.map((w) => [w.id, w]));
 

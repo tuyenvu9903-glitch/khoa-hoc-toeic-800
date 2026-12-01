@@ -40,6 +40,10 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
   - `part6.ts`: Part 6 passages with blanks `{1}`…`{4}` and one sentence-insertion question (`R.P6.insert`) each.
   - `curriculum.ts`: weeks, skill tree (`L.P2.who`, `R.P5.tense`…), mission templates.
   - `dailyPlan.ts`: the 56-day lesson plan and `missionLink()` deep links.
+  - `dayWords/`: the word lists for days 15–56 (`weekN.ts`, one topic per day), merged into `vocabulary`
+    like pack words. Together with the packs they make the 2,000-word bank. `vocabularyQuality.test.ts`
+    checks for duplicate headwords (case/hyphen-insensitive), simple inflections counted as new words,
+    reused examples and days without words; a story's highlights must come from its day's words.
   - `dayPacks/`: one pack per day (`weekN.ts`) tying that day's words, Part 2 items, optional Part 3/4 talk, Part 5 items and a Part 7 passage to one theme. Pack words are merged into `vocabulary`. Write the correct option first; sessions shuffle options (`shuffleOptions`).
 - `web/src/domain/`: pure logic with tests (SRS, missions, games, scoring).
 - `web/src/domain/progress.ts`: day-by-day gating. A day is complete when its words are learned and grammar/listening/reading (plus the mini test on day 7, 14…) are done; the next day opens on a later date. Pages only offer content of days already reached.

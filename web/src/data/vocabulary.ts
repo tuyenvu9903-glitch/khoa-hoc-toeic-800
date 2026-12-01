@@ -1,7 +1,9 @@
 // Core TOEIC vocabulary by topic. Static data bundled with the app.
 // Words come from two places: the original topic rows below and the day packs (data/dayPacks),
-// which tie each day's words to that day's listening and reading.
+// which tie each day's words to that day's listening and reading, and the day word lists
+// (data/dayWords) for days 15–56.
 import { dayPacks } from "./dayPacks";
+import { dayWordLists } from "./dayWords";
 
 export type VocabTopic =
   | "workplace"
@@ -197,7 +199,7 @@ const rows: Row[] = [
   ["customer_service", "complaint", "n", "lời phàn nàn, khiếu nại", "a statement that something is wrong", "", "We received several complaints about the delay."],
   ["customer_service", "apologize", "v", "xin lỗi", "to say sorry", "", "We apologize for the inconvenience."],
   ["customer_service", "inconvenience", "n", "sự bất tiện", "a problem that causes trouble or difficulty", "", "We regret any inconvenience this may cause."],
-  ["customer_service", "assistance", "n", "sự hỗ trợ", "help", "help", "Please call us if you need assistance."],
+  ["customer_service", "assistance", "n", "sự hỗ trợ", "help given to someone", "help", "Please call us if you need assistance."],
   ["customer_service", "inquiry", "n", "câu hỏi, yêu cầu thông tin", "a question asking for information", "question", "We will respond to your inquiry within a day."],
   ["customer_service", "resolve", "v", "giải quyết", "to find a solution to a problem", "solve", "The issue was resolved quickly."],
   ["customer_service", "compensate", "v", "bồi thường", "to pay someone for a loss or damage", "", "The airline will compensate passengers for the delay."],
@@ -310,7 +312,7 @@ function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
-for (const pack of dayPacks) {
+for (const pack of [...dayPacks, ...dayWordLists]) {
   for (const [word, pos, meaningVi, meaningEn, paraphrase, example] of pack.words) {
     rows.push([pack.topic, word, pos, meaningVi, meaningEn, paraphrase, example]);
   }
