@@ -1,9 +1,10 @@
 // Assembling exam papers from the question banks and day packs.
 import { dayPacks } from "../data/dayPacks";
-import { openSets, part2Items } from "../data/listening";
+import { allListeningSets, openSets, part2Items } from "../data/listening";
+import type { FullTest } from "../data/fullTests";
 import { part1Items } from "../data/part1";
 import { part6Sets } from "../data/part6";
-import { openDayPart7, part5Items, part7Sets } from "../data/reading";
+import { allPart7Sets, openDayPart7, part5Items, part7Sets } from "../data/reading";
 import { buildPaper, groupFromPart1, groupFromPart2, groupFromPart5, groupFromPart6, groupFromPart7, groupFromTalk, paperQuestions, type ExamPaper } from "../domain/exam";
 import { shuffle } from "../domain/learn";
 import { listeningUnlocked, part6Unlocked, part7BankUnlocked, unlockedGrammar } from "../domain/progress";
@@ -47,6 +48,60 @@ export function buildShortMock(day: number): ExamPaper {
       groups: [...p1.map((i) => groupFromPart1(i)), ...p2.map((i) => groupFromPart2(i)), ...p3.map((s) => groupFromTalk(s)), ...p4.map((s) => groupFromTalk(s))],
     },
     { kind: "reading", minutes: readingMinutes(readingQ), groups: [...p5.map((i) => groupFromPart5(i)), ...p6.map((s) => groupFromPart6(s)), ...p7.map((s) => groupFromPart7(s))] },
+  ]);
+}
+
+// ------------------------------------------------------------------ full tests
+
+/** Small seeded generator, so a full test always has the same option order. */
+function seeded(seed: string): () => number {
+  let h = 1779033703 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 3432918353);
+  let a = h >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const byId = <T extends { id: string }>(items: T[]) => new Map(items.map((i) => [i.id, i]));
+const pick = <T>(map: Map<string, T>, ids: string[], what: string): T[] =>
+  ids.map((id) => {
+    const v = map.get(id);
+    if (!v) throw new Error(`Full test: unknown ${what} ${id}`);
+    return v;
+  });
+
+/** A fixed 200-question test: Listening 100 (about 45 minutes), Reading 100 (75 minutes). */
+export function buildFullTest(test: FullTest): ExamPaper {
+  const rng = seeded(test.id);
+  const sets = byId([...allListeningSets, ...dayPacks.flatMap((p) => (p.talk ? [p.talk] : []))]);
+  const p1 = pick(byId(part1Items), test.part1, "Part 1 item");
+  const p2 = pick(byId([...part2Items, ...dayPacks.flatMap((p) => p.part2)]), test.part2, "Part 2 item");
+  const p3 = pick(sets, test.part3, "Part 3 set");
+  const p4 = pick(sets, test.part4, "Part 4 set");
+  const p5 = pick(byId([...part5Items, ...dayPacks.flatMap((p) => p.part5)]), test.part5, "Part 5 item");
+  const p6 = pick(byId(part6Sets), test.part6, "Part 6 set");
+  const p7 = pick(byId([...allPart7Sets, ...dayPacks.map((p) => p.part7)]), test.part7, "Part 7 set");
+  return buildPaper(test.id, test.title, [
+    {
+      kind: "listening",
+      minutes: 45,
+      groups: [
+        ...p1.map((i) => groupFromPart1(i, rng)),
+        ...p2.map((i) => groupFromPart2(i, rng)),
+        ...p3.map((s) => groupFromTalk(s, rng)),
+        ...p4.map((s) => groupFromTalk(s, rng)),
+      ],
+    },
+    {
+      kind: "reading",
+      minutes: 75,
+      groups: [...p5.map((i) => groupFromPart5(i, rng)), ...p6.map((s) => groupFromPart6(s, rng)), ...p7.map((s) => groupFromPart7(s, rng))],
+    },
   ]);
 }
 

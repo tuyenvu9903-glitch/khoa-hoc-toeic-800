@@ -53,6 +53,11 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
     checks for duplicate headwords (case/hyphen-insensitive), simple inflections counted as new words,
     reused examples and days without words; a story's highlights must come from its day's words.
   - `dayPacks/`: one pack per day (`weekN.ts`) tying that day's words, Part 2 items, optional Part 3/4 talk, Part 5 items and a Part 7 passage to one theme. Pack words are merged into `vocabulary`. Write the correct option first; sessions shuffle options (`shuffleOptions`).
+- `web/src/data/fullTests.ts`: three fixed 200-question tests (ids per Part; no item in two tests; test n
+  only uses sets of days up to its `unlockDay` 45 / 51 / 56). `buildFullTest` (lib/papers.ts) builds them with a
+  seeded option order. `fullTests.test.ts` checks the layout (6/25/39/30/30/16/54) and the rules above.
+- `web/src/lib/examSession.ts`: the exam in progress is saved after every change (separate localStorage key,
+  not in backups) and offered as "Làm tiếp"; the Reading clock counts to a saved deadline; leaving asks first.
 - `web/src/domain/`: pure logic with tests (SRS, missions, games, scoring).
 - `web/src/domain/progress.ts`: day-by-day gating. A day is complete when its words are learned and grammar/listening/reading (plus the mini test on day 7, 14…) are done; the next day opens on a later date. Pages only offer content of days already reached.
 - `web/src/lib/`: app state (`state.ts`, zod schema + `recordAnswer`, `gradeVocab`…), store, speech.

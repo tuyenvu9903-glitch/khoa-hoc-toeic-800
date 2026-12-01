@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { emptySnapshot, type ExamSnapshot } from "../../lib/examSession";
 import { answerWindowSeconds, type ExamGroup, type ExamPaper, type ExamQuestion, type ExamSection } from "../../domain/exam";
 import { playAudioOrScript, voicesReady } from "../../lib/speech";
 import { Part1Picture } from "../../components/Part1Scene";
@@ -140,8 +141,23 @@ function ListeningGroupView({ group, answers, onAnswer }: { group: ExamGroup; an
 }
 
 /** Listening runs by itself: each group plays once, then a short answer window, then the next one. */
-function ListeningSection({ section, answers, onAnswer, onDone }: { section: ExamSection; answers: Answers; onAnswer: (id: string, i: number) => void; onDone: () => void }) {
-  const [index, setIndex] = useState(0);
+function ListeningSection({
+  section,
+  answers,
+  onAnswer,
+  onDone,
+  startIndex = 0,
+  onIndex,
+}: {
+  section: ExamSection;
+  answers: Answers;
+  onAnswer: (id: string, i: number) => void;
+  onDone: () => void;
+  startIndex?: number;
+  onIndex?: (i: number) => void;
+}) {
+  const [index, setIndex] = useState(Math.min(startIndex, section.groups.length - 1));
+  useEffect(() => onIndex?.(index), [index, onIndex]);
   const [stage, setStage] = useState<"audio" | "answer">("audio");
   const [left, setLeft] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -213,19 +229,42 @@ function ListeningSection({ section, answers, onAnswer, onDone }: { section: Exa
 }
 
 /** Reading: free navigation with a countdown; time out submits the section. */
-function ReadingSection({ section, answers, onAnswer, onDone }: { section: ExamSection; answers: Answers; onAnswer: (id: string, i: number) => void; onDone: () => void }) {
-  const [index, setIndex] = useState(0);
-  const [left, setLeft] = useState(section.minutes * 60);
-  const [flags, setFlags] = useState<Set<string>>(new Set());
+function ReadingSection({
+  section,
+  answers,
+  onAnswer,
+  onDone,
+  startIndex = 0,
+  deadline,
+  startFlags = [],
+  onState,
+}: {
+  section: ExamSection;
+  answers: Answers;
+  onAnswer: (id: string, i: number) => void;
+  onDone: () => void;
+  startIndex?: number;
+  /** When the section ends (epoch ms). */
+  deadline: number;
+  startFlags?: string[];
+  onState?: (s: { index: number; flags: string[] }) => void;
+}) {
+  const [index, setIndex] = useState(Math.min(startIndex, section.groups.length - 1));
+  const secondsLeft = () => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+  const [left, setLeft] = useState(secondsLeft);
+  const [flags, setFlags] = useState<Set<string>>(() => new Set(startFlags));
+  useEffect(() => onState?.({ index, flags: [...flags] }), [index, flags, onState]);
   const [confirming, setConfirming] = useState(false);
   const group = section.groups[index]!;
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
 
   useEffect(() => {
-    const t = setInterval(() => setLeft((l) => l - 1), 1000);
+    // Count from the deadline, not by ticks: the clock keeps running while the tab is closed.
+    const t = setInterval(() => setLeft(secondsLeft()), 1000);
     return () => clearInterval(t);
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [deadline]);
   useEffect(() => {
     if (left <= 0) doneRef.current();
   }, [left]);
@@ -307,11 +346,46 @@ function ReadingSection({ section, answers, onAnswer, onDone }: { section: ExamS
 }
 
 /** Runs a paper section by section; explanations only come after submission (see ExamReview). */
-export function ExamRunner({ paper, onFinish, onQuit }: { paper: ExamPaper; onFinish: (answers: Answers) => void; onQuit: () => void }) {
-  const [sectionIndex, setSectionIndex] = useState(0);
-  const [started, setStarted] = useState(false);
-  const [answers, setAnswers] = useState<Answers>({});
+export function ExamRunner({
+  paper,
+  onFinish,
+  onQuit,
+  resume,
+  onSnapshot,
+}: {
+  paper: ExamPaper;
+  onFinish: (answers: Answers) => void;
+  onQuit: () => void;
+  /** A saved exam to continue. */
+  resume?: ExamSnapshot;
+  /** Called after every change, to save the exam in progress. */
+  onSnapshot?: (s: ExamSnapshot) => void;
+}) {
+  const init = resume ?? emptySnapshot();
+  const [sectionIndex, setSectionIndex] = useState(init.sectionIndex);
+  const [started, setStarted] = useState(init.started);
+  const [answers, setAnswers] = useState<Answers>(init.answers);
+  const [pos, setPos] = useState({ listeningIndex: init.listeningIndex, readingIndex: init.readingIndex, flags: init.flags });
+  const [readingDeadline, setReadingDeadline] = useState<number | null>(init.readingDeadline);
   const section = paper.sections[sectionIndex]!;
+  useEffect(() => {
+    onSnapshot?.({ sectionIndex, started, answers, readingDeadline, ...pos });
+  }, [sectionIndex, started, answers, readingDeadline, pos, onSnapshot]);
+  // Leaving the page during a section asks first (the exam is saved and can be continued, but the clock runs on).
+  useEffect(() => {
+    if (!started) return;
+    const warn = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [started]);
+  const onListeningIndex = useCallback((i: number) => setPos((p) => (p.listeningIndex === i ? p : { ...p, listeningIndex: i })), []);
+  const onReadingState = useCallback(
+    (r: { index: number; flags: string[] }) => setPos((p) => (p.readingIndex === r.index && p.flags.join() === r.flags.join() ? p : { ...p, readingIndex: r.index, flags: r.flags })),
+    [],
+  );
   const count = section.groups.reduce((n, g) => n + g.questions.length, 0);
 
   const answer = (id: string, i: number) => setAnswers((a) => ({ ...a, [id]: i }));
@@ -340,15 +414,34 @@ export function ExamRunner({ paper, onFinish, onQuit }: { paper: ExamPaper; onFi
         <p className="mt-2 text-xs text-slate-500">Giải thích chỉ hiện sau khi nộp bài.</p>
         <div className="mt-5 flex justify-center gap-2">
           <button type="button" className="btn-ghost" onClick={onQuit}>Thoát</button>
-          <button type="button" className="btn-primary" onClick={() => setStarted(true)}>Bắt đầu</button>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={() => {
+              if (section.kind === "reading" && readingDeadline === null) setReadingDeadline(Date.now() + section.minutes * 60_000);
+              setStarted(true);
+            }}
+          >
+            Bắt đầu
+          </button>
         </div>
       </div>
     );
   }
 
   return section.kind === "listening" ? (
-    <ListeningSection key={sectionIndex} section={section} answers={answers} onAnswer={answer} onDone={endSection} />
+    <ListeningSection key={sectionIndex} section={section} answers={answers} onAnswer={answer} onDone={endSection} startIndex={pos.listeningIndex} onIndex={onListeningIndex} />
   ) : (
-    <ReadingSection key={sectionIndex} section={section} answers={answers} onAnswer={answer} onDone={endSection} />
+    <ReadingSection
+      key={sectionIndex}
+      section={section}
+      answers={answers}
+      onAnswer={answer}
+      onDone={endSection}
+      startIndex={pos.readingIndex}
+      deadline={readingDeadline ?? Date.now() + section.minutes * 60_000}
+      startFlags={pos.flags}
+      onState={onReadingState}
+    />
   );
 }

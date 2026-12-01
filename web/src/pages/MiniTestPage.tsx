@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { clearExam, loadExam, saveExam, type ExamSnapshot } from "../lib/examSession";
 import { Link } from "react-router-dom";
 import { scorePaper, type ExamPaper } from "../domain/exam";
 import { firstTestDay, miniTestUnlocked } from "../domain/progress";
@@ -15,12 +16,25 @@ export function MiniTestPage() {
   const unlocked = miniTestUnlocked(day);
   const [paper, setPaper] = useState<ExamPaper | null>(null);
   const [answers, setAnswers] = useState<Record<string, number> | null>(null);
+  const [saved, setSaved] = useState(() => loadExam("mini"));
+  const [resume, setResume] = useState<ExamSnapshot | undefined>(undefined);
 
   const start = () => {
+    clearExam();
+    setSaved(null);
     setAnswers(null);
+    setResume(undefined);
     setPaper(buildMiniPaper(day));
   };
+  const snapshot = useCallback(
+    (snap: ExamSnapshot) => {
+      if (paper) saveExam({ kind: "mini", paper, snapshot: snap, savedAt: new Date().toISOString() });
+    },
+    [paper],
+  );
   const finish = (a: Record<string, number>) => {
+    clearExam();
+    setSaved(null);
     setAnswers(a);
     const r = scorePaper(paper!, a);
     update((s) =>
@@ -53,13 +67,32 @@ export function MiniTestPage() {
             <li>Giải thích và điểm ước lượng hiện sau khi nộp. Câu sai được ghi vào Sổ lỗi.</li>
           </ul>
           <StartLine className="mt-4" />
-          <button onClick={start} className="btn-primary mt-5">Vào phòng thi</button>
+          {saved ? (
+            <div className="mt-5 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+              <p className="font-semibold">⏸ Bạn có bài mini test đang làm dở ({Object.keys(saved.snapshot.answers).length} câu đã trả lời).</p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button className="btn-primary" onClick={() => { setAnswers(null); setResume(saved.snapshot); setPaper(saved.paper); }}>Làm tiếp</button>
+                <button className="btn-ghost" onClick={start}>Bỏ, làm đề mới</button>
+              </div>
+            </div>
+          ) : (
+            <button onClick={start} className="btn-primary mt-5">Vào phòng thi</button>
+          )}
         </div>
       )}
 
       {paper && !answers && (
         <div className="mt-5">
-          <ExamRunner paper={paper} onFinish={finish} onQuit={() => setPaper(null)} />
+          <ExamRunner
+            paper={paper}
+            resume={resume}
+            onSnapshot={snapshot}
+            onFinish={finish}
+            onQuit={() => {
+              setPaper(null);
+              setSaved(loadExam("mini"));
+            }}
+          />
         </div>
       )}
 

@@ -208,4 +208,181 @@ Residents who would like to suggest locations for future stations can do so on t
         "Thay cho nơi chốn (the city's website) và sau nó là mệnh đề đầy đủ (a map … has been posted) → where."),
     ],
   },
+  {
+    id: "p6-07",
+    kind: "e-mail",
+    title: "E-mail",
+    passage: `To: Jenna Ortiz
+From: Customer Accounts, Brightway Energy
+Subject: Your new billing date
+
+Dear Ms. Ortiz,
+
+Thank you for being a Brightway customer. Starting next month, your utility bill will be sent on the 5th of each month {1} the 20th. This change {2} us to process payments more quickly.
+
+You do not need to do anything if you pay by automatic transfer. {3} If you pay online, please make sure your payment arrives by the new due date to avoid a late fee.
+
+We appreciate your {4} and look forward to serving you.
+
+Brightway Energy Customer Accounts`,
+    questions: [
+      q6("connector", ["instead of", "because of", "in addition to", "as well as"], 0,
+        "Ngày gửi hóa đơn đổi từ 20 sang 5 → \"vào ngày 5 THAY VÌ ngày 20\": instead of. Because of chỉ nguyên nhân; in addition to/as well as là \"thêm vào\" (vô lý vì không gửi hai lần)."),
+      q6("grammar", ["will allow", "allowed", "allowing", "to allow"], 0,
+        "Câu thiếu động từ chính, việc đổi lịch diễn ra từ tháng sau → tương lai will allow. Allowing/to allow không làm động từ chính; allowed là quá khứ."),
+      q6("insert", [
+        "Your payments will continue to be made on the usual date.",
+        "Our office will be closed on public holidays.",
+        "Please return the enclosed form with your signature.",
+        "We are pleased to welcome you as a new customer.",
+      ], 0,
+        "Câu trước nói khách trả tự động không cần làm gì → câu tiếp theo giải thích tiền vẫn được trả đúng như thường lệ. Ms. Ortiz không phải khách mới, cũng không có form kèm theo."),
+      q6("vocab", ["cooperation", "competition", "calculation", "complaint"], 0,
+        "Lời cảm ơn cuối thư: \"We appreciate your cooperation\" (sự hợp tác). Các từ khác không hợp ngữ cảnh lịch sự này."),
+    ],
+  },
+  {
+    id: "p6-08",
+    kind: "notice",
+    title: "Notice",
+    passage: `ATTENTION ALL EMPLOYEES
+
+The annual fire drill will take place on Thursday, October 9, at 10:30 A.M. When the alarm sounds, please leave the building {1} the nearest emergency exit. Do not use the elevators.
+
+Department managers are responsible for making sure that everyone in their team {2} the meeting point in the north parking lot. {3}
+
+The drill should last about twenty minutes. Employees may return to their desks {4} the safety officer gives permission.`,
+    questions: [
+      q6("grammar", ["through", "between", "along", "across"], 0,
+        "Ra khỏi tòa nhà QUA lối thoát hiểm → through. Between cần hai vật; along là dọc theo; across là băng ngang."),
+      q6("grammar", ["reaches", "reach", "reaching", "have reached"], 0,
+        "Chủ ngữ \"everyone\" là số ít → reaches. Reach/have reached dùng cho số nhiều; reaching không phải động từ chính."),
+      q6("insert", [
+        "They should then report any missing staff to the safety officer.",
+        "The north parking lot will be repainted next month.",
+        "Visitors are not allowed in the building after 6:00 P.M.",
+        "The new elevators were installed last year.",
+      ], 0,
+        "Câu trước nói quản lý phải chắc mọi người tới điểm tập trung → bước tiếp theo là báo ai còn thiếu. Các câu khác không liên quan đến buổi diễn tập."),
+      q6("connector", ["once", "unless", "although", "whether"], 0,
+        "Chỉ được quay lại MỘT KHI nhân viên an toàn cho phép → once. Unless (trừ khi) và although (mặc dù) sai nghĩa; whether không nối được như vậy."),
+    ],
+  },
+  {
+    id: "p6-09",
+    kind: "article",
+    title: "Article",
+    passage: `Local Bakery Expands
+
+Golden Crust Bakery, a family business on Mill Street, will open its second location in the Riverside Mall next month. The owners, Ana and Luis Ferrer, say demand for their bread has grown {1} since they began selling online two years ago.
+
+The new shop will be twice the size of the original. {2} It will also have a small café with seating for thirty customers.
+
+"We wanted a place where people can sit and enjoy our pastries," said Ms. Ferrer. The bakery plans to hire ten new employees, and {3} are encouraged to apply in person. The Mill Street shop will remain open during the {4} period.`,
+    questions: [
+      q6("grammar", ["steadily", "steady", "steadiness", "steadier"], 0,
+        "Bổ nghĩa cho động từ \"has grown\" → trạng từ steadily."),
+      q6("insert", [
+        "This will allow the Ferrers to offer a wider selection of cakes.",
+        "Riverside Mall was built more than forty years ago.",
+        "Prices at the Mill Street shop have been lowered.",
+        "Mr. Ferrer studied business at a local university.",
+      ], 0,
+        "Câu trước nói cửa hàng mới rộng gấp đôi → hệ quả: bày được nhiều loại bánh hơn. Câu sau \"also\" nói thêm về quán cà phê, nên câu chèn phải nói về lợi ích của diện tích."),
+      q6("vocab", ["applicants", "investors", "suppliers", "critics"], 0,
+        "Tuyển 10 nhân viên → người ứng tuyển (applicants) được khuyến khích nộp đơn trực tiếp."),
+      q6("vocab", ["transition", "warranty", "probation", "vacation"], 0,
+        "Cửa hàng cũ vẫn mở trong giai đoạn chuyển tiếp (transition) mở chi nhánh mới."),
+    ],
+  },
+  {
+    id: "p6-10",
+    kind: "letter",
+    title: "Letter",
+    passage: `Dear Mr. Haddad,
+
+Thank you for your interest in the Senior Analyst position at Corbel Finance. We were very impressed by your application and would like to invite you to a second interview on Tuesday, May 13, at 2:00 P.M.
+
+The interview will be {1} by our finance director, Ms. Grace Lin, and two members of her team. It will last approximately one hour. {2}
+
+Please bring a copy of your university diploma and a form of photo identification. {3}, you will be asked to complete a short written assessment at the end of the interview.
+
+Kindly confirm your {4} by replying to this letter by May 8.
+
+Sincerely,
+Paul Weber
+Human Resources`,
+    questions: [
+      q6("grammar", ["conducted", "conducting", "conduct", "conducts"], 0,
+        "\"The interview will be ___ by…\" → bị động will be + V3: conducted."),
+      q6("insert", [
+        "During this time, you will also have a chance to ask questions about the role.",
+        "Our office is closed on weekends and public holidays.",
+        "We regret to inform you that the position has been filled.",
+        "Your first day of work will be June 2.",
+      ], 0,
+        "Câu trước nói buổi phỏng vấn kéo dài 1 giờ → \"During this time…\" nối tự nhiên. (C) mâu thuẫn với lời mời; (D) quá sớm vì chưa nhận việc."),
+      q6("connector", ["In addition", "However", "For example", "As a result"], 0,
+        "Thêm một yêu cầu nữa (làm bài kiểm tra viết) → In addition. Không có ý tương phản hay kết quả."),
+      q6("vocab", ["attendance", "payment", "resignation", "reservation"], 0,
+        "Xác nhận sẽ tham dự buổi phỏng vấn → confirm your attendance."),
+    ],
+  },
+  {
+    id: "p6-11",
+    kind: "advertisement",
+    title: "Advertisement",
+    passage: `Tired of long commutes?
+
+Cityline Bikes now offers monthly memberships at more than 120 stations across the city. Members can pick up a bike at any station and return it to {1} station near their destination.
+
+Our new electric bikes make hills easy, and each one {2} a phone holder and a basket. {3}
+
+Sign up this month and get your first two weeks free. Memberships can be canceled at any time without a fee. Download the Cityline app {4} to find the station nearest you.`,
+    questions: [
+      q6("grammar", ["any", "every", "much", "each other"], 0,
+        "Trả xe ở BẤT KỲ trạm nào gần điểm đến → any. Every/each other sai nghĩa; much dùng cho danh từ không đếm được."),
+      q6("grammar", ["comes with", "come with", "coming with", "are coming with"], 0,
+        "Chủ ngữ \"each one\" số ít → comes with. Các dạng còn lại không hợp với chủ ngữ số ít hoặc không phải động từ chính."),
+      q6("insert", [
+        "Helmets are available free of charge at every station.",
+        "Our head office has moved to a new building.",
+        "Cars may not be parked in bicycle lanes.",
+        "The city opened its first subway line in 1985.",
+      ], 0,
+        "Đoạn đang liệt kê tiện ích kèm xe → mũ bảo hiểm miễn phí tại mỗi trạm là hợp mạch quảng cáo."),
+      q6("vocab", ["today", "yesterday", "recently", "previously"], 0,
+        "Lời kêu gọi trong quảng cáo: tải app NGAY HÔM NAY → today. Các trạng từ quá khứ không dùng với câu mệnh lệnh."),
+    ],
+  },
+  {
+    id: "p6-12",
+    kind: "memo",
+    title: "Memo",
+    passage: `MEMO
+To: Sales Department
+From: Rita Gómez, Sales Director
+Re: New expense system
+
+Beginning June 1, all travel expenses must be submitted through our new online system, ExpensePro. Paper expense reports will no longer {1}.
+
+The new system is simple to use. Employees take a photo of each receipt with their phone and upload it directly. {2} Approved expenses will be reimbursed within five business days, {3} the current two weeks.
+
+A training session will be held on May 27 in Conference Room B. Attendance is {4} for anyone who travels for work.`,
+    questions: [
+      q6("grammar", ["be accepted", "accept", "accepting", "have accepted"], 0,
+        "Báo cáo giấy KHÔNG ĐƯỢC chấp nhận nữa → bị động will no longer be accepted."),
+      q6("insert", [
+        "Managers will then review and approve the claims online.",
+        "Our sales grew by twelve percent last year.",
+        "Please book your flights at least two weeks in advance.",
+        "The finance department has moved to the fourth floor.",
+      ], 0,
+        "Quy trình: nhân viên tải hóa đơn lên → quản lý duyệt trực tuyến → câu sau nói khoản đã duyệt được hoàn tiền. Câu chèn phải là bước duyệt."),
+      q6("connector", ["compared with", "because of", "in spite of", "according to"], 0,
+        "So sánh 5 ngày làm việc với 2 tuần hiện nay → compared with. Các giới từ khác sai nghĩa."),
+      q6("vocab", ["mandatory", "optional", "occasional", "temporary"], 0,
+        "Buổi đào tạo BẮT BUỘC với ai đi công tác → mandatory. Optional là không bắt buộc."),
+    ],
+  },
 ];
