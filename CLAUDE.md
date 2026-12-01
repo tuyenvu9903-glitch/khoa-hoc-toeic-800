@@ -28,7 +28,11 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
     carry a `graphic` table for "Look at the graphic" questions (`L.P3/L.P4.graphic`); implied-meaning questions
     (`.implied`) quote the script word for word. `openSets(part, day)` hides sets of days not reached yet.
     Target: 39 Part 3 + 30 Part 4 sets, enough for three full tests (tested).
-  - `reading.ts`: Part 5 items (blank written as `-------`), Part 7 passages.
+  - `reading.ts`: Part 5 items (blank written as `-------`), Part 7 passages. `readingMore/` holds the Part 7
+    sets for days 15–56 (`day` field, one per day): longer single passages (days 15–30), double passages
+    (`more` = second document, days 31–40) and triple passages (days 42–56). Multi-passage sets have 5 questions
+    and at least one `R.P7.double`/`R.P7.triple` question that needs several documents. Other types:
+    `notexcept`, `vocab` (quoted word must be in the text), `insert` (passage marks [1]–[4]). Tested in `part7.test.ts`.
   - `part1.ts`: Part 1 items. Each `scene` is a photo in `web/public/photos/<scene>.jpg`, free under the
     Unsplash License, with its source in `PHOTO_CREDITS`. Only use Unsplash/Pexels photos (never random
     web images), resized to ~1080px wide, and write the statements from what the photo really shows.

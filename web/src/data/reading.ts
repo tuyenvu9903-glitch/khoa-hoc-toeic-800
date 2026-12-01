@@ -1,3 +1,4 @@
+import { part7More } from "./readingMore";
 // TOEIC Reading practice items (Parts 5 and 7). Original content written for this app.
 
 export type Choice4 = [string, string, string, string];
@@ -28,7 +29,14 @@ export type Part7Set = {
   title: string;
   passage: string;
   questions: ReadingQuestion[];
+  /** Double/triple passages: the second and third documents (the first is `title` + `passage`). */
+  more?: { kind: string; title: string; text: string }[];
+  /** Course day this set belongs to (uses that day's words). Sets without a day belong to the general bank. */
+  day?: number;
 };
+
+/** Every document of a set, in order. */
+export const docsOf = (s: Part7Set): { kind: string; title: string; text: string }[] => [{ kind: s.kind, title: s.title, text: s.passage }, ...(s.more ?? [])];
 
 export const PART5_SKILLS: { code: string; label: string }[] = [
   { code: "R.P5.wordform", label: "Từ loại" },
@@ -275,3 +283,10 @@ Harbor Coffee opened its first café in 2016. The company plans to hire 25 new e
     ],
   },
 ];
+
+/** Part 7 sets written for days 15–56: longer single passages, then double and triple passages. */
+export { part7More };
+export const allPart7Sets: Part7Set[] = [...part7Sets, ...part7More];
+export const part7ForDay = (day: number): Part7Set[] => part7More.filter((s) => s.day === day);
+/** Day sets a learner on `day` may see (days already reached). */
+export const openDayPart7 = (day: number): Part7Set[] => part7More.filter((s) => s.day !== undefined && s.day <= day);

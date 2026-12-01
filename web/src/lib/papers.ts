@@ -3,7 +3,7 @@ import { dayPacks } from "../data/dayPacks";
 import { openSets, part2Items } from "../data/listening";
 import { part1Items } from "../data/part1";
 import { part6Sets } from "../data/part6";
-import { part5Items, part7Sets } from "../data/reading";
+import { openDayPart7, part5Items, part7Sets } from "../data/reading";
 import { buildPaper, groupFromPart1, groupFromPart2, groupFromPart5, groupFromPart6, groupFromPart7, groupFromTalk, paperQuestions, type ExamPaper } from "../domain/exam";
 import { shuffle } from "../domain/learn";
 import { listeningUnlocked, part6Unlocked, part7BankUnlocked, unlockedGrammar } from "../domain/progress";
@@ -22,7 +22,7 @@ export function buildMiniPaper(day: number): ExamPaper {
   const p2 = shuffle([...part2Items, ...packs.flatMap((p) => p.part2)]).slice(0, hasP3 ? 5 : 8);
   const talks = hasP3 ? shuffle([...openSets("3", day), ...openSets("4", day).filter(() => listeningUnlocked(day, "4")), ...packs.flatMap((p) => (p.talk ? [p.talk] : []))]).slice(0, 1) : [];
   const p5 = shuffle([...part5Items.filter((i) => skills.has(i.skill)), ...packs.flatMap((p) => p.part5)]).slice(0, 6);
-  const p7 = shuffle([...(part7BankUnlocked(day) ? part7Sets : []), ...packs.map((p) => p.part7)]).slice(0, 1);
+  const p7 = shuffle([...(part7BankUnlocked(day) ? part7Sets : []), ...openDayPart7(day), ...packs.map((p) => p.part7)]).slice(0, 1);
   const readingQ = p5.length + p6.length * 4 + p7.reduce((n, s) => n + s.questions.length, 0);
   return buildPaper(`mini-${day}`, `Mini test · Ngày ${day}`, [
     { kind: "listening", minutes: 7, groups: [...p1.map((i) => groupFromPart1(i)), ...p2.map((i) => groupFromPart2(i)), ...talks.map((t) => groupFromTalk(t))] },
@@ -38,7 +38,7 @@ export function buildShortMock(day: number): ExamPaper {
   const p4 = shuffle([...openSets("4", day), ...dayPacks.flatMap((p) => (p.talk?.part === "4" ? [p.talk] : []))]).slice(0, 2);
   const p5 = shuffle([...part5Items, ...dayPacks.flatMap((p) => p.part5)]).slice(0, 12);
   const p6 = shuffle(part6Sets).slice(0, 1);
-  const p7 = shuffle([...part7Sets, ...dayPacks.map((p) => p.part7)]).slice(0, 3);
+  const p7 = shuffle([...part7Sets, ...openDayPart7(day), ...dayPacks.map((p) => p.part7)]).slice(0, 3);
   const readingQ = p5.length + p6.length * 4 + p7.reduce((n, s) => n + s.questions.length, 0);
   return buildPaper("short-mock", "Đề thi thử rút gọn", [
     {

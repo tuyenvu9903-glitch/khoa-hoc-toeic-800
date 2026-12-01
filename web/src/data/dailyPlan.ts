@@ -2,6 +2,7 @@
 // and which practice each mission links to.
 import { packByDay } from "./dayPacks";
 import { setsForDay } from "./listening";
+import { part7ForDay } from "./reading";
 import type { VocabTopic } from "./vocabulary";
 
 export type DayPlan = {
@@ -245,7 +246,7 @@ export function missionLink(kind: string, plan: DayPlan): string | null {
     case "listening":
       return pack || setsForDay(plan.day).length > 0 ? "/listening?today=1" : `/listening?part=${plan.listeningPart}`;
     case "reading":
-      return pack ? "/reading?today=p7" : `/reading?part=${plan.readingPart}`;
+      return pack || part7ForDay(plan.day).length > 0 ? "/reading?today=p7" : `/reading?part=${plan.readingPart}`;
     case "mini_test":
       return "/mini-test";
     default:

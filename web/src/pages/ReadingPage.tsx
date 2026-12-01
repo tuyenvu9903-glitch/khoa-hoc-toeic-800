@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { PART5_SKILLS, part5Items, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
+import { docsOf, openDayPart7, PART5_SKILLS, part5Items, part7ForDay, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
 import { packByDay } from "../data/dayPacks";
 import { fillBlanks, PART6_SKILLS, part6Sets, type Part6Set } from "../data/part6";
 import { printedBlank } from "../domain/exam";
@@ -207,10 +207,21 @@ export function Part7Session({
         <span>Bài đọc {index + 1}/{sets.length}</span>
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
-        <article className="card p-6">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-400">Part 7 · {set.title}</p>
-          <div className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-slate-800">{set.passage}</div>
-        </article>
+        <div className="space-y-4">
+          {docsOf(set).length > 1 && (
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">
+              {docsOf(set).length === 2 ? "Đoạn kép" : "Đoạn ba"}: đọc cả {docsOf(set).length} tài liệu, có câu cần nối thông tin giữa chúng
+            </p>
+          )}
+          {docsOf(set).map((d, i) => (
+            <article key={i} className="card p-6">
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
+                Part 7 · {docsOf(set).length > 1 ? `Tài liệu ${i + 1} · ` : ""}{d.title}
+              </p>
+              <div className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-slate-800">{d.text}</div>
+            </article>
+          ))}
+        </div>
         <div className="card p-6">
           <ol className="space-y-5">
             {set.questions.map((qq, qi) => (
@@ -355,6 +366,9 @@ export function ReadingPage() {
   const pack = packByDay.get(day);
   const skills = useMemo(() => unlockedGrammar(day), [day]);
   const bank7Open = part7BankUnlocked(day);
+  const day7 = useMemo(() => (pack ? [] : part7ForDay(day)), [pack, day]);
+  // Practice pool: the general bank (from the first Part 7 day) plus the sets of days already reached.
+  const pool7 = useMemo(() => [...(bank7Open ? part7Sets : []), ...openDayPart7(day)], [bank7Open, day]);
   const bank6Open = part6Unlocked(day);
   const [params, setParams] = useSearchParams();
   const [mode, setMode] = useState<Mode>(null);
@@ -376,10 +390,11 @@ export function ReadingPage() {
     const skill = params.get("skill");
     if (today === "p5" && pack) practice5(pack.part5);
     else if (today === "p7" && pack) setMode({ kind: "p7", sets: [pack.part7] });
+    else if (today === "p7" && day7.length > 0) setMode({ kind: "p7", sets: day7 });
     else if (part === "5") practice5(pickPart5(skills, skill && skills.has(skill) ? skill : null));
     else if (params.get("lesson") && lesson) setLessonView({ lesson, then: null });
     else if (part === "6" && bank6Open) setMode({ kind: "p6", sets: shuffle(part6Sets).slice(0, PART6_SETS) });
-    else if (part === "7" && bank7Open) setMode({ kind: "p7", sets: shuffle(part7Sets).slice(0, PART7_SETS) });
+    else if (part === "7" && bank7Open) setMode({ kind: "p7", sets: shuffle(pool7).slice(0, PART7_SETS) });
     // Run once on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -471,6 +486,19 @@ export function ReadingPage() {
             </section>
           )}
 
+          {day7.length > 0 && (
+            <section className="card mt-5 border-brand-200 bg-brand-50 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Bài đọc hôm nay · Ngày {day}</p>
+              <h2 className="mt-1 text-lg font-bold text-slate-900">📖 {day7[0]!.title}</h2>
+              <p className="mt-1 text-sm text-slate-600">
+                {docsOf(day7[0]!).length > 1 ? `${docsOf(day7[0]!).length} tài liệu liên quan, ` : ""}{day7[0]!.questions.length} câu hỏi, dùng từ vựng của Ngày {day}.
+              </p>
+              <button onClick={() => { setResult(null); setMode({ kind: "p7", sets: day7 }); }} className="btn-primary mt-4">
+                Làm bài đọc hôm nay
+              </button>
+            </section>
+          )}
+
           {pack && (
             <section className="card mt-5 border-brand-200 bg-brand-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Bài hôm nay · Ngày {day} · {pack.theme}</p>
@@ -551,12 +579,12 @@ export function ReadingPage() {
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-p-cream text-xl" aria-hidden>{bank7Open ? "📖" : "🔒"}</span>
               <div className="flex-1">
                 <h2 className="font-bold">Part 7 · Đọc hiểu tổng hợp</h2>
-                <p className="mt-1 text-sm text-slate-600">E-mail, quảng cáo, thông báo, tin nhắn, bài báo. {PART7_SETS} bài mỗi lượt.</p>
+                <p className="mt-1 text-sm text-slate-600">E-mail, quảng cáo, thông báo, tin nhắn, bài báo, đoạn kép và đoạn ba. {PART7_SETS} bài mỗi lượt (có {pool7.length} bài).</p>
               </div>
             </div>
             <button
               disabled={!bank7Open}
-              onClick={() => setMode({ kind: "p7", sets: shuffle(part7Sets).slice(0, PART7_SETS) })}
+              onClick={() => setMode({ kind: "p7", sets: shuffle(pool7).slice(0, PART7_SETS) })}
               className="btn-primary mt-4"
             >
               {bank7Open ? "Bắt đầu" : "Mở từ tuần 3"}

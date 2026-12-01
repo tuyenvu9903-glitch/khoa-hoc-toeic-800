@@ -4,7 +4,7 @@ import { allListeningSets, part2Items, type ListeningSet, type Part2Item } from 
 import { part1Items, type Part1Item, type Part1Scene } from "../data/part1";
 import { fillBlanks, part6Sets, type Part6Set } from "../data/part6";
 import { checkId, grammarLessons } from "../data/grammar";
-import { part5Items, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
+import { part5Items, type Part5Item, type Part7Set, allPart7Sets, docsOf } from "../data/reading";
 import type { ScriptLine } from "./speech";
 
 export type IndexedQuestion = {
@@ -76,7 +76,7 @@ function fromPart7(s: Part7Set): IndexedQuestion[] {
     options: [...q.options],
     answer: q.answer,
     explainVi: q.explainVi,
-    passage: { title: s.title, text: s.passage },
+    passage: { title: s.title, text: docsOf(s).map((d, i) => (i === 0 ? d.text : `— ${d.title} —\n\n${d.text}`)).join("\n\n") },
   }));
 }
 
@@ -89,7 +89,7 @@ const all: IndexedQuestion[] = [
   ...part2Items.map(fromPart2),
   ...allListeningSets.flatMap(fromTalk),
   ...part5Items.map(fromPart5),
-  ...part7Sets.flatMap(fromPart7),
+  ...allPart7Sets.flatMap(fromPart7),
   ...dayPacks.flatMap((p) => [
     ...p.part2.map(fromPart2),
     ...(p.talk ? fromTalk(p.talk) : []),

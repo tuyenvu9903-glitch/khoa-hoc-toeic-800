@@ -3,6 +3,7 @@ import type { ListeningSet, Part2Item, Graphic } from "../data/listening";
 import type { Part1Item, Part1Scene } from "../data/part1";
 import { fillBlanks, type Part6Set } from "../data/part6";
 import type { Part5Item, Part7Set } from "../data/reading";
+import { docsOf } from "../data/reading";
 import type { ScriptLine } from "../lib/speech";
 import { shuffleOptions, type Rng } from "./learn";
 
@@ -101,7 +102,7 @@ export function groupFromPart7(set: Part7Set, rng: Rng = Math.random): Omit<Exam
   return {
     id: set.id,
     part: "7",
-    passages: [{ title: set.title, text: set.passage }],
+    passages: docsOf(set).map((d) => ({ title: d.title, text: d.text })),
     questions: set.questions.map((raw, i) => {
       const q = shuffleOptions(raw, rng);
       return { id: `${set.id}-q${i + 1}`, part: "7", skill: q.skill, question: q.question, options: [...q.options], answer: q.answer, explainVi: q.explainVi };

@@ -4,7 +4,7 @@ import { packByDay } from "../data/dayPacks";
 import { setsForDay } from "../data/listening";
 import { part1ForDay } from "../data/part1";
 import { lessonByDay } from "../data/grammar";
-import { PART5_SKILLS } from "../data/reading";
+import { PART5_SKILLS, part7ForDay } from "../data/reading";
 import { dayTestPassed, grammarLessonDone, isKindDone, requiredKinds, wordsForDay, type MissionKindTracked } from "../domain/progress";
 import { isDue } from "../domain/srs";
 import { errorsDue, type AppState } from "./state";
@@ -49,7 +49,11 @@ export function buildJourney(state: AppState, day = state.progress.day): Journey
       : setsForDay(day).length > 0
         ? setsForDay(day).map((s) => (s.part === "3" ? "1 hội thoại Part 3" : "1 bài nói Part 4")).join(" + ")
         : `Part ${plan.listeningPart}`,
-    reading: pack ? `${pack.part7.title} · ${pack.part7.questions.length} câu hỏi` : `Part ${plan.readingPart}`,
+    reading: pack
+      ? `${pack.part7.title} · ${pack.part7.questions.length} câu hỏi`
+      : part7ForDay(day)[0]
+        ? `${part7ForDay(day)[0]!.title} · ${part7ForDay(day)[0]!.questions.length} câu hỏi`
+        : `Part ${plan.readingPart}`,
     mini_test: "Làm theo giao diện thi thật",
   };
 
