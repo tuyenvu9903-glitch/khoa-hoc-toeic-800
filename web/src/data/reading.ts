@@ -48,6 +48,20 @@ export const PART5_SKILLS: { code: string; label: string }[] = [
   { code: "R.P5.passive", label: "Câu bị động" },
 ];
 
+/** Part 5 skills practised in the practice library (not part of the day plan's grammar rotation). */
+export const LIBRARY_P5_SKILLS: { code: string; label: string }[] = [
+  { code: "R.P5.article", label: "Mạo từ & từ hạn định" },
+  { code: "R.P5.pronoun", label: "Đại từ thay thế" },
+  { code: "R.P5.vocab", label: "Từ vựng" },
+  { code: "R.P5.collocation", label: "Collocation" },
+  { code: "R.P5.phrasal", label: "Cụm động từ" },
+  { code: "R.P5.context", label: "Nghĩa theo ngữ cảnh" },
+];
+
+/** Vietnamese label of any Part 5 skill code. */
+export const part5SkillLabel = (code: string): string | undefined =>
+  PART5_SKILLS.find((s) => s.code === code)?.label ?? LIBRARY_P5_SKILLS.find((s) => s.code === code)?.label;
+
 export const p5 = (id: string, skill: string, sentence: string, options: Choice4, answer: AnswerIndex, explainVi: string): Part5Item => ({
   id,
   skill: `R.P5.${skill}`,

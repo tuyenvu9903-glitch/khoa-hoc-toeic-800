@@ -302,12 +302,12 @@ export const weeks1to4: GrammarLesson[] = [
   ]),
   lesson(21, "tense", "Quá khứ hoàn thành", [
     "Quá khứ hoàn thành: S + had + V3. Việc xảy ra TRƯỚC một việc khác trong quá khứ.",
-    "Dấu hiệu: by the time + quá khứ đơn, before/after + quá khứ, already (trong câu kể quá khứ).",
+    "Dấu hiệu: by the time + quá khứ đơn, already (trong câu kể quá khứ). Với before/after + quá khứ, had + V3 nhấn mạnh việc nào xong trước (việc đó nằm ở vế KHÔNG có before, hoặc ở vế có after); quá khứ đơn cũng thường đúng vì từ nối đã cho biết thứ tự.",
     "Mẫu: By the time S + V2, S + had + V3.",
   ], [
     ["By the time we arrived, the presentation had started.", "Lúc chúng tôi đến thì buổi thuyết trình đã bắt đầu rồi."],
     ["She had worked in Tokyo before she moved to Hanoi.", "Cô ấy từng làm ở Tokyo trước khi chuyển tới Hà Nội."],
-  ], "By the time + quá khứ → vế kia dùng had + V3. By the time + hiện tại → vế kia dùng will have + V3 (học ở Ngày 30).", [
+  ], "By the time + quá khứ → vế chính thường dùng had + V3. By the time + hiện tại → vế chính dùng will have + V3 (học ở Ngày 30).", [
     ["By the time the technician arrived, the problem ------- solved.", ["had been", "has been", "is", "will be"], "By the time + quá khứ (arrived) → quá khứ hoàn thành (bị động) had been."],
     ["Ms. Rao ------- the contract before she left the office.", ["had signed", "has signed", "signs", "will sign"], "Ký trước khi rời đi (cả hai trong quá khứ) → had signed."],
     ["The flight had ------- left when we reached the gate.", ["already", "yet", "still", "ago"], "Had + already + V3: đã rời đi rồi."],

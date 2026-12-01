@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "react-router-dom";
-import { docsOf, openDayPart7, PART5_SKILLS, part5Items, part7ForDay, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { docsOf, openDayPart7, PART5_SKILLS, part5Items, part5SkillLabel, part7ForDay, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
 import { packByDay } from "../data/dayPacks";
 import { fillBlanks, PART6_SKILLS, part6Sets, type Part6Set } from "../data/part6";
 import { printedBlank } from "../domain/exam";
@@ -15,6 +15,8 @@ import { useCoach } from "../voice/useVoice";
 import { update, useAppState } from "../lib/store";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
+/** Part 5 skills about word choice rather than grammar: a mistake there is a vocabulary gap. */
+const VOCAB_SKILLS = /^R\.P5\.(vocab|collocation|phrasal|context)$/;
 const PART5_COUNT = 10;
 const PART6_SETS = 2;
 const PART7_SETS = 2;
@@ -42,11 +44,17 @@ export function Part5Session({
   onDone,
   onExit,
   header,
+  kicker = "Part 5 · Điền vào câu",
+  renderExplain,
 }: {
   items: Part5Item[];
   onDone: (r: SessionResult) => void;
   onExit?: () => void;
   header?: string;
+  /** Small line above the sentence (practice library items use their own). */
+  kicker?: string;
+  /** A richer explanation than explainVi (why each wrong option fails, translation…). */
+  renderExplain?: (item: Part5Item) => ReactNode;
 }) {
   const items = useMemo(() => raw.map((i) => shuffleOptions(i)), [raw]);
   const [index, setIndex] = useState(0);
@@ -70,7 +78,7 @@ export function Part5Session({
         correct: ok,
         chosen: item.options[i],
         responseMs: Date.now() - startedAt.current,
-        errorClass: "grammar_gap",
+        errorClass: VOCAB_SKILLS.test(item.skill) ? "vocabulary_gap" : "grammar_gap",
       }),
     );
   };
@@ -108,7 +116,11 @@ export function Part5Session({
       </div>
       <div className="card p-6 sm:p-8">
         <p className="text-xs font-medium uppercase tracking-wide text-slate-400">
-          Part 5 · Điền vào câu · {PART5_SKILLS.find((s) => s.code === item.skill)?.label}
+          {kicker}
+          {(() => {
+            const label = part5SkillLabel(item.skill);
+            return label && !kicker.toLowerCase().includes(label.toLowerCase()) ? ` · ${label}` : "";
+          })()}
         </p>
         <p className="mt-3 text-lg leading-relaxed text-slate-900">
           {before}
@@ -136,7 +148,7 @@ export function Part5Session({
               {picked === item.answer ? "✓ Chính xác" : `✗ Đáp án đúng là (${LETTERS[item.answer]}) ${item.options[item.answer]}`}
             </p>
             <CoachReaction line={coach.line} className="mt-3" />
-            <Explain text={item.explainVi} />
+            {renderExplain ? renderExplain(item) : <Explain text={item.explainVi} />}
             <button onClick={next} className="btn-primary mt-5">{index + 1 >= items.length ? "Xong" : "Câu tiếp →"}</button>
           </div>
         )}
@@ -551,6 +563,15 @@ export function ReadingPage() {
               })}
             </div>
           </section>
+
+          <Link to="/library?tab=part5" className="card mt-4 flex items-center gap-3 p-4 transition hover:-translate-y-0.5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-p-purple text-xl" aria-hidden>🎯</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold text-slate-900">Part 5 từ vựng trong ngữ cảnh · Ngữ pháp bổ sung</span>
+              <span className="block text-sm text-slate-500">Từ vựng, collocation, cụm động từ, giới từ theo mức 450 → 800+, có giải thích từng đáp án. Thêm mạo từ, từ hạn định, đại từ thay thế.</span>
+            </span>
+            <span className="text-brand-700" aria-hidden>→</span>
+          </Link>
 
           <section className={`card mt-4 p-5 ${bank6Open ? "" : "opacity-60"}`}>
             <div className="flex items-start gap-3">

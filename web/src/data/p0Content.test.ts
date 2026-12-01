@@ -12,7 +12,7 @@ import { part5Items, type Part5Item } from "./reading";
 import { part6Sets } from "./part6";
 import { TOPIC_LABEL, VOCAB_GROUPS, topicFit, vocabulary } from "./vocabulary";
 import { PROGRAM_DAYS, buildWordSchedule, topicForDay, wordSchedule, wordsForDay } from "../domain/progress";
-import { STATE_VERSION, STORAGE_KEY, emptyState } from "../lib/state";
+import { STATE_VERSION, STORAGE_KEY, emptyState, parseState } from "../lib/state";
 
 type Legacy = { stateVersion: number; stateKeys: string[]; skills: string[]; ids: string[]; schedule: string[][] };
 const legacy = JSON.parse(legacyRaw) as Legacy;
@@ -396,10 +396,20 @@ describe("compatibility with what learners already have saved (snapshot of main 
     expect(legacy.skills.filter((c) => !now.has(c))).toEqual([]);
   });
 
-  it("keeps the saved-state format: same storage key, version and top-level fields", () => {
+  it("keeps the saved-state format: same storage key and version, old fields kept, new ones only added", () => {
     expect(STORAGE_KEY).toBe("toeic800.state");
     expect(STATE_VERSION).toBe(legacy.stateVersion);
-    expect(Object.keys(emptyState())).toEqual(legacy.stateKeys);
+    const keys = Object.keys(emptyState());
+    expect(keys.slice(0, legacy.stateKeys.length)).toEqual(legacy.stateKeys);
+    // Fields added after the snapshot (all optional with a default in the schema).
+    expect(keys.slice(legacy.stateKeys.length)).toEqual(["library"]);
+  });
+
+  it("opens a save written before the new fields existed", () => {
+    const { library: _library, ...old } = emptyState();
+    const parsed = parseState(JSON.parse(JSON.stringify(old)));
+    expect(parsed.library).toEqual({});
+    expect(Object.keys(parsed).sort()).toEqual(Object.keys(emptyState()).sort());
   });
 
   it("builds the same base schedule as before; only the topic fix moves words", () => {

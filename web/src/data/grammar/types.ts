@@ -14,7 +14,7 @@ export type GrammarCheck = {
 export type GrammarExample = { en: string; vi: string; why?: string };
 
 /** A pattern-spotting trick: what you see around the blank → what to choose. */
-export type GrammarTip = { see: string; pick: string; ex?: string };
+export type GrammarTip = { see: string; pick: string; ex?: string; /** A typical wrong version (✗) or a near miss to avoid. */ bad?: string };
 
 export type GrammarLesson = {
   day: number;

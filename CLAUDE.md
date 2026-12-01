@@ -41,7 +41,17 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
     "anh đang tới", Vy stealing credit). The owner wants it very salty; all text stays original and within
     the Voice rules below. English lines are correct TOEIC-level English using that day's words in `**…**`
     (tested against `wordsForDay`); the Vietnamese side carries the roasting.
-  - `grammar/tips.ts`: the "Thấy … → Chọn …" tricks shown first in each lesson (days 1–28 so far).
+  - `grammar/tips.ts`: the "Thấy … → Chọn …" tricks shown first in each lesson (days 1–28 so far). Every
+    row has a right example (`ex`) and a typical wrong one (`bad`); state tendencies as tendencies, never an
+    absolute rule English does not keep (`p0Content.test.ts` / `p1Content.test.ts` check this).
+  - `grammar/bonus.ts`: extra lessons outside the day plan (articles, determiners, substitute pronouns),
+    days 101+, studied from the practice library. Audit of the grammar coverage: `docs/P1_GRAMMAR_AUDIT.md`.
+  - Practice library (`/library`, `pages/LibraryPage.tsx`, `lib/library.ts`): `collocations.ts` (quiz = the
+    example with `key` blanked; distractors must not form a second correct phrase, see `ALSO_CORRECT` in
+    `p1Content.test.ts`), `wordFamilies.ts` (4 forms of one root per exercise), `part5Context.ts` (6 kinds x
+    5 levels 450–800, a reason per wrong option, a translation). Marks live in `state.library`
+    (learned / review); `recordAnswer` updates them, so error-notebook retries count too. Library practice
+    never changes day progress.
   - `grammar/`: one grammar lesson per day (`weeks1to4.ts`, `weeks5to8.ts`), on that day's `plan.grammar`
     skill: rules, examples, a TOEIC trap and 3 quick checks (correct option first). The lesson must be
     finished (`GRAMMAR_LESSON` in `progress.done`) before the day's grammar mission counts.

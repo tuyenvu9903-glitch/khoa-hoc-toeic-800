@@ -18,6 +18,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { VocabPage } from "./pages/VocabPage";
 import { ImportPage } from "./pages/ImportPage";
 import { StoryPage } from "./pages/StoryPage";
+import { LibraryPage } from "./pages/LibraryPage";
 
 export function App() {
   const { profile } = useAppState();
@@ -52,6 +53,7 @@ export function App() {
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/achievements" element={<AchievementsPage />} />
         <Route path="/story" element={<StoryPage />} />
+        <Route path="/library" element={<LibraryPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -17,6 +17,7 @@ const MAIN = [
 /** Contextual links, kept out of the main navigation. */
 const MORE = [
   { to: "/today", label: "Bài học hôm nay", icon: "✅" },
+  { to: "/library", label: "Kho luyện thêm", icon: "🧰" },
   { to: "/story", label: "Truyện song ngữ", icon: "🍿" },
   { to: "/achievements", label: "Thành tích", icon: "🏆" },
   { to: "/errors", label: "Sổ lỗi", icon: "📒" },
