@@ -62,19 +62,42 @@ export const weeks1to4: GrammarLesson[] = [
     ["The technicians ------- the network at the moment, so the Internet may be slow.", ["are upgrading", "upgrade", "have upgraded", "upgraded"], "At the moment → hiện tại tiếp diễn."],
     ["The museum usually ------- at 9 A.M. on weekdays.", ["opens", "is opening", "opened", "has opened"], "Usually (thói quen, lịch cố định) → hiện tại đơn opens."],
   ]),
-  lesson(4, "sva", "Tìm chủ ngữ chính", [
-    "Động từ chia theo CHỦ NGỮ CHÍNH, không theo danh từ đứng ngay trước nó.",
-    "Bỏ qua cụm giới từ ở giữa: The list of names IS …, The boxes on the shelf ARE … (Ngoại lệ: các cụm chỉ lượng a number of, one of, most of, all of… phải xem danh từ sau of, học ở Ngày 13 và 45.)",
-    "Bỏ qua mệnh đề chen giữa: The report that the managers wrote IS long.",
-    "Chủ ngữ số ít → V(s/es), is, was, has. Số nhiều → V nguyên mẫu, are, were, have.",
-  ], [
-    ["The results of the survey are on your desk.", "Kết quả khảo sát ở trên bàn bạn. (chủ ngữ chính: results)"],
-    ["The cost of the repairs was higher than expected.", "Chi phí sửa chữa cao hơn dự kiến. (chủ ngữ chính: cost)"],
-  ], "Bẫy kinh điển: danh từ số nhiều đứng sát động từ (\"of the repairs\") khiến bạn chọn động từ số nhiều. Với danh từ + of + N (the cost of the repairs), hãy gạch cụm of + N để tìm chủ ngữ chính. Ngoại lệ: a number of / one of / most of / all of / the majority of + N thì xem danh từ sau of.", [
-    ["The quality of our products ------- improved a lot this year.", ["has", "have", "are", "were"], "Chủ ngữ chính là quality (số ít) → has improved."],
-    ["The documents in the blue folder ------- signed yesterday.", ["were", "was", "is", "has"], "Chủ ngữ chính là documents (số nhiều), yesterday → were."],
-    ["The manager of the two branches ------- to Hanoi every month.", ["travels", "travel", "are traveling", "have traveled"], "Chủ ngữ chính là manager (số ít), every month → travels."],
-  ]),
+  richLesson({
+    day: 4,
+    skill: "sva",
+    title: "Tìm chủ ngữ chính; các cụm có \"of\"",
+    intro: [
+      "Động từ chia theo **chủ ngữ chính**, không theo danh từ đứng sát nó. Cụm giới từ (of the repairs, on the shelf) và mệnh đề chen giữa (that the managers wrote) chỉ bổ nghĩa, nên hãy gạch đi rồi mới chia.",
+      "Nhưng **không phải cụm \"of\" nào cũng gạch được**. Khi từ đứng trước of là từ chỉ lượng (a number, one, each, most, half…), chủ ngữ thật nằm ở chỗ khác. Bảng dưới cho từng trường hợp.",
+    ],
+    table: [
+      ["Cấu trúc", "Động từ chia theo", "Ví dụ", "Vì sao"],
+      ["The quality / cost / list / manager + of + N", "Danh từ **trước of** (quality, cost…)", "The quality of the products **has** improved. (Chất lượng sản phẩm đã cải thiện.)", "\"of the products\" chỉ nói chất lượng của cái gì; cái được nói tới là quality (số ít)."],
+      ["A number of + N số nhiều", "**Số nhiều**", "A number of customers **have** complained. (Một số khách hàng đã phàn nàn.)", "\"A number of\" = many (nhiều). Chủ ngữ thật là customers."],
+      ["The number of + N số nhiều", "**Số ít**", "The number of visitors **has** doubled. (Số lượng khách đã tăng gấp đôi.)", "Chủ ngữ là \"the number\" (con số), một con số → số ít."],
+      ["One of + N số nhiều", "**Số ít**", "One of the printers **is** broken. (Một trong các máy in bị hỏng.)", "Chủ ngữ là \"one\" (một cái). Sau one of, danh từ vẫn phải số nhiều (printers)."],
+      ["Each / Either / Neither of + N số nhiều", "Thông thường **số ít**", "Each of the rooms **has** a TV. (Mỗi phòng đều có TV.) · Neither of the offers **was** accepted. (Không đề nghị nào trong hai cái được chấp nhận.)", "Each = từng cái một; either/neither = một trong hai / không cái nào trong hai. Văn nói đôi khi dùng số nhiều sau either/neither of, nhưng văn viết trang trọng và TOEIC chọn số ít."],
+      ["Most / Some / All / Half / The majority of + N", "Chia theo **danh từ sau of**", "Most of the employees **work** remotely. (Phần lớn nhân viên làm từ xa.) · Most of the money **was** spent. (Phần lớn số tiền đã được tiêu.) · Half of the budget **has** been used. (Một nửa ngân sách đã dùng.)", "Các từ này chỉ \"một phần của…\", nên động từ theo phần đó: danh từ đếm được số nhiều → số nhiều; danh từ không đếm được hoặc số ít → số ít."],
+    ],
+    steps: [
+      "Tìm động từ cần chia, rồi tìm cụm danh từ đứng đầu câu.",
+      "Nếu là danh từ thường + of + N (the cost of the repairs) → gạch \"of + N\", chia theo danh từ trước of.",
+      "Nếu trước of là từ chỉ lượng → tra bảng: a number of → số nhiều; the number of, one of, each/either/neither of → số ít; most/some/all/half/the majority of → nhìn danh từ sau of (đếm được số nhiều hay không đếm được).",
+      "Gạch tiếp các mệnh đề chen giữa (that/who…) rồi chọn is/are, has/have, V-s/V cho khớp.",
+    ],
+    examples: [
+      { en: "The cost of the repairs **was** higher than expected.", vi: "Chi phí sửa chữa cao hơn dự kiến.", why: "Danh từ thường + of: chủ ngữ chính là cost (số ít), \"of the repairs\" chỉ bổ nghĩa → was." },
+      { en: "A number of applicants **have** asked about the salary.", vi: "Một số ứng viên đã hỏi về mức lương.", why: "A number of = nhiều, chủ ngữ thật là applicants (số nhiều) → have." },
+      { en: "One of our suppliers **has** raised its prices.", vi: "Một trong các nhà cung cấp của chúng tôi đã tăng giá.", why: "Chủ ngữ là one (một nhà cung cấp) → has; suppliers vẫn số nhiều sau one of." },
+      { en: "Some of the furniture **needs** to be replaced.", vi: "Một số đồ nội thất cần được thay.", why: "Some of + furniture (không đếm được) → số ít needs. So sánh: Some of the chairs **need** to be replaced." },
+    ],
+    trap: "Bẫy thứ nhất: danh từ số nhiều đứng sát động từ (\"of the repairs\") khiến bạn chọn động từ số nhiều; với danh từ thường + of, hãy gạch \"of + N\". Bẫy thứ hai: áp dụng \"gạch of\" cho mọi cụm. A number of, most of, half of… KHÔNG gạch được: phải xem danh từ sau of. Ngược lại, với one of, the number of (và thông thường each of) thì từ đứng trước of mới là chủ ngữ, nên động từ số ít.",
+    checks: [
+      ["The quality of our products ------- improved a lot this year.", ["has", "have", "are", "were"], "Chủ ngữ chính là quality (số ít), \"of our products\" chỉ bổ nghĩa → has improved."],
+      ["The documents in the blue folder ------- signed yesterday.", ["were", "was", "is", "has"], "Chủ ngữ chính là documents (số nhiều), yesterday → were."],
+      ["The manager of the two branches ------- to Hanoi every month.", ["travels", "travel", "are traveling", "have traveled"], "Chủ ngữ chính là manager (số ít), every month → travels."],
+    ],
+  }),
   lesson(5, "prep", "In / on / at cho thời gian và nơi chốn", [
     "Thời gian: at + giờ (at 9 A.M., at noon); on + ngày, thứ (on Monday, on May 5); in + tháng, năm, mùa, buổi (in June, in 2025, in the morning).",
     "Nơi chốn: at + điểm cụ thể (at the front desk, at the airport); on + bề mặt, tầng, đường (on the third floor, on Main Street); in + không gian kín, thành phố, nước (in the office, in Seoul).",
@@ -178,7 +201,7 @@ export const weeks1to4: GrammarLesson[] = [
   ]),
   lesson(13, "sva", "Each, every, a number of, the number of; danh từ không đếm được", [
     "Each / Every + N số ít + V số ít: Every employee has a badge.",
-    "Each of + N số nhiều + V số ít: Each of the rooms has a TV.",
+    "Each / Either / Neither of + N số nhiều + thông thường V số ít: Each of the rooms has a TV; Neither of the offers was accepted.",
     "A number of + N số nhiều + V số nhiều (nhiều…); The number of + N số nhiều + V số ít (con số…).",
     "Danh từ không đếm được dùng V số ít: information, equipment, furniture, advice, luggage, feedback.",
   ], [
@@ -196,7 +219,7 @@ export const weeks1to4: GrammarLesson[] = [
   ], [
     ["Applicants can apply either online or in person.", "Ứng viên có thể nộp đơn trực tuyến hoặc trực tiếp."],
     ["The hotel is not only clean but also affordable.", "Khách sạn không chỉ sạch mà còn giá phải chăng."],
-  ], "Thấy either → tìm or; neither → nor; both → and; not only → but also. Nhận ra cặp là làm được ngay, không cần dịch cả câu.", [
+  ], "Thấy either → tìm or; neither → nor; both → and; not only → but (also). Nhận ra nửa đầu của cặp giúp loại nhanh các liên từ sai đôi mà không cần dịch cả câu. Sau đó kiểm tra hai vế có cùng dạng không (song song): both quickly and accurately, không phải both quickly and accurate.", [
     ["Neither the manager ------- her assistant was available for comment.", ["nor", "or", "and", "but"], "Neither đi với nor."],
     ["The software is both easy to use ------- inexpensive.", ["and", "or", "nor", "but also"], "Both đi với and."],
     ["The tour was short, ------- the guide covered all the main sights.", ["but", "or", "so", "nor"], "Hai vế trái ý (ngắn nhưng vẫn đủ) → but."],
@@ -279,12 +302,12 @@ export const weeks1to4: GrammarLesson[] = [
   ]),
   lesson(21, "tense", "Quá khứ hoàn thành", [
     "Quá khứ hoàn thành: S + had + V3. Việc xảy ra TRƯỚC một việc khác trong quá khứ.",
-    "Dấu hiệu: by the time + quá khứ đơn, before/after + quá khứ, already (trong câu kể quá khứ).",
+    "Dấu hiệu: by the time + quá khứ đơn, already (trong câu kể quá khứ). Với before/after + quá khứ, had + V3 nhấn mạnh việc nào xong trước (việc đó nằm ở vế KHÔNG có before, hoặc ở vế có after); quá khứ đơn cũng thường đúng vì từ nối đã cho biết thứ tự.",
     "Mẫu: By the time S + V2, S + had + V3.",
   ], [
     ["By the time we arrived, the presentation had started.", "Lúc chúng tôi đến thì buổi thuyết trình đã bắt đầu rồi."],
     ["She had worked in Tokyo before she moved to Hanoi.", "Cô ấy từng làm ở Tokyo trước khi chuyển tới Hà Nội."],
-  ], "By the time + quá khứ → vế kia dùng had + V3. By the time + hiện tại → vế kia dùng will have + V3 (học ở Ngày 30).", [
+  ], "By the time + quá khứ → vế chính thường dùng had + V3. By the time + hiện tại → vế chính dùng will have + V3 (học ở Ngày 30).", [
     ["By the time the technician arrived, the problem ------- solved.", ["had been", "has been", "is", "will be"], "By the time + quá khứ (arrived) → quá khứ hoàn thành (bị động) had been."],
     ["Ms. Rao ------- the contract before she left the office.", ["had signed", "has signed", "signs", "will sign"], "Ký trước khi rời đi (cả hai trong quá khứ) → had signed."],
     ["The flight had ------- left when we reached the gate.", ["already", "yet", "still", "ago"], "Had + already + V3: đã rời đi rồi."],

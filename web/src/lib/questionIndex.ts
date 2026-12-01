@@ -4,6 +4,8 @@ import { allListeningSets, part2Items, type ListeningSet, type Part2Item } from 
 import { part1Items, type Part1Item, type Part1Scene } from "../data/part1";
 import { fillBlanks, part6Sets, type Part6Set } from "../data/part6";
 import { checkId, grammarLessons } from "../data/grammar";
+import { bonusLessons } from "../data/grammar/bonus";
+import { libraryQuestions } from "./library";
 import { part5Items, type Part5Item, type Part7Set, allPart7Sets, docsOf } from "../data/reading";
 import type { ScriptLine } from "./speech";
 
@@ -83,12 +85,13 @@ function fromPart7(s: Part7Set): IndexedQuestion[] {
 const all: IndexedQuestion[] = [
   ...part1Items.map(fromPart1),
   ...part6Sets.flatMap(fromPart6),
-  ...grammarLessons.flatMap((l) =>
+  ...[...grammarLessons, ...bonusLessons].flatMap((l) =>
     l.checks.map((c, i) => ({ id: checkId(l.day, i), part: "5" as const, skill: l.skill, question: c.sentence, options: [...c.options], answer: c.answer, explainVi: c.explainVi })),
   ),
   ...part2Items.map(fromPart2),
   ...allListeningSets.flatMap(fromTalk),
   ...part5Items.map(fromPart5),
+  ...libraryQuestions.map(fromPart5),
   ...allPart7Sets.flatMap(fromPart7),
   ...dayPacks.flatMap((p) => [
     ...p.part2.map(fromPart2),

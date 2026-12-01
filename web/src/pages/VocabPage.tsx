@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { CoachBubble } from "../components/Mascot";
 import { useCopy } from "../voice/useVoice";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Stat } from "../components/ui";
 import { TOPIC_LABEL, VOCAB_GROUPS, vocabulary, type VocabTopic, type VocabWord } from "../data/vocabulary";
 import { isDue, isMature } from "../domain/srs";
@@ -230,6 +230,14 @@ export function VocabPage() {
               onClick={() => setMode({ kind: "shooter" })}
             />
           </section>
+          <Link to="/library?tab=collocation" className="card mt-4 flex items-center gap-3 p-4 transition hover:-translate-y-0.5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-p-mint text-xl" aria-hidden>🔗</span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold text-slate-900">Collocation &amp; họ từ</span>
+              <span className="block text-sm text-slate-500">Cụm từ hay đi với nhau (meet a deadline) và họ từ cho câu dạng từ Part 5. Trong Kho luyện thêm.</span>
+            </span>
+            <span className="text-brand-700" aria-hidden>→</span>
+          </Link>
           <p className="mt-3 text-xs text-slate-500">
             Mỗi ngày có một nhóm từ mới theo chủ đề của ngày (khoảng 36 từ khi kho đủ 2.000 từ). Học hết từ của hôm nay rồi làm bài test của ngày: đúng từ {DAY_TEST_PASS}% trở lên thì nhiệm vụ "Từ vựng" mới được tính. Từ đã học được xếp lịch ôn lại tự động.
           </p>

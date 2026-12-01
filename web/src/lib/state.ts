@@ -3,6 +3,7 @@ import { errorClassSchema, toeicPartSchema } from "../domain/question";
 import { advanceProgress, studyAhead, DAY_TEST_PASS, GRAMMAR_LESSON, initialProgress, markDayKindDone, markKindDone, VOCAB_TEST } from "../domain/progress";
 import { reviewCard, type Grade } from "../domain/srs";
 import { VOCAB_ID_RENAMES } from "../data/vocabulary";
+import { libraryIdOf } from "./library";
 
 export const STORAGE_KEY = "toeic800.state";
 export const STATE_VERSION = 1;
@@ -135,6 +136,24 @@ export const stateSchema = z.object({
         .default(null),
     })
     .default(() => emptyGame()),
+  /**
+   * Practice library (collocations, word families, extra lessons): what the learner has learned or
+   * should review, keyed by item id. Absent in older saves.
+   */
+  library: z
+    .record(
+      z.string(),
+      z.object({
+        status: z.enum(["learned", "review"]),
+        /** Quiz answers so far, and how many were right. */
+        seen: z.number().int().min(0),
+        correct: z.number().int().min(0),
+        /** Right answers in a row (two in a row take an item off the review list). */
+        streak: z.number().int().min(0),
+        updatedAt: isoDate,
+      }),
+    )
+    .default({}),
 });
 
 export function emptyGame() {
@@ -145,7 +164,7 @@ export type AppState = z.infer<typeof stateSchema>;
 export type Profile = NonNullable<AppState["profile"]>;
 
 export function emptyState(): AppState {
-  return { version: STATE_VERSION, profile: null, skillStats: {}, errors: [], scores: [], srs: {}, shooterBest: null, typingBest: null, missionDone: {}, progress: initialProgress(), dayTests: {}, prefs: { humor: "normal", celebrations: true, mascotVoice: true, music: true, musicStyle: "remix" }, game: emptyGame() };
+  return { version: STATE_VERSION, profile: null, skillStats: {}, errors: [], scores: [], srs: {}, shooterBest: null, typingBest: null, missionDone: {}, progress: initialProgress(), dayTests: {}, prefs: { humor: "normal", celebrations: true, mascotVoice: true, music: true, musicStyle: "remix" }, game: emptyGame(), library: {} };
 }
 
 /** Move SRS cards saved under a renamed word id to the new id (an existing new-id card wins). */
@@ -286,7 +305,11 @@ export function recordAnswer(state: AppState, a: AnswerRecord, now: Date = new D
       e.questionId === a.questionId && e.resolvedAt === null ? { ...e, resolvedAt: now.toISOString() } : e,
     );
   }
-  return { ...state, skillStats: { ...state.skillStats, [a.skillCode]: stat }, errors };
+  const next = { ...state, skillStats: { ...state.skillStats, [a.skillCode]: stat }, errors };
+  // A question about a library item (collocation, word family, context item) also updates its mark,
+  // whether it was answered in the library or retried from the error notebook.
+  const item = libraryIdOf(a.questionId);
+  return item ? recordLibraryAnswer(next, item, a.correct, now) : next;
 }
 
 /**
@@ -375,6 +398,32 @@ export function scoreSourceLabel(source: string): { label: string; official: boo
   if (source.startsWith("short-mock")) return { label: "Ước lượng từ đề thi thử rút gọn (50 câu)", official: false };
   if (source.startsWith("mini-")) return { label: "Ước lượng từ Mini test (ít câu, chỉ để tham khảo)", official: false };
   return { label: "Ước lượng", official: false };
+}
+
+export type LibraryStatus = "learned" | "review";
+
+/** Mark a library item learned / to review by hand, or clear the mark (null). Keeps its answer counts. */
+export function setLibraryStatus(state: AppState, id: string, status: LibraryStatus | null, now: Date = new Date()): AppState {
+  const prev = state.library[id];
+  if (status === null) {
+    if (!prev) return state;
+    const { [id]: _removed, ...rest } = state.library;
+    return { ...state, library: rest };
+  }
+  const entry = { seen: prev?.seen ?? 0, correct: prev?.correct ?? 0, streak: status === "learned" ? Math.max(prev?.streak ?? 0, 1) : 0, status, updatedAt: now.toISOString() };
+  return { ...state, library: { ...state.library, [id]: entry } };
+}
+
+/**
+ * One quiz answer about a library item. A wrong answer puts it on the review list; a right one marks
+ * a new item learned, but an item on the review list needs two right answers in a row to leave it.
+ */
+export function recordLibraryAnswer(state: AppState, id: string, correct: boolean, now: Date = new Date()): AppState {
+  const prev = state.library[id];
+  const streak = correct ? (prev?.streak ?? 0) + 1 : 0;
+  const status: LibraryStatus = !correct ? "review" : prev?.status === "review" && streak < 2 ? "review" : "learned";
+  const entry = { status, seen: (prev?.seen ?? 0) + 1, correct: (prev?.correct ?? 0) + (correct ? 1 : 0), streak, updatedAt: now.toISOString() };
+  return { ...state, library: { ...state.library, [id]: entry } };
 }
 
 /** Open mistakes whose review time has come (older saves without a schedule are due). */

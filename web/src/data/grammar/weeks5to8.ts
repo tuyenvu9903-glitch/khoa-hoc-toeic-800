@@ -198,19 +198,19 @@ export const weeks5to8: GrammarLesson[] = [
     ["If we had known about the delay, we would have changed our plans.", "Nếu biết trước chuyện trễ, chúng tôi đã đổi kế hoạch."],
     ["Should you need assistance, please call extension 205.", "Nếu bạn cần hỗ trợ, vui lòng gọi số nội bộ 205."],
   ], "Đầu câu có chỗ trống, sau là S + V nguyên mẫu, rồi dấu phẩy → thường là Should (đảo ngữ). Sau là S + V3 → Had.", [
-    ["------- you have any questions about your order, please contact us.", ["Should", "If", "Had", "Unless"], "Sau chỗ trống là S + V nguyên mẫu (you have) → đảo ngữ Should."],
+    ["------- you have any questions about your order, please contact us.", ["Should", "Were", "Had", "Unless"], "Sau chỗ trống là S + V nguyên mẫu (you have) → đảo ngữ Should (= If you have). Were cần to be/to V (Were you to…); Had cần V3 (Had you had…); Unless (trừ khi) sai nghĩa."],
     ["If the team had started earlier, it ------- the deadline.", ["would have met", "will meet", "would meet", "had met"], "Vế if: had started → loại 3: would have met."],
     ["------- we received the forms on time, we could have processed them.", ["Had", "Should", "Were", "Did"], "Sau chỗ trống là S + V3 (received) → đảo ngữ loại 3 Had."],
   ]),
   lesson(45, "sva", "Từ chỉ lượng: many/much, few/little, most of, one of", [
     "many, few, a few, several, a number of + N đếm được số nhiều; much, little, a little, a great deal of + N không đếm được.",
     "few/little = ít (gần như không); a few/a little = một vài (đủ dùng).",
-    "most of / some of / all of / half of + N → chia theo N (most of the money IS, most of the employees ARE).",
+    "most of / some of / all of / half of / the majority of + N → chia theo danh từ sau of: danh từ không đếm được hoặc số ít → số ít (most of the money IS, half of the budget HAS); danh từ đếm được số nhiều → số nhiều (most of the employees ARE). Khác với one of / the number of (số ít) và each of (thông thường số ít), xem Ngày 4 và 13.",
     "one of the + N số nhiều + V số ít: One of the printers IS broken.",
   ], [
     ["One of our suppliers has raised its prices.", "Một trong các nhà cung cấp đã tăng giá."],
     ["Most of the information is available online.", "Phần lớn thông tin có sẵn trên mạng."],
-  ], "One of the + N SỐ NHIỀU (one of the printers), nhưng động từ SỐ ÍT. Hai bẫy trong một cụm.", [
+  ], "One of the + N SỐ NHIỀU (one of the printers), nhưng động từ SỐ ÍT. Hai bẫy trong một cụm. Đừng nhầm với most of / half of: hai cụm này chia theo danh từ sau of (Most of the printers ARE new).", [
     ["One of the main entrances ------- closed for repairs this week.", ["is", "are", "were", "have been"], "One of + N số nhiều → động từ số ít is."],
     ["We have received ------- complaints about the new menu.", ["a few", "a little", "much", "little"], "Complaints đếm được số nhiều → a few."],
     ["Most of the equipment in the lab ------- new.", ["is", "are", "were", "have been"], "Most of + equipment (không đếm được) → số ít is."],
@@ -302,7 +302,7 @@ export const weeks5to8: GrammarLesson[] = [
   ], "\"There ------ a number of…\" → are (vì a number of + N số nhiều). \"Twenty dollars ------\" → is.", [
     ["There ------- a number of empty seats in the back row.", ["are", "is", "was", "has been"], "A number of + N số nhiều → There are."],
     ["The good news ------- that the project is ahead of schedule.", ["is", "are", "were", "have been"], "News là danh từ số ít → is."],
-    ["Three hours ------- not enough time to tour the entire museum.", ["is", "are", "were", "have"], "Khoảng thời gian như một khối → số ít is."],
+    ["Three hours ------- not enough time to tour the entire museum.", ["is", "are", "being", "have"], "Khoảng thời gian như một khối → số ít is. Are dùng khi coi từng giờ riêng lẻ, không hợp với \"not enough time\"; being không làm động từ chính; have sai nghĩa."],
   ]),
   lesson(53, "prep", "Tính từ + giới từ", [
     "eligible for (đủ điều kiện), responsible for, available for, suitable for, famous for, grateful for.",

@@ -48,6 +48,20 @@ export const PART5_SKILLS: { code: string; label: string }[] = [
   { code: "R.P5.passive", label: "Câu bị động" },
 ];
 
+/** Part 5 skills practised in the practice library (not part of the day plan's grammar rotation). */
+export const LIBRARY_P5_SKILLS: { code: string; label: string }[] = [
+  { code: "R.P5.article", label: "Mạo từ & từ hạn định" },
+  { code: "R.P5.pronoun", label: "Đại từ thay thế" },
+  { code: "R.P5.vocab", label: "Từ vựng" },
+  { code: "R.P5.collocation", label: "Collocation" },
+  { code: "R.P5.phrasal", label: "Cụm động từ" },
+  { code: "R.P5.context", label: "Nghĩa theo ngữ cảnh" },
+];
+
+/** Vietnamese label of any Part 5 skill code. */
+export const part5SkillLabel = (code: string): string | undefined =>
+  PART5_SKILLS.find((s) => s.code === code)?.label ?? LIBRARY_P5_SKILLS.find((s) => s.code === code)?.label;
+
 export const p5 = (id: string, skill: string, sentence: string, options: Choice4, answer: AnswerIndex, explainVi: string): Part5Item => ({
   id,
   skill: `R.P5.${skill}`,
@@ -151,8 +165,8 @@ export const part5Items: Part5Item[] = [
     "Số liệu \"được kiểm tra\" bởi đội tài chính → bị động tương lai will be checked."),
   p5("p5-pv-04", "passive", "The east entrance ------- since March because of construction work.", ["has closed", "has been closed", "is closing", "closes"], 1,
     "Lối vào \"bị đóng\" (không tự đóng) và \"since March\" → bị động hiện tại hoàn thành has been closed."),
-  p5("p5-pv-05", "passive", "Your order ------- within three business days.", ["will ship", "will be shipped", "will be shipping", "has shipped"], 1,
-    "Đơn hàng \"được giao\" → bị động will be shipped."),
+  p5("p5-pv-05", "passive", "Your order ------- by our warehouse team within three business days.", ["will ship", "will be shipped", "will be shipping", "has shipped"], 1,
+    "Có \"by our warehouse team\" (người gửi hàng) → bị động will be shipped. Will ship / will be shipping (\"đơn hàng sẽ được gửi đi\" theo kiểu chủ động) dùng được khi không có by + người làm, nhưng ở đây cụm by buộc phải là bị động; has shipped sai thì."),
   p5("p5-pv-06", "passive", "The award is given to employees who ------- for outstanding service.", ["recognize", "are recognized", "recognizing", "have recognized"], 1,
     "Nhân viên \"được ghi nhận\" → bị động are recognized."),
 ];

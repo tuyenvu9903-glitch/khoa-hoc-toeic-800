@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { checkId, type GrammarLesson } from "../data/grammar";
-import { PART5_SKILLS } from "../data/reading";
+import { part5SkillLabel } from "../data/reading";
 import { shuffleOptions } from "../domain/learn";
 import { recordAnswer } from "../lib/state";
 import { update } from "../lib/store";
@@ -26,18 +26,23 @@ export function GrammarLessonView({
   onDone,
   onExit,
   doneLabel = "Vào luyện Part 5 →",
+  place,
+  kicker = "📘 Ngữ pháp hôm nay",
 }: {
   lesson: GrammarLesson;
   onDone: () => void;
   onExit: () => void;
   doneLabel?: string;
+  /** Top-right label; defaults to the lesson's program day. */
+  place?: string;
+  kicker?: string;
 }) {
   const checks = useMemo(() => lesson.checks.map((c) => shuffleOptions(c)), [lesson]);
   const [picks, setPicks] = useState<(number | null)[]>([null, null, null]);
   const [submitted, setSubmitted] = useState(false);
   const startedAt = useRef(Date.now());
   const coach = useCoach();
-  const skill = PART5_SKILLS.find((s) => s.code === lesson.skill)?.label;
+  const skill = part5SkillLabel(lesson.skill);
   const correct = checks.filter((c, i) => picks[i] === c.answer).length;
 
   const submit = () => {
@@ -65,11 +70,11 @@ export function GrammarLessonView({
     <div>
       <div className="mb-3 flex items-center justify-between text-sm text-slate-500">
         <button onClick={onExit} className="hover:text-slate-800">← Thoát</button>
-        <span>Bài ngữ pháp · Ngày {lesson.day}</span>
+        <span>{place ?? `Bài ngữ pháp · Ngày ${lesson.day}`}</span>
       </div>
 
       <article className="card p-6 sm:p-8">
-        <p className="text-xs font-medium uppercase tracking-wide text-brand-700">📘 Ngữ pháp hôm nay{skill ? ` · ${skill}` : ""}</p>
+        <p className="text-xs font-medium uppercase tracking-wide text-brand-700">{kicker}{skill ? ` · ${skill}` : ""}</p>
         <h2 className="mt-1 text-xl font-extrabold text-slate-900">{lesson.title}</h2>
 
         {lesson.headline && (
@@ -94,6 +99,7 @@ export function GrammarLessonView({
                   </p>
                 </div>
                 {tip.ex && <p className="mt-1.5 text-sm text-slate-600">Ví dụ: <Rich text={tip.ex} /></p>}
+                {tip.bad && <p className="mt-0.5 text-sm text-rose-700/90"><span className="font-semibold">Tránh:</span> {tip.bad}</p>}
               </li>
             ))}
           </ol>

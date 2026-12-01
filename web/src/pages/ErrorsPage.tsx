@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { skillRows } from "../data/curriculum";
-import { PART5_SKILLS } from "../data/reading";
+import { part5SkillLabel } from "../data/reading";
 import { explainWithOptionText, shuffle } from "../domain/learn";
 import { questionById, type IndexedQuestion } from "../lib/questionIndex";
 import { playScript, stopSpeech } from "../lib/speech";
@@ -39,7 +39,7 @@ const CLASS_LABEL: Record<string, string> = {
   misread: "Đọc nhầm",
 };
 const skillName = (code: string) =>
-  PART5_SKILLS.find((s) => s.code === code)?.label ?? skillRows.find((s) => s.code === code)?.name ?? code;
+  part5SkillLabel(code) ?? skillRows.find((s) => s.code === code)?.name ?? code;
 
 type Status = "due" | "open" | "fixed";
 
