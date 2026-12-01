@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { answerWindowSeconds, type ExamGroup, type ExamPaper, type ExamQuestion, type ExamSection } from "../../domain/exam";
 import { playAudioOrScript, voicesReady } from "../../lib/speech";
 import { Part1Picture } from "../../components/Part1Scene";
+import { GraphicTable } from "../../components/GraphicTable";
 import { PassageText } from "../../components/PassageText";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -130,6 +131,7 @@ function ListeningGroupView({ group, answers, onAnswer }: { group: ExamGroup; an
   return (
     <div className="space-y-5">
       {group.picture && <Part1Picture scene={group.picture.scene} alt={group.picture.alt} className="mx-auto max-w-md" />}
+      {group.graphic && <GraphicTable graphic={group.graphic} className="mx-auto max-w-md" />}
       {group.questions.map((q) => (
         <QuestionBlock key={q.id} q={q} answer={answers[q.id]} onAnswer={(i) => onAnswer(q.id, i)} showOptionText={printed} />
       ))}

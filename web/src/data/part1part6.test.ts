@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { setsForDay } from "./listening";
 import { sceneIds } from "../components/Part1Scene";
 import { skillRows } from "./curriculum";
 import { dailyPlan, missionLink } from "./dailyPlan";
@@ -62,7 +63,8 @@ describe("plan", () => {
     for (const d of p6) expect(missionLink("reading", d)).toBe("/reading?part=6");
     const p1 = dailyPlan.filter((d) => d.listeningPart === "1");
     expect(p1.length).toBeGreaterThan(0);
-    for (const d of p1) expect(missionLink("listening", d)).toBe("/listening?part=1");
+    // Days with their own Part 3/4 set open the day session, which starts with the plan's Part 1 practice.
+    for (const d of p1) expect(missionLink("listening", d)).toBe(setsForDay(d.day).length ? "/listening?today=1" : "/listening?part=1");
   });
 });
 

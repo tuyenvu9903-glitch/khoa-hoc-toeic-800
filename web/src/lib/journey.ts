@@ -1,6 +1,7 @@
 // The guided daily session: the day's steps in order, with real completion state.
 import { missionLink, planForDay } from "../data/dailyPlan";
 import { packByDay } from "../data/dayPacks";
+import { setsForDay } from "../data/listening";
 import { part1ForDay } from "../data/part1";
 import { lessonByDay } from "../data/grammar";
 import { PART5_SKILLS } from "../data/reading";
@@ -45,7 +46,9 @@ export function buildJourney(state: AppState, day = state.progress.day): Journey
     grammar: `${grammarLessonDone(state.progress, day) ? "✓ " : ""}Bài: ${lessonByDay.get(day)?.title ?? skill} → ${pack ? `${pack.part5.length} câu Part 5` : "luyện Part 5"}`,
     listening: pack
       ? `${part1ForDay(day).length} tranh Part 1 + ${pack.part2.length} câu Part 2${pack.talk ? ` + 1 ${pack.talk.part === "3" ? "hội thoại" : "bài nói"}` : ""}`
-      : `Part ${plan.listeningPart}`,
+      : setsForDay(day).length > 0
+        ? setsForDay(day).map((s) => (s.part === "3" ? "1 hội thoại Part 3" : "1 bài nói Part 4")).join(" + ")
+        : `Part ${plan.listeningPart}`,
     reading: pack ? `${pack.part7.title} · ${pack.part7.questions.length} câu hỏi` : `Part ${plan.readingPart}`,
     mini_test: "Làm theo giao diện thi thật",
   };

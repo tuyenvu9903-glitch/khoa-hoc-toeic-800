@@ -1,6 +1,6 @@
 // Look up any practice question by the id stored in the error log, across banks and day packs.
 import { dayPacks } from "../data/dayPacks";
-import { listeningSets, part2Items, type ListeningSet, type Part2Item } from "../data/listening";
+import { allListeningSets, part2Items, type ListeningSet, type Part2Item } from "../data/listening";
 import { part1Items, type Part1Item, type Part1Scene } from "../data/part1";
 import { fillBlanks, part6Sets, type Part6Set } from "../data/part6";
 import { checkId, grammarLessons } from "../data/grammar";
@@ -87,7 +87,7 @@ const all: IndexedQuestion[] = [
     l.checks.map((c, i) => ({ id: checkId(l.day, i), part: "5" as const, skill: l.skill, question: c.sentence, options: [...c.options], answer: c.answer, explainVi: c.explainVi })),
   ),
   ...part2Items.map(fromPart2),
-  ...listeningSets.flatMap(fromTalk),
+  ...allListeningSets.flatMap(fromTalk),
   ...part5Items.map(fromPart5),
   ...part7Sets.flatMap(fromPart7),
   ...dayPacks.flatMap((p) => [

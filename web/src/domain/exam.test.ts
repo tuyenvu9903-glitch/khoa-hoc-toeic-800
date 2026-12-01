@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { allListeningSets } from "../data/listening";
 import { part2Items, part3Sets } from "../data/listening";
 import { part5Items, part7Sets } from "../data/reading";
 import {
@@ -85,13 +86,27 @@ describe("papers", () => {
   });
 
   it("builds a 50-ish question short mock with unique question ids", () => {
-    const qs = paperQuestions(buildShortMock());
+    const qs = paperQuestions(buildShortMock(56));
     expect(qs.filter((q) => Number(q.part) <= 4)).toHaveLength(25);
     expect(new Set(qs.map((q) => q.id)).size).toBe(qs.length);
   });
 
+  it("keeps the printed graphic of a Part 3/4 set in the exam group", () => {
+    const set = allListeningSets.find((s) => s.graphic)!;
+    expect(groupFromTalk(set).graphic).toEqual(set.graphic);
+  });
+
+  it("never puts a set of a later day into a short mock", () => {
+    for (let i = 0; i < 20; i++) {
+      for (const g of buildShortMock(35).sections[0]!.groups) {
+        const set = allListeningSets.find((s) => s.id === g.id);
+        if (set?.day !== undefined) expect(set.day, g.id).toBeLessThanOrEqual(35);
+      }
+    }
+  });
+
   it("records answers and an estimated score", () => {
-    const paper = buildShortMock();
+    const paper = buildShortMock(56);
     const s = recordExam(emptyState(), paper, {}, { listening: 200, reading: 150 }, new Date("2026-05-01T10:00:00Z"));
     expect(s.scores.at(-1)).toMatchObject({ listening: 200, reading: 150, total: 350 });
     expect(s.errors.length).toBe(paperQuestions(paper).length);

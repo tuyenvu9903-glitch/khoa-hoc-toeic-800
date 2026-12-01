@@ -3,6 +3,7 @@ import { scorePaper, type ExamPaper, type ExamPart } from "../../domain/exam";
 import { VerdictLine } from "../../components/Voice";
 import { doneContext } from "../../voice/coach";
 import { Part1Picture } from "../../components/Part1Scene";
+import { GraphicTable } from "../../components/GraphicTable";
 import { PassageText } from "../../components/PassageText";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
@@ -102,6 +103,7 @@ export function ExamReview({ paper, answers, actions }: { paper: ExamPaper; answ
                 <article key={g.id} className="rounded-xl border border-slate-200 p-4">
                   <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{PART_NAME[g.part]}</p>
                   {g.picture && <Part1Picture scene={g.picture.scene} alt={g.picture.alt} className="mt-2 max-w-xs" />}
+                  {g.graphic && <GraphicTable graphic={g.graphic} className="mt-2 max-w-md" />}
                   {g.script && (
                     <details className="mt-2 text-sm">
                       <summary className="cursor-pointer text-slate-600">Lời thoại</summary>

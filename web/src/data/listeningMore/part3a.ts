@@ -1,0 +1,292 @@
+// Part 3 conversations for days 15–35 (each uses that day's words). Original scripts.
+// Write the correct option first; sessions shuffle the options.
+import type { ListeningQuestion, ListeningSet } from "../listening";
+
+const q = (skill: string, question: string, options: [string, string, string, string], explainVi: string): ListeningQuestion =>
+  ({ skill: `L.P3.${skill}`, question, options, answer: 0, explainVi });
+
+export const part3a: ListeningSet[] = [
+  {
+    id: "p3-d15", part: "3", kind: "conversation", day: 15,
+    lines: [
+      { speaker: "W", text: "Thank you for calling Hallam Electronics. This is Grace speaking. How can I assist you?" },
+      { speaker: "M", text: "Hi. I bought a coffee maker from you last week, and it stopped working yesterday. I'm quite dissatisfied, to be honest." },
+      { speaker: "W", text: "I'm sorry to hear that. Do you have your receipt? If so, we can send a replacement today." },
+      { speaker: "M", text: "I have it right here. But I'm leaving for a business trip tomorrow morning." },
+      { speaker: "W", text: "Then we'll ship it to arrive by Friday. And I'll waive the delivery fee for your trouble." },
+    ],
+    questions: [
+      q("purpose", "Why is the man calling?", ["To report a faulty product", "To order a coffee maker", "To change a delivery address", "To ask about a store's hours"],
+        "\"it stopped working yesterday\" → sản phẩm bị lỗi (faulty product)."),
+      q("implied", "Why does the man say, \"I'm leaving for a business trip tomorrow morning\"?", ["He will not be home to receive a delivery today or tomorrow.", "He wants to buy a travel product.", "He needs to cancel his order.", "He is asking for a refund instead."],
+        "Câu hàm ý: anh ấy nhắc chuyến công tác để báo rằng không nhận hàng được sớm → nhân viên đổi sang giao trước thứ Sáu."),
+      q("next", "What does the woman offer to do?", ["Not charge for delivery", "Repair the product in the store", "Give a store voucher", "Call the man next week"],
+        "\"I'll waive the delivery fee\" = miễn phí giao hàng → Not charge for delivery."),
+    ],
+  },
+  {
+    id: "p3-d16", part: "3", kind: "conversation", day: 16,
+    graphic: { title: "Office Supply Order — Week of May 12", header: ["Item", "Quantity", "Price"], rows: [["Toner cartridges", "4", "$180"], ["Staplers", "10", "$45"], ["Sticky notes", "50 packs", "$60"], ["Envelopes", "500", "$35"]] },
+    lines: [
+      { speaker: "M", text: "Nadia, I'm checking the supply order before I send it. The total is a bit over our monthly budget." },
+      { speaker: "W", text: "We could take something off. We still have plenty of envelopes in the supply closet." },
+      { speaker: "M", text: "Actually, the envelopes are cheap. Let's remove the item that costs the most. The printers on our floor are being replaced next month anyway, and the new ones use a different cartridge." },
+      { speaker: "W", text: "Good point. I'll update the form and ask the office manager to approve it this afternoon." },
+    ],
+    questions: [
+      q("detail", "What problem does the man mention?", ["The order costs more than the budget allows.", "Some items are out of stock.", "The order form is missing.", "The delivery will be late."],
+        "\"The total is a bit over our monthly budget\" → vượt ngân sách."),
+      q("graphic", "Look at the graphic. How much will the speakers save?", ["$180", "$45", "$60", "$35"],
+        "Họ bỏ món đắt nhất (toner cartridges, vì máy in sắp thay) → bảng ghi $180."),
+      q("next", "What will the woman do this afternoon?", ["Ask for approval of the order", "Order new printers", "Count the envelopes", "Call a supplier"],
+        "\"ask the office manager to approve it this afternoon\"."),
+    ],
+  },
+  {
+    id: "p3-d17", part: "3", kind: "conversation with three speakers", day: 17,
+    lines: [
+      { speaker: "W", text: "Before we wrap up, we need to agree on a date for the kickoff with the Lindell team. Tom, does the fourteenth work for you?" },
+      { speaker: "M", text: "I have a scheduling conflict that day. I'm presenting at the regional meeting in Osaka." },
+      { speaker: "M2", text: "What about the sixteenth? My calendar is open, and the large conference room is free in the morning." },
+      { speaker: "W", text: "The sixteenth, then. Daniel, could you book the room and send everyone a calendar invitation?" },
+      { speaker: "M2", text: "Sure. I'll also attach the agenda so people can review it beforehand." },
+    ],
+    questions: [
+      q("detail", "What are the speakers mainly discussing?", ["When to hold a meeting", "Where to open an office", "How to reduce costs", "Who should lead a project"],
+        "Cả đoạn bàn ngày tổ chức buổi họp khởi động (kickoff) → thời gian họp."),
+      q("paraphrase", "Why is the fourteenth not possible?", ["One man has another commitment.", "The conference room is closed.", "A client is on vacation.", "The agenda is not ready."],
+        "\"I have a scheduling conflict… presenting at the regional meeting\" = có việc khác (another commitment)."),
+      q("next", "What will Daniel send?", ["A meeting invitation and an agenda", "A list of clients", "A hotel booking", "A budget report"],
+        "\"send everyone a calendar invitation… attach the agenda\"."),
+    ],
+  },
+  {
+    id: "p3-d18", part: "3", kind: "conversation", day: 18,
+    lines: [
+      { speaker: "W", text: "Excuse me. I'm on the flight to Singapore, but the screen says it's overbooked. Will I still get a seat?" },
+      { speaker: "M", text: "Let me check your e-ticket. You're confirmed, so your seat is safe. But we're looking for volunteers to take the later flight." },
+      { speaker: "W", text: "What do volunteers receive?" },
+      { speaker: "M", text: "A two-hundred-dollar travel voucher and a meal at any restaurant in the departure lounge. The later flight leaves at nine tonight." },
+      { speaker: "W", text: "Nine is fine with me. My meeting isn't until the day after tomorrow." },
+    ],
+    questions: [
+      q("detail", "Where most likely are the speakers?", ["At an airport", "At a hotel", "At a travel agency", "At a train station"],
+        "Có flight, e-ticket, departure lounge → sân bay."),
+      q("detail", "What does the man say volunteers will receive?", ["A voucher and a free meal", "A seat upgrade", "A full refund", "A hotel room"],
+        "\"a two-hundred-dollar travel voucher and a meal\"."),
+      q("inference", "What will the woman probably do?", ["Take a later flight", "Cancel her trip", "Change her meeting date", "Upgrade to business class"],
+        "Cô ấy nói 9 giờ tối ổn và cuộc họp còn xa → nhận bay chuyến muộn hơn."),
+    ],
+  },
+  {
+    id: "p3-d20", part: "3", kind: "conversation", day: 20,
+    lines: [
+      { speaker: "M", text: "Hi, this is Raj from Benton Foods. We were expecting a shipment of glass jars this morning, but nothing has arrived." },
+      { speaker: "W", text: "Let me look up the order number. Ah, the driver was rerouted because of road work near your warehouse. He's en route now." },
+      { speaker: "M", text: "Our production line starts at two." },
+      { speaker: "W", text: "I understand. He should be there by noon, and I'll ask him to call you thirty minutes before he arrives." },
+    ],
+    questions: [
+      q("purpose", "Why is the man calling?", ["A delivery has not arrived.", "He wants to place an order.", "Some jars were damaged.", "He needs a new driver."],
+        "\"nothing has arrived\" → hàng chưa tới."),
+      q("implied", "Why does the man say, \"Our production line starts at two\"?", ["He needs the delivery before that time.", "He wants to change his working hours.", "He is inviting the woman to visit.", "He is explaining why he is busy now."],
+        "Hàm ý: hàng phải tới trước 2 giờ để dây chuyền chạy kịp."),
+      q("next", "What will the driver do?", ["Call before he arrives", "Leave the jars at the gate", "Return to the depot", "Take a different truck"],
+        "\"ask him to call you thirty minutes before he arrives\"."),
+    ],
+  },
+  {
+    id: "p3-d22", part: "3", kind: "conversation", day: 22,
+    lines: [
+      { speaker: "W", text: "Mr. Ortiz, I've reviewed the lease for the new premises. Most of it looks fine, but one clause worries me." },
+      { speaker: "M", text: "Which one?" },
+      { speaker: "W", text: "It says we're liable for any repairs to the heating system. In our current office, the landlord pays for that." },
+      { speaker: "M", text: "That could be expensive. Ask our legal counsel to request an amendment before we sign anything." },
+      { speaker: "W", text: "I'll e-mail her today and send her a copy of the contract." },
+    ],
+    questions: [
+      q("detail", "What are the speakers discussing?", ["A rental agreement", "A job contract", "A heating bill", "An insurance claim"],
+        "\"the lease for the new premises\" = hợp đồng thuê."),
+      q("detail", "What concerns the woman?", ["Who must pay for some repairs", "The length of the lease", "The size of the office", "The monthly rent"],
+        "\"we're liable for any repairs to the heating system\" → ai trả tiền sửa chữa."),
+      q("next", "What will the woman do next?", ["Contact a legal adviser", "Sign the lease", "Call the landlord", "Repair the heating"],
+        "\"e-mail her (legal counsel) today\"."),
+    ],
+  },
+  {
+    id: "p3-d23", part: "3", kind: "conversation", day: 23,
+    graphic: { title: "Interview Schedule — Thursday", header: ["Time", "Candidate", "Position"], rows: [["9:00 A.M.", "Laura Chen", "Team leader"], ["10:30 A.M.", "Mark Diaz", "Team leader"], ["1:00 P.M.", "Aisha Bello", "Payroll clerk"], ["2:30 P.M.", "Ken Sato", "Payroll clerk"]] },
+    lines: [
+      { speaker: "M", text: "Hi, Sofia. I just got a call from one of Thursday's candidates. He accepted a counteroffer from his current employer, so he's withdrawing." },
+      { speaker: "W", text: "That's a shame. Which one was it?" },
+      { speaker: "M", text: "The second person applying for the team leader position." },
+      { speaker: "W", text: "OK. Then let's use that time slot to call the references for Ms. Chen. I'll update the schedule and tell the interview panel." },
+    ],
+    questions: [
+      q("detail", "Why is one candidate withdrawing?", ["He decided to stay at his current company.", "He is sick.", "He found the salary too low.", "He is moving abroad."],
+        "\"accepted a counteroffer from his current employer\" → ở lại công ty cũ."),
+      q("graphic", "Look at the graphic. Which interview has been canceled?", ["The one at 10:30 A.M.", "The one at 9:00 A.M.", "The one at 1:00 P.M.", "The one at 2:30 P.M."],
+        "Ứng viên thứ hai cho vị trí team leader → Mark Diaz, 10:30."),
+      q("next", "What does the woman plan to do in that time slot?", ["Contact a candidate's references", "Interview another candidate", "Hold a team meeting", "Write a job posting"],
+        "\"call the references for Ms. Chen\"."),
+    ],
+  },
+  {
+    id: "p3-d25", part: "3", kind: "conversation", day: 25,
+    lines: [
+      { speaker: "W", text: "Jin, the client wants the revised timeline by close of business today. Can you finish it?" },
+      { speaker: "M", text: "I have back-to-back meetings until four." },
+      { speaker: "W", text: "I see. Then I'll ask Priya to draft it, and you can just review it before it goes out." },
+      { speaker: "M", text: "That works. I'll free up some time at four thirty to go over it with her." },
+    ],
+    questions: [
+      q("detail", "What does the client want?", ["An updated schedule", "A lower price", "A new contract", "A meeting in person"],
+        "\"the revised timeline\" = lịch trình được cập nhật."),
+      q("implied", "What does the man imply when he says, \"I have back-to-back meetings until four\"?", ["He does not have time to do the task himself.", "He wants to cancel his meetings.", "He will be late for the deadline.", "He needs a larger meeting room."],
+        "Hàm ý: kín lịch đến 4 giờ nên không tự làm được → người phụ nữ giao cho Priya."),
+      q("next", "What will the man do at four thirty?", ["Review a document with a coworker", "Meet the client", "Send an invoice", "Leave the office"],
+        "\"go over it with her\" = xem lại cùng Priya."),
+    ],
+  },
+  {
+    id: "p3-d27", part: "3", kind: "conversation", day: 27,
+    lines: [
+      { speaker: "M", text: "Elena, how did our booth do at the trade fair?" },
+      { speaker: "W", text: "Really well. We collected over three hundred names for our mailing list, and the free samples were gone by noon on the first day." },
+      { speaker: "M", text: "Great. Should we bring more samples next year?" },
+      { speaker: "W", text: "Definitely. And I'd like a bigger banner. Our booth was hard to see from the main entrance." },
+    ],
+    questions: [
+      q("detail", "What event are the speakers discussing?", ["A trade fair", "A product launch", "A staff training", "A press conference"],
+        "\"our booth… at the trade fair\"."),
+      q("paraphrase", "What does the woman say about the free samples?", ["They ran out quickly.", "They were too expensive.", "They arrived late.", "They were not popular."],
+        "\"gone by noon on the first day\" = hết rất nhanh (ran out quickly)."),
+      q("detail", "What does the woman want next year?", ["A larger sign", "A different location", "More staff", "A shorter event"],
+        "\"I'd like a bigger banner\" = biển lớn hơn."),
+    ],
+  },
+  {
+    id: "p3-d28", part: "3", kind: "conversation", day: 28,
+    graphic: { title: "Departures", header: ["Flight", "Destination", "Gate", "Status"], rows: [["VN 211", "Bangkok", "12", "On time"], ["SQ 178", "Singapore", "15", "Delayed 2 hrs"], ["CX 760", "Hong Kong", "9", "Boarding"], ["JL 750", "Tokyo", "21", "On time"]] },
+    lines: [
+      { speaker: "W", text: "Our flight is delayed two hours. We'll miss the welcome dinner in Singapore." },
+      { speaker: "M", text: "Let's ask at the airline counter whether we can rebook on an earlier flight." },
+      { speaker: "W", text: "Good idea. And let's buy travel insurance next time. This is the second delay this month." },
+      { speaker: "M", text: "I'll call the hotel first and let them know we'll be checking in late." },
+    ],
+    questions: [
+      q("graphic", "Look at the graphic. Which gate will the speakers' flight most likely leave from?", ["Gate 15", "Gate 12", "Gate 9", "Gate 21"],
+        "Chuyến của họ bị hoãn 2 tiếng và đi Singapore → SQ 178, cổng 15."),
+      q("detail", "What event will the speakers miss?", ["A welcome dinner", "A product demonstration", "A city tour", "A job interview"],
+        "\"We'll miss the welcome dinner in Singapore\"."),
+      q("next", "What will the man do first?", ["Call a hotel", "Buy travel insurance", "Go to the gate", "Change their seats"],
+        "\"I'll call the hotel first\"."),
+    ],
+  },
+  {
+    id: "p3-d29", part: "3", kind: "conversation with three speakers", day: 29,
+    lines: [
+      { speaker: "W", text: "Thanks for meeting with us. We'd like to review the quarterly figures before the annual report goes to print." },
+      { speaker: "M", text: "Of course. Revenue was up eight percent, but operating costs rose too, mainly because of fuel." },
+      { speaker: "W2", text: "So our profit margin went down slightly. The board will ask about that." },
+      { speaker: "M", text: "Right. I'd suggest adding a short note to the report that explains the fuel prices." },
+      { speaker: "W", text: "Good idea. Can you write it by Wednesday? The printer needs the final file on Thursday." },
+    ],
+    questions: [
+      q("detail", "What are the speakers preparing?", ["An annual report", "A budget proposal", "A sales presentation", "A tax return"],
+        "\"before the annual report goes to print\"."),
+      q("paraphrase", "Why did operating costs increase?", ["Fuel became more expensive.", "More staff were hired.", "A new office was opened.", "Taxes went up."],
+        "\"mainly because of fuel\" → giá nhiên liệu tăng."),
+      q("next", "What is the man asked to do?", ["Write an explanation", "Meet with the board", "Print the report", "Cut costs"],
+        "\"adding a short note… Can you write it by Wednesday?\"."),
+    ],
+  },
+  {
+    id: "p3-d30", part: "3", kind: "conversation", day: 30,
+    lines: [
+      { speaker: "M", text: "Hana, we closed the deal with Parkway Hotels. They're ordering two thousand towels a month." },
+      { speaker: "W", text: "Wow, that's our biggest order this year. Can the factory handle it?" },
+      { speaker: "M", text: "Well, the factory has been asking for a second shift for months." },
+      { speaker: "W", text: "True. I'll talk to the plant manager about hiring temporary staff, then." },
+    ],
+    questions: [
+      q("detail", "What does the man announce?", ["A large new order", "A price increase", "A factory closure", "A new hotel opening"],
+        "\"They're ordering two thousand towels a month\" → đơn hàng lớn mới."),
+      q("implied", "Why does the man say, \"the factory has been asking for a second shift for months\"?", ["To suggest that more workers are needed", "To complain about the factory manager", "To explain why the order was delayed", "To refuse the new order"],
+        "Hàm ý: nhà máy cần thêm ca/người làm → người phụ nữ nói sẽ bàn việc thuê nhân viên tạm thời."),
+      q("next", "What will the woman do?", ["Discuss hiring with a manager", "Visit Parkway Hotels", "Lower the price", "Order more material"],
+        "\"talk to the plant manager about hiring temporary staff\"."),
+    ],
+  },
+  {
+    id: "p3-d31", part: "3", kind: "conversation", day: 31,
+    lines: [
+      { speaker: "W", text: "Hi, Paul. I've screened the applications for the accountant position. We have twelve qualified candidates." },
+      { speaker: "M", text: "That's a lot. Which ones have the best track record?" },
+      { speaker: "W", text: "Four of them have managed payroll for large companies. One was even referred by our finance director." },
+      { speaker: "M", text: "Let's invite those four for a first interview next week. Could you send them the assessment, too?" },
+    ],
+    questions: [
+      q("detail", "What position are the speakers trying to fill?", ["Accountant", "Finance director", "Recruiter", "Office manager"],
+        "\"applications for the accountant position\"."),
+      q("detail", "What do four candidates have in common?", ["Payroll experience at large companies", "A referral from the director", "A university degree in law", "Experience in sales"],
+        "\"Four of them have managed payroll for large companies\"."),
+      q("next", "What will the woman send the candidates?", ["A test", "A job offer", "A contract", "A training schedule"],
+        "\"send them the assessment\" = bài đánh giá → a test."),
+    ],
+  },
+  {
+    id: "p3-d32", part: "3", kind: "conversation", day: 32,
+    lines: [
+      { speaker: "M", text: "Help desk, this is Owen." },
+      { speaker: "W", text: "Hi, Owen. I can't log in to the database. It says my username doesn't exist." },
+      { speaker: "M", text: "We migrated all accounts to the new system last night. Your username now ends with your employee number." },
+      { speaker: "W", text: "Oh, I missed that e-mail. Let me try again. Yes, that worked. Thanks." },
+      { speaker: "M", text: "No problem. Please also set a new password today. The old ones will expire at midnight." },
+    ],
+    questions: [
+      q("detail", "What problem does the woman have?", ["She cannot sign in to a system.", "Her computer will not turn on.", "She lost her ID badge.", "Her e-mail is full."],
+        "\"I can't log in to the database\"."),
+      q("paraphrase", "What happened last night?", ["Accounts were moved to a new system.", "The building lost power.", "A virus was found.", "The help desk closed early."],
+        "\"We migrated all accounts to the new system\" = chuyển tài khoản sang hệ thống mới."),
+      q("next", "What does the man ask the woman to do today?", ["Change her password", "Restart her computer", "Read a manual", "Call back tomorrow"],
+        "\"set a new password today\"."),
+    ],
+  },
+  {
+    id: "p3-d33", part: "3", kind: "conversation", day: 33,
+    graphic: { title: "Vacuum Cleaner Models", header: ["Model", "Weight", "Battery", "Price"], rows: [["V-100", "2.5 kg", "30 min", "$120"], ["V-200", "3.0 kg", "45 min", "$160"], ["V-300", "2.0 kg", "60 min", "$220"], ["V-400", "4.5 kg", "90 min", "$250"]] },
+    lines: [
+      { speaker: "W", text: "Our hotel needs new vacuum cleaners for the housekeeping team. Which model do you recommend?" },
+      { speaker: "M", text: "What's most important to you?" },
+      { speaker: "W", text: "The battery has to last at least forty-five minutes, and the staff carry them up and down stairs, so the lighter the better." },
+      { speaker: "M", text: "Then I'd choose the lightest one that meets your battery requirement. I can send you a sample to try this week." },
+    ],
+    questions: [
+      q("detail", "Who will use the vacuum cleaners?", ["Hotel cleaning staff", "Factory workers", "Store customers", "Office visitors"],
+        "\"for the housekeeping team\" của khách sạn."),
+      q("graphic", "Look at the graphic. Which model does the man recommend?", ["V-300", "V-100", "V-200", "V-400"],
+        "Pin ≥ 45 phút: V-200, V-300, V-400; nhẹ nhất trong đó là V-300 (2.0 kg)."),
+      q("next", "What does the man offer to do?", ["Send a product to test", "Give a discount", "Visit the hotel", "Repair old machines"],
+        "\"send you a sample to try\"."),
+    ],
+  },
+  {
+    id: "p3-d35", part: "3", kind: "conversation with three speakers", day: 35,
+    lines: [
+      { speaker: "M", text: "OK, the new booking system goes live on Monday. Have we finalized the training?" },
+      { speaker: "W", text: "Almost. I've scheduled two sessions on Friday, one in the morning and one in the afternoon." },
+      { speaker: "W2", text: "Some of the night-shift staff can't attend either one." },
+      { speaker: "W", text: "Good point. I'll record the morning session so they can watch it later." },
+      { speaker: "M", text: "Great. And let's ask the technicians to be on site on Monday in case anything goes wrong." },
+    ],
+    questions: [
+      q("detail", "What will happen on Monday?", ["A new system will start.", "New staff will join.", "The office will close.", "A client will visit."],
+        "\"the new booking system goes live on Monday\"."),
+      q("detail", "What problem does the second woman mention?", ["Some employees are not available for training.", "The trainer is sick.", "The room is too small.", "The system is too expensive."],
+        "\"night-shift staff can't attend either one\"."),
+      q("next", "What will the first woman do?", ["Record a training session", "Add a third session", "Change the start date", "Call the night-shift manager"],
+        "\"I'll record the morning session\"."),
+    ],
+  },
+];

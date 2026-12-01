@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
+  openSets,
   part2Items,
-  part3Sets,
-  part4Sets,
+  setsForDay,
   type ListeningSet,
   type Part2Item,
   type ScriptSpeaker,
 } from "../data/listening";
 import { packByDay } from "../data/dayPacks";
+import { planForDay } from "../data/dailyPlan";
 import { part1ForDay, part1Items, type Part1Item } from "../data/part1";
 import { Part1Picture } from "../components/Part1Scene";
+import { GraphicTable } from "../components/GraphicTable";
 import { shuffle, shuffleOptions } from "../domain/learn";
 import { firstListeningDay, listeningUnlocked } from "../domain/progress";
 import { localDateKey, markMissionDone, recordAnswer } from "../lib/state";
@@ -398,6 +400,7 @@ export function SetSession({ part, sets: raw, rate, onDone, onExit }: { part: "3
           Part {part} · {part === "3" ? "Hội thoại" : "Bài nói ngắn"} · {set.kind}
         </p>
         <div className="mt-4"><PlayerBar playing={player.playing} onPlay={() => player.play(script(set))} onStop={player.stop} /></div>
+        {set.graphic && <GraphicTable graphic={set.graphic} className="mt-4" />}
 
         <ol className="mt-5 space-y-5">
           {set.questions.map((qq, qi) => (
@@ -529,27 +532,74 @@ function TodaySession({ day, rate, onDone, onExit }: { day: number; rate: number
   return <SetSession part={pack.talk!.part} sets={talk} rate={rate} onExit={onExit} onDone={(r) => onDone(add(r))} />;
 }
 
+/**
+ * Days 15–56 (no day pack): the plan's Part 1 or Part 2 practice if the day is about that part,
+ * then the day's own conversation(s) and talk(s).
+ */
+function DaySetsSession({ day, rate, onDone, onExit }: { day: number; rate: number; onDone: (r: Result) => void; onExit: () => void }) {
+  const warmup = planForDay(day).listeningPart;
+  const groups = useMemo(() => {
+    const sets = setsForDay(day);
+    return (["3", "4"] as const).map((part) => ({ part, sets: sets.filter((s) => s.part === part) })).filter((g) => g.sets.length > 0);
+  }, [day]);
+  const firstItems = useMemo(
+    () => (warmup === "1" ? shuffle(part1Items).slice(0, PART1_COUNT) : warmup === "2" ? shuffle(part2Items).slice(0, PART2_COUNT) : []),
+    [warmup],
+  );
+  const [stage, setStage] = useState(firstItems.length ? -1 : 0);
+  const [sofar, setSofar] = useState<Result>({ correct: 0, total: 0 });
+  if (stage === -1) {
+    const next = (r: Result) => {
+      setSofar(r);
+      setStage(0);
+    };
+    return warmup === "1" ? (
+      <Part1Session items={firstItems as Part1Item[]} rate={rate} onExit={onExit} onDone={next} />
+    ) : (
+      <Part2Session items={firstItems as Part2Item[]} rate={rate} onExit={onExit} onDone={next} />
+    );
+  }
+  const g = groups[stage]!;
+  return (
+    <SetSession
+      key={g.part}
+      part={g.part}
+      sets={g.sets}
+      rate={rate}
+      onExit={onExit}
+      onDone={(r) => {
+        const total = { correct: sofar.correct + r.correct, total: sofar.total + r.total };
+        if (stage + 1 < groups.length) {
+          setSofar(total);
+          setStage(stage + 1);
+        } else onDone(total);
+      }}
+    />
+  );
+}
+
 export function ListeningPage() {
   const state = useAppState();
   const day = state.progress.day;
   const pack = packByDay.get(day);
+  const daySets = useMemo(() => (pack ? [] : setsForDay(day)), [pack, day]);
   const [params, setParams] = useSearchParams();
   const [mode, setMode] = useState<Mode | { kind: "today" }>(null);
   const open = (part: "1" | "2" | "3" | "4") => listeningUnlocked(day, part);
   // Deep links from the daily plan: /listening?today=1 or /listening?part=1|2|3|4 (only parts already reached).
   useEffect(() => {
     const part = params.get("part");
-    if (params.get("today") && pack) setMode({ kind: "today" });
+    if (params.get("today") && (pack || daySets.length > 0)) setMode({ kind: "today" });
     else if (part === "1" && open("1")) setMode({ kind: "p1", items: shuffle(part1Items).slice(0, PART1_COUNT) });
     else if (part === "2" && open("2")) setMode({ kind: "p2", items: shuffle(part2Items).slice(0, PART2_COUNT) });
-    else if (part === "3" && open("3")) setMode({ kind: "sets", part: "3", sets: shuffle(part3Sets).slice(0, SETS_PER_SESSION) });
-    else if (part === "4" && open("4")) setMode({ kind: "sets", part: "4", sets: shuffle(part4Sets).slice(0, SETS_PER_SESSION) });
+    else if (part === "3" && open("3")) setMode({ kind: "sets", part: "3", sets: shuffle(openSets("3", day)).slice(0, SETS_PER_SESSION) });
+    else if (part === "4" && open("4")) setMode({ kind: "sets", part: "4", sets: shuffle(openSets("4", day)).slice(0, SETS_PER_SESSION) });
     // Run once on arrival.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [rate, setRate] = useState(0.95);
   const [result, setResult] = useState<Result | null>(null);
-  const counts = useMemo(() => ({ p1: part1Items.length, p2: part2Items.length, p3: part3Sets.length, p4: part4Sets.length }), []);
+  const counts = useMemo(() => ({ p1: part1Items.length, p2: part2Items.length, p3: openSets("3", day).length, p4: openSets("4", day).length }), [day]);
 
   const leave = () => {
     setMode(null);
@@ -574,7 +624,9 @@ export function ListeningPage() {
 
       {mode !== null && <StartLine />}
       {mode?.kind === "today" && (
-        <div className="mt-5"><TodaySession day={day} rate={rate} onDone={finish} onExit={leave} /></div>
+        <div className="mt-5">
+          {pack ? <TodaySession day={day} rate={rate} onDone={finish} onExit={leave} /> : <DaySetsSession day={day} rate={rate} onDone={finish} onExit={leave} />}
+        </div>
       )}
       {mode?.kind === "p1" && (
         <div className="mt-5"><Part1Session items={mode.items} rate={rate} onDone={finish} onExit={leave} /></div>
@@ -590,6 +642,25 @@ export function ListeningPage() {
         <>
           {result && (
             <SessionResult correct={result.correct} total={result.total} note={`Nhiệm vụ "Nghe" của Ngày ${day} đã được đánh dấu. Câu sai đã vào Sổ lỗi.`} />
+          )}
+
+          {!pack && daySets.length > 0 && (
+            <section className="card mt-5 border-brand-200 bg-brand-50 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Bài nghe hôm nay · Ngày {day}</p>
+              <h2 className="mt-1 text-lg font-bold text-slate-900">
+                {daySets.map((s) => (s.part === "3" ? "Hội thoại Part 3" : "Bài nói Part 4")).join(" + ")}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600">Viết riêng cho hôm nay, dùng từ vựng của Ngày {day}.</p>
+              <button
+                onClick={() => {
+                  setResult(null);
+                  setMode({ kind: "today" });
+                }}
+                className="btn-primary mt-4"
+              >
+                Vào nghe bài hôm nay
+              </button>
+            </section>
           )}
 
           {pack && (
@@ -659,7 +730,7 @@ export function ListeningPage() {
               lockedUntil={open("3") ? null : firstListeningDay("3")}
               onClick={() => {
                 setResult(null);
-                setMode({ kind: "sets", part: "3", sets: shuffle(part3Sets).slice(0, SETS_PER_SESSION) });
+                setMode({ kind: "sets", part: "3", sets: shuffle(openSets("3", day)).slice(0, SETS_PER_SESSION) });
               }}
             />
             <ModeCard
@@ -671,7 +742,7 @@ export function ListeningPage() {
               lockedUntil={open("4") ? null : firstListeningDay("4")}
               onClick={() => {
                 setResult(null);
-                setMode({ kind: "sets", part: "4", sets: shuffle(part4Sets).slice(0, SETS_PER_SESSION) });
+                setMode({ kind: "sets", part: "4", sets: shuffle(openSets("4", day)).slice(0, SETS_PER_SESSION) });
               }}
             />
           </section>

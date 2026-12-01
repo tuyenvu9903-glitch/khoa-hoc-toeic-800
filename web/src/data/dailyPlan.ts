@@ -1,6 +1,7 @@
 // Day-by-day lesson plan for the 8-week program: what to learn (short lesson notes)
 // and which practice each mission links to.
 import { packByDay } from "./dayPacks";
+import { setsForDay } from "./listening";
 import type { VocabTopic } from "./vocabulary";
 
 export type DayPlan = {
@@ -242,7 +243,7 @@ export function missionLink(kind: string, plan: DayPlan): string | null {
     case "grammar":
       return pack ? "/reading?today=p5" : `/reading?part=5&skill=${plan.grammar}`;
     case "listening":
-      return pack ? "/listening?today=1" : `/listening?part=${plan.listeningPart}`;
+      return pack || setsForDay(plan.day).length > 0 ? "/listening?today=1" : `/listening?part=${plan.listeningPart}`;
     case "reading":
       return pack ? "/reading?today=p7" : `/reading?part=${plan.readingPart}`;
     case "mini_test":

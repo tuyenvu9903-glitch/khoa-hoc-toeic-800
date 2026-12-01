@@ -36,6 +36,6 @@ describe("error notebook", () => {
   });
 
   it("can look up every question an exam can record", () => {
-    for (const q of paperQuestions(buildShortMock())) expect(questionById.has(q.id), q.id).toBe(true);
+    for (const q of paperQuestions(buildShortMock(56))) expect(questionById.has(q.id), q.id).toBe(true);
   });
 });

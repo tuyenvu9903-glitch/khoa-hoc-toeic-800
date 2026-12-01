@@ -19,7 +19,7 @@ export function MockTestPage() {
 
   const start = () => {
     setAnswers(null);
-    setPaper(buildShortMock());
+    setPaper(buildShortMock(day));
   };
   const finish = (a: Record<string, number>) => {
     setAnswers(a);

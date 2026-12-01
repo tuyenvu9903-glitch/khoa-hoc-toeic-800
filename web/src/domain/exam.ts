@@ -1,5 +1,5 @@
 // Exam engine model: papers made of listening/reading sections, scoring and score estimates.
-import type { ListeningSet, Part2Item } from "../data/listening";
+import type { ListeningSet, Part2Item, Graphic } from "../data/listening";
 import type { Part1Item, Part1Scene } from "../data/part1";
 import { fillBlanks, type Part6Set } from "../data/part6";
 import type { Part5Item, Part7Set } from "../data/reading";
@@ -30,6 +30,8 @@ export type ExamGroup = {
   audioSrc?: string;
   /** Part 1: the picture in the test book. */
   picture?: { scene: Part1Scene; alt: string };
+  /** Part 3/4: the printed graphic for "Look at the graphic" questions. */
+  graphic?: Graphic;
   /** Reading: one or more passages (Part 6/7). Part 6 blanks are written {1}…{4} until the paper is numbered. */
   passages?: { title: string; text: string }[];
   questions: ExamQuestion[];
@@ -78,6 +80,7 @@ export function groupFromTalk(set: ListeningSet, rng: Rng = Math.random): Omit<E
     id: set.id,
     part: set.part,
     script: set.lines,
+    ...(set.graphic ? { graphic: set.graphic } : {}),
     questions: set.questions.map((raw, i) => {
       const q = shuffleOptions(raw, rng);
       return { id: `${set.id}-q${i + 1}`, part: set.part, skill: q.skill, question: q.question, options: [...q.options], answer: q.answer, explainVi: q.explainVi };

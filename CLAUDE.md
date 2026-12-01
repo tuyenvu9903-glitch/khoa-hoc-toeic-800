@@ -23,7 +23,11 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
 
 - `web/src/data/`: static content
   - `vocabulary.ts`: words. Rows are `[topic, word, pos, meaningVi, meaningEn, paraphrase, example]`. `VocabTopic`, `TOPIC_LABEL` and `VOCAB_GROUPS` (the 11 groups of the 2,000-word goal) must stay in sync.
-  - `listening.ts`: Part 2 items, Part 3/4 sets (scripts read by browser speech).
+  - `listening.ts`: Part 2 items, Part 3/4 sets (scripts read by browser speech). `listeningMore/` holds the
+    Part 3/4 sets written for days 15–56 (`day` field; at least one per day, using that day's words). A set may
+    carry a `graphic` table for "Look at the graphic" questions (`L.P3/L.P4.graphic`); implied-meaning questions
+    (`.implied`) quote the script word for word. `openSets(part, day)` hides sets of days not reached yet.
+    Target: 39 Part 3 + 30 Part 4 sets, enough for three full tests (tested).
   - `reading.ts`: Part 5 items (blank written as `-------`), Part 7 passages.
   - `part1.ts`: Part 1 items. Each `scene` is a photo in `web/public/photos/<scene>.jpg`, free under the
     Unsplash License, with its source in `PHOTO_CREDITS`. Only use Unsplash/Pexels photos (never random

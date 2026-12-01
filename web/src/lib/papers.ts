@@ -1,6 +1,6 @@
 // Assembling exam papers from the question banks and day packs.
 import { dayPacks } from "../data/dayPacks";
-import { part2Items, part3Sets, part4Sets } from "../data/listening";
+import { openSets, part2Items } from "../data/listening";
 import { part1Items } from "../data/part1";
 import { part6Sets } from "../data/part6";
 import { part5Items, part7Sets } from "../data/reading";
@@ -20,7 +20,7 @@ export function buildMiniPaper(day: number): ExamPaper {
   const p1 = listeningUnlocked(day, "1") ? shuffle(part1Items).slice(0, 2) : [];
   const p6 = part6Unlocked(day) ? shuffle(part6Sets).slice(0, 1) : [];
   const p2 = shuffle([...part2Items, ...packs.flatMap((p) => p.part2)]).slice(0, hasP3 ? 5 : 8);
-  const talks = hasP3 ? shuffle([...part3Sets, ...packs.flatMap((p) => (p.talk ? [p.talk] : []))]).slice(0, 1) : [];
+  const talks = hasP3 ? shuffle([...openSets("3", day), ...openSets("4", day).filter(() => listeningUnlocked(day, "4")), ...packs.flatMap((p) => (p.talk ? [p.talk] : []))]).slice(0, 1) : [];
   const p5 = shuffle([...part5Items.filter((i) => skills.has(i.skill)), ...packs.flatMap((p) => p.part5)]).slice(0, 6);
   const p7 = shuffle([...(part7BankUnlocked(day) ? part7Sets : []), ...packs.map((p) => p.part7)]).slice(0, 1);
   const readingQ = p5.length + p6.length * 4 + p7.reduce((n, s) => n + s.questions.length, 0);
@@ -30,12 +30,12 @@ export function buildMiniPaper(day: number): ExamPaper {
   ]);
 }
 
-/** A practice paper of about 50 questions, a quarter of the real test, with all seven parts. */
-export function buildShortMock(): ExamPaper {
+/** A practice paper of about 50 questions, a quarter of the real test, with all seven parts (only sets of days reached). */
+export function buildShortMock(day: number): ExamPaper {
   const p1 = shuffle(part1Items).slice(0, 3);
   const p2 = shuffle([...part2Items, ...dayPacks.flatMap((p) => p.part2)]).slice(0, 7);
-  const p3 = shuffle([...part3Sets, ...dayPacks.flatMap((p) => (p.talk?.part === "3" ? [p.talk] : []))]).slice(0, 3);
-  const p4 = shuffle([...part4Sets, ...dayPacks.flatMap((p) => (p.talk?.part === "4" ? [p.talk] : []))]).slice(0, 2);
+  const p3 = shuffle([...openSets("3", day), ...dayPacks.flatMap((p) => (p.talk?.part === "3" ? [p.talk] : []))]).slice(0, 3);
+  const p4 = shuffle([...openSets("4", day), ...dayPacks.flatMap((p) => (p.talk?.part === "4" ? [p.talk] : []))]).slice(0, 2);
   const p5 = shuffle([...part5Items, ...dayPacks.flatMap((p) => p.part5)]).slice(0, 12);
   const p6 = shuffle(part6Sets).slice(0, 1);
   const p7 = shuffle([...part7Sets, ...dayPacks.map((p) => p.part7)]).slice(0, 3);

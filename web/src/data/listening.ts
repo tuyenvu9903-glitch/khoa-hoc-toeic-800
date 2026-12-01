@@ -1,5 +1,7 @@
 // TOEIC Listening practice items (Parts 2-4). Original scripts written for this app;
 // audio is produced at runtime with the browser's speech synthesis.
+import { part3More } from "./listeningMore/part3";
+import { part4More } from "./listeningMore/part4";
 
 export type Speaker = "M" | "W" | "M2" | "W2";
 export type ScriptSpeaker = Speaker;
@@ -23,6 +25,9 @@ export type ListeningQuestion = {
   explainVi: string;
 };
 
+/** A printed table for "Look at the graphic" questions (schedule, price list, floor plan as rows…). */
+export type Graphic = { title: string; header: string[]; rows: string[][] };
+
 /** Part 3: a conversation. Part 4: a talk by one speaker. Each has three printed questions. */
 export type ListeningSet = {
   id: string;
@@ -31,6 +36,10 @@ export type ListeningSet = {
   kind: string;
   lines: { speaker: Speaker; text: string }[];
   questions: [ListeningQuestion, ListeningQuestion, ListeningQuestion];
+  /** Shown in the test book for "Look at the graphic" questions. */
+  graphic?: Graphic;
+  /** Course day this set belongs to (uses that day's words). Sets without a day are open from the start. */
+  day?: number;
 };
 
 export const p2 = (
@@ -305,5 +314,16 @@ export const listeningSets: ListeningSet[] = [
   },
 ];
 
-export const part3Sets = listeningSets.filter((s) => s.part === "3");
-export const part4Sets = listeningSets.filter((s) => s.part === "4");
+export const allListeningSets: ListeningSet[] = [...listeningSets, ...part3More, ...part4More];
+export const part3Sets = allListeningSets.filter((s) => s.part === "3");
+export const part4Sets = allListeningSets.filter((s) => s.part === "4");
+
+/** Sets written for one course day (days 15–56). */
+export function setsForDay(day: number): ListeningSet[] {
+  return allListeningSets.filter((s) => s.day === day);
+}
+
+/** Sets a learner on `day` may see: the general bank plus sets of days already reached. */
+export function openSets(part: "3" | "4", day: number): ListeningSet[] {
+  return (part === "3" ? part3Sets : part4Sets).filter((s) => s.day === undefined || s.day <= day);
+}
