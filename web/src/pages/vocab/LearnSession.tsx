@@ -32,6 +32,8 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
   const coach = useCoach();
   const [typed, setTyped] = useState("");
   const [closeHint, setCloseHint] = useState(false);
+  // After a wrong typed answer the learner types the word again until it is right (no extra mistake counted).
+  const [retype, setRetype] = useState("");
 
   const head = ls.queue[0];
   const word = head ? vocabById.get(head.id) : undefined;
@@ -40,6 +42,8 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
     if (f && word) coach.react({ correct: f.correct, skillCode: `w:${word.word}` });
   };
   const stage = head?.stage ?? 0;
+  const mustRetype = stage === 2 && feedback !== null && !feedback.correct;
+  const retypeOk = !!word && matchTyped(retype, word.word) === "exact";
 
   const choice = useMemo(
     () => (word && stage < 2 ? makeChoices(word, vocabulary, stage === 0 ? "en2vi" : "vi2en") : null),
@@ -63,6 +67,7 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
       setLs(next);
       setFeedback(null);
       setTyped("");
+      setRetype("");
       setCloseHint(false);
       setQNo((n) => n + 1);
     },
@@ -96,6 +101,7 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
       if (isTypingTarget(e.target) || !word) return;
       if (feedback && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
+        if (mustRetype) return; // the retype box handles Enter once the word is right
         advance(feedback.correct);
       } else if (!feedback && choice && /^[1-4]$/.test(e.key)) {
         pick(Number(e.key) - 1);
@@ -103,7 +109,7 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [word, feedback, choice, pick, advance]);
+  }, [word, feedback, choice, pick, advance, mustRetype]);
 
   const submitTyped = () => {
     if (!word || feedback) return;
@@ -267,9 +273,40 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
                 </p>
                 <p className="mt-1 italic text-rose-800/80">"{word.example}"</p>
                 <CoachReaction line={coach.line} className="mt-2" />
-                <button onClick={() => advance(false)} className="btn mt-3 bg-rose-600 text-white hover:bg-rose-700">
-                  Tiếp tục <span className="font-normal opacity-70">(Enter)</span>
-                </button>
+                {mustRetype ? (
+                  <form
+                    className="mt-4"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (retypeOk) advance(false);
+                    }}
+                  >
+                    <label htmlFor="retype" className="block text-sm font-semibold">
+                      Gõ lại từ đúng để nhớ lâu hơn:
+                    </label>
+                    <input
+                      id="retype"
+                      autoFocus
+                      value={retype}
+                      onChange={(e) => setRetype(e.target.value)}
+                      autoComplete="off"
+                      autoCapitalize="off"
+                      spellCheck={false}
+                      placeholder="Gõ lại từ tiếng Anh…"
+                      className={`field mt-2 !py-3 !text-lg ${retypeOk ? "!border-emerald-500 !bg-emerald-50" : retype ? "!border-amber-400 !bg-white" : "!bg-white"}`}
+                    />
+                    <p role="status" className="mt-1 min-h-5 text-xs text-rose-800/80">
+                      {retypeOk ? "Đúng rồi! Nhấn Enter để tiếp tục." : retype ? "Chưa khớp, nhìn lại từ ở trên và gõ tiếp." : ""}
+                    </p>
+                    <button type="submit" disabled={!retypeOk} className="btn mt-2 bg-rose-600 text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">
+                      Tiếp tục <span className="font-normal opacity-70">(Enter)</span>
+                    </button>
+                  </form>
+                ) : (
+                  <button onClick={() => advance(false)} className="btn mt-3 bg-rose-600 text-white hover:bg-rose-700">
+                    Tiếp tục <span className="font-normal opacity-70">(Enter)</span>
+                  </button>
+                )}
               </>
             )}
           </div>

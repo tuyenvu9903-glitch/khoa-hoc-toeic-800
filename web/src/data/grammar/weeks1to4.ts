@@ -20,7 +20,7 @@ export const weeks1to4: GrammarLesson[] = [
     steps: [
       "Nhìn 4 đáp án. Nếu chúng cùng gốc, chỉ khác đuôi → đây là câu hỏi loại từ.",
       "Nhìn từ đứng ngay TRƯỚC và ngay SAU chỗ trống.",
-      "Sau the / a / your / their / tính từ → cần **danh từ**. Đứng trước một danh từ để mô tả nó → cần **tính từ**. Mô tả một hành động diễn ra thế nào → cần **trạng từ**.",
+      "Chỗ trống đứng sau the / a / your / their / tính từ và chưa có danh từ nào theo sau → cần **danh từ**. Đứng trước một danh từ để mô tả nó → cần **tính từ**. Mô tả một hành động diễn ra thế nào → cần **trạng từ**.",
       "Chọn đáp án có đuôi đúng loại từ đó.",
     ],
     examples: [
@@ -39,11 +39,12 @@ export const weeks1to4: GrammarLesson[] = [
     "Danh từ đứng sau: mạo từ (a/an/the), tính từ sở hữu (my, your, their, its), sở hữu cách ('s), từ chỉ lượng (some, many, several, each).",
     "Danh từ đứng sau tính từ: a successful launch, the annual meeting.",
     "Danh từ làm chủ ngữ (đầu câu, trước động từ) hoặc tân ngữ (sau động từ, sau giới từ).",
-    "Mẫu nhớ nhanh: a/the/my + (adv) + adj + N.",
+    "Mẫu nhớ nhanh: a/the/my + (adv) + adj + N. Tìm danh từ chính ở cuối cụm: the recently renovated OFFICE, their annual financial REPORT; các từ đứng trước nó là trạng từ/tính từ.",
   ], [
     ["Their participation in the survey is voluntary.", "Việc họ tham gia khảo sát là tự nguyện. (their + N)"],
     ["We need several applicants with sales experience.", "Chúng tôi cần vài ứng viên có kinh nghiệm bán hàng. (several + N số nhiều)"],
-  ], "Sau tính từ sở hữu, nhiều bạn chọn động từ vì dịch \"việc họ tham gia\". Sau their/its/your luôn là danh từ (hoặc tính từ + danh từ).", [
+    ["Their annual financial report is available online.", "Báo cáo tài chính hằng năm của họ có trên mạng. (their + tính từ + tính từ + danh từ chính report)"],
+  ], "Sau tính từ sở hữu, nhiều bạn chọn động từ vì dịch \"việc họ tham gia\". Cụm là their + (trạng từ) + (tính từ) + danh từ chính: nếu chưa có danh từ nào sau chỗ trống thì cần danh từ (their participation); nếu đã có danh từ phía sau (their ------- report) thì chỗ trống là tính từ.", [
     ["Thank you for your ------- in our customer survey.", ["participation", "participate", "participated", "participatory"], "Sau tính từ sở hữu your cần danh từ → participation."],
     ["The ------- of the new branch has been delayed until May.", ["opening", "open", "opened", "openly"], "Sau the và trước of cần danh từ. Opening (sự khai trương) là danh từ."],
     ["Mr. Ruiz has accepted the ------- to lead the project.", ["invitation", "invite", "invited", "inviting"], "Sau mạo từ the cần danh từ → invitation."],
@@ -56,20 +57,20 @@ export const weeks1to4: GrammarLesson[] = [
     ["The shuttle bus leaves every 20 minutes.", "Xe đưa đón chạy 20 phút một chuyến. (lịch trình → hiện tại đơn)"],
     ["Our team is currently reviewing the applications.", "Nhóm chúng tôi hiện đang xem xét hồ sơ."],
     ["Sales have increased since January.", "Doanh số đã tăng kể từ tháng Một."],
-  ], "Since + mốc thời gian gần như luôn đi với hiện tại hoàn thành. Đừng chọn quá khứ đơn chỉ vì thấy mốc thời gian.", [
+  ], "Since + mốc thời gian (since 2019) thường đi với hiện tại hoàn thành ở vế chính. Đừng chọn quá khứ đơn chỉ vì thấy mốc thời gian. (Since còn nghĩa \"vì\", khi đó đi với mệnh đề: Since the room was booked, …)", [
     ["Ms. Okada ------- in the marketing department since 2019.", ["has worked", "works", "worked", "is working"], "Since 2019 → hiện tại hoàn thành has worked."],
     ["The technicians ------- the network at the moment, so the Internet may be slow.", ["are upgrading", "upgrade", "have upgraded", "upgraded"], "At the moment → hiện tại tiếp diễn."],
     ["The museum usually ------- at 9 A.M. on weekdays.", ["opens", "is opening", "opened", "has opened"], "Usually (thói quen, lịch cố định) → hiện tại đơn opens."],
   ]),
   lesson(4, "sva", "Tìm chủ ngữ chính", [
     "Động từ chia theo CHỦ NGỮ CHÍNH, không theo danh từ đứng ngay trước nó.",
-    "Bỏ qua cụm giới từ ở giữa: The list of names IS …, The boxes on the shelf ARE …",
+    "Bỏ qua cụm giới từ ở giữa: The list of names IS …, The boxes on the shelf ARE … (Ngoại lệ: các cụm chỉ lượng a number of, one of, most of, all of… phải xem danh từ sau of, học ở Ngày 13 và 45.)",
     "Bỏ qua mệnh đề chen giữa: The report that the managers wrote IS long.",
     "Chủ ngữ số ít → V(s/es), is, was, has. Số nhiều → V nguyên mẫu, are, were, have.",
   ], [
     ["The results of the survey are on your desk.", "Kết quả khảo sát ở trên bàn bạn. (chủ ngữ chính: results)"],
     ["The cost of the repairs was higher than expected.", "Chi phí sửa chữa cao hơn dự kiến. (chủ ngữ chính: cost)"],
-  ], "Bẫy kinh điển: danh từ số nhiều đứng sát động từ (\"of the repairs\") khiến bạn chọn động từ số nhiều. Luôn gạch bỏ cụm of + N trước khi chọn.", [
+  ], "Bẫy kinh điển: danh từ số nhiều đứng sát động từ (\"of the repairs\") khiến bạn chọn động từ số nhiều. Với danh từ + of + N (the cost of the repairs), hãy gạch cụm of + N để tìm chủ ngữ chính. Ngoại lệ: a number of / one of / most of / all of / the majority of + N thì xem danh từ sau of.", [
     ["The quality of our products ------- improved a lot this year.", ["has", "have", "are", "were"], "Chủ ngữ chính là quality (số ít) → has improved."],
     ["The documents in the blue folder ------- signed yesterday.", ["were", "was", "is", "has"], "Chủ ngữ chính là documents (số nhiều), yesterday → were."],
     ["The manager of the two branches ------- to Hanoi every month.", ["travels", "travel", "are traveling", "have traveled"], "Chủ ngữ chính là manager (số ít), every month → travels."],
@@ -120,7 +121,7 @@ export const weeks1to4: GrammarLesson[] = [
   ], [
     ["We decided to postpone the launch.", "Chúng tôi quyết định hoãn ra mắt. (decide + to V, postpone + N)"],
     ["Have you finished writing the report?", "Bạn viết xong báo cáo chưa? (finish + V-ing)"],
-  ], "Suggest và recommend đi với V-ing (hoặc mệnh đề that), KHÔNG đi với to V: suggest meeting, không phải suggest to meet.", [
+  ], "Suggest và recommend đi với V-ing hoặc mệnh đề that: suggest meeting, không phải suggest to meet. (Recommend còn có mẫu recommend + người + to V, gặp ít hơn: I recommend you to book early.)", [
     ["The director has agreed ------- the budget for the trip.", ["to increase", "increasing", "increase", "increased"], "Agree + to V → to increase."],
     ["Visitors should avoid ------- in the loading area.", ["parking", "to park", "park", "parked"], "Avoid + V-ing → parking."],
     ["Mr. Ito suggested ------- the meeting to Thursday.", ["moving", "to move", "move", "moved"], "Suggest + V-ing → moving."],
@@ -146,7 +147,7 @@ export const weeks1to4: GrammarLesson[] = [
     ["We hired three new engineers last month.", "Tháng trước chúng tôi tuyển 3 kỹ sư mới."],
     ["We have already hired three new engineers.", "Chúng tôi đã tuyển được 3 kỹ sư mới rồi."],
     ["The new policy will take effect next week.", "Chính sách mới sẽ có hiệu lực tuần sau."],
-  ], "Ago, last + thời gian, yesterday → quá khứ đơn, không bao giờ dùng hiện tại hoàn thành.", [
+  ], "Ago, yesterday, last week/month… (đứng riêng làm trạng ngữ chỉ thời điểm đã qua) → quá khứ đơn; không dùng hiện tại hoàn thành với các mốc đã xác định này. Khác: since last year vẫn đi với hiện tại hoàn thành.", [
     ["Mr. Brown ------- the company two years ago.", ["joined", "has joined", "joins", "will join"], "Two years ago → quá khứ đơn joined."],
     ["The shipment has not arrived -------.", ["yet", "ago", "last week", "since"], "Câu phủ định ở hiện tại hoàn thành đi với yet (vẫn chưa)."],
     ["The renovation ------- next month, according to the schedule.", ["will begin", "began", "has begun", "begins already"], "Next month → tương lai will begin."],
@@ -158,7 +159,7 @@ export const weeks1to4: GrammarLesson[] = [
   ], [
     ["The store has recently expanded its product line.", "Cửa hàng gần đây đã mở rộng dòng sản phẩm."],
     ["The data was carefully analyzed.", "Dữ liệu đã được phân tích cẩn thận."],
-  ], "Câu đã đủ thành phần (S + V + O hoàn chỉnh) mà vẫn còn chỗ trống → gần như chắc chắn cần trạng từ.", [
+  ], "Khi 4 đáp án cùng gốc chỉ khác đuôi và câu đã đủ thành phần (S + V + O hoàn chỉnh) mà vẫn còn chỗ trống → gần như chắc chắn cần trạng từ.", [
     ["The company has ------- increased its online advertising.", ["significantly", "significant", "significance", "signify"], "Giữa has và V3 (increased) → trạng từ significantly."],
     ["All entries will be ------- reviewed by the judges.", ["thoroughly", "thorough", "thoroughness", "more thorough"], "Giữa be và V3 (reviewed) → trạng từ thoroughly."],
     ["-------, the concert has been canceled due to the storm.", ["Unfortunately", "Unfortunate", "Fortune", "Unfortunateness"], "Đầu câu, trước dấu phẩy, bổ nghĩa cả câu → trạng từ Unfortunately."],
@@ -195,7 +196,7 @@ export const weeks1to4: GrammarLesson[] = [
   ], [
     ["Applicants can apply either online or in person.", "Ứng viên có thể nộp đơn trực tuyến hoặc trực tiếp."],
     ["The hotel is not only clean but also affordable.", "Khách sạn không chỉ sạch mà còn giá phải chăng."],
-  ], "Thấy either → tìm or; neither → nor; both → and; not only → but also. Đây là câu ăn điểm nhanh nhất Part 5.", [
+  ], "Thấy either → tìm or; neither → nor; both → and; not only → but also. Nhận ra cặp là làm được ngay, không cần dịch cả câu.", [
     ["Neither the manager ------- her assistant was available for comment.", ["nor", "or", "and", "but"], "Neither đi với nor."],
     ["The software is both easy to use ------- inexpensive.", ["and", "or", "nor", "but also"], "Both đi với and."],
     ["The tour was short, ------- the guide covered all the main sights.", ["but", "or", "so", "nor"], "Hai vế trái ý (ngắn nhưng vẫn đủ) → but."],
@@ -227,13 +228,13 @@ export const weeks1to4: GrammarLesson[] = [
     ["Each ------- will receive a name badge at the entrance.", ["participant", "participation", "participate", "participatory"], "Each + danh từ đếm được số ít chỉ người nhận thẻ → participant."],
   ]),
   lesson(17, "gerund", "Giới từ + V-ing; \"to\" là giới từ", [
-    "Sau giới từ (in, on, of, for, about, before, after, by, without) động từ phải ở dạng V-ing: before leaving, by using.",
+    "Sau giới từ (in, on, of, for, about, before, after, by, without) động từ phải ở dạng V-ing: before leaving, by using. (Ngoại lệ ít gặp: except, but + V nguyên mẫu.)",
     "Một số cụm có to là GIỚI TỪ nên + V-ing: look forward to, be committed to, be dedicated to, be used to, in addition to, contribute to, object to.",
     "Thử: thay danh từ vào sau to được thì to là giới từ (look forward to the party → look forward to meeting you).",
   ], [
     ["We look forward to working with you.", "Chúng tôi mong được làm việc với bạn."],
     ["You can save time by booking online.", "Bạn có thể tiết kiệm thời gian bằng cách đặt trực tuyến."],
-  ], "Look forward to + V nguyên mẫu là lỗi cực kỳ hay gặp. Sau look forward to luôn là V-ing hoặc danh từ.", [
+  ], "Look forward to + V nguyên mẫu là lỗi cực kỳ hay gặp. Sau look forward to là V-ing hoặc danh từ.", [
     ["Thank you for ------- our annual charity dinner.", ["attending", "attend", "to attend", "attended"], "Sau giới từ for → V-ing attending."],
     ["The company is committed to ------- its carbon emissions.", ["reducing", "reduce", "reduced", "reduces"], "Be committed to (to là giới từ) + V-ing."],
     ["Please read the manual before ------- the machine.", ["operating", "operate", "operated", "to operate"], "Sau before (giới từ) → V-ing."],
@@ -271,7 +272,7 @@ export const weeks1to4: GrammarLesson[] = [
   ], [
     ["Neither the drivers nor the manager was informed.", "Cả tài xế lẫn quản lý đều không được báo. (chia theo manager)"],
     ["The CEO, as well as two directors, is attending.", "CEO cùng hai giám đốc đang tham dự. (chia theo CEO)"],
-  ], "Đừng thấy hai người là chọn số nhiều: chỉ \"A and B\" mới chắc chắn số nhiều.", [
+  ], "Đừng thấy hai người là chọn số nhiều: với or / nor / as well as / along with, động từ không chia theo cả hai danh từ. Chủ ngữ nối bằng and thường là số nhiều, trừ khi đi sau each/every hoặc là một khối (bread and butter is…).", [
     ["The sales report and the budget proposal ------- ready for review.", ["are", "is", "was", "has been"], "A and B → số nhiều are."],
     ["Either the trainees or the supervisor ------- the room every evening.", ["locks", "lock", "are locking", "have locked"], "Either A or B → chia theo supervisor (số ít) → locks."],
     ["Mr. Chen, along with his colleagues, ------- the award ceremony tonight.", ["is attending", "are attending", "attend", "have attended"], "Along with → chia theo Mr. Chen (số ít) → is attending."],
@@ -304,12 +305,12 @@ export const weeks1to4: GrammarLesson[] = [
   ]),
   lesson(23, "passive", "Chủ động hay bị động? Nhìn tân ngữ", [
     "Ngoại động từ ở chủ động phải có tân ngữ theo sau: The team completed THE PROJECT.",
-    "Sau chỗ trống KHÔNG có tân ngữ (chỉ có by, giới từ, trạng từ, dấu chấm) → thường là bị động.",
+    "Sau chỗ trống KHÔNG có tân ngữ (chỉ có by, giới từ, trạng từ, dấu chấm) → thường là bị động, nhưng chỉ khi động từ là ngoại động từ (ship, send, approve). Nội động từ (arrive, occur, rise, begin) không có tân ngữ và cũng không có bị động: The shipment arrived (không phải was arrived).",
     "Sau chỗ trống CÓ danh từ làm tân ngữ → thường là chủ động.",
   ], [
     ["The manager reviewed the proposal.", "Quản lý đã xem xét đề xuất. (có tân ngữ → chủ động)"],
     ["The proposal was reviewed carefully.", "Đề xuất đã được xem xét kỹ. (không tân ngữ → bị động)"],
-  ], "Đây là cách nhanh nhất cho câu chủ động/bị động: không cần dịch, chỉ cần xem có danh từ ngay sau chỗ trống hay không.", [
+  ], "Cách nhanh cho câu chủ động/bị động: không cần dịch, xem có danh từ làm tân ngữ ngay sau chỗ trống hay không. Nhớ kiểm tra động từ có nhận tân ngữ được không: arrive, occur, rise… là nội động từ nên chỉ dùng chủ động (Ngày 47).", [
     ["The marketing team ------- a new advertising campaign last week.", ["launched", "was launched", "has been launched", "is launched"], "Có tân ngữ (a new advertising campaign) → chủ động launched."],
     ["The new safety rules ------- to all staff on Monday.", ["were explained", "explained", "have explained", "are explaining"], "Không có tân ngữ, quy định được giải thích → bị động were explained."],
     ["Ms. Kim ------- the conference schedule yesterday.", ["updated", "was updated", "has been updated", "is updated"], "Có tân ngữ (the conference schedule) → chủ động updated."],
@@ -325,7 +326,7 @@ export const weeks1to4: GrammarLesson[] = [
   ], "Các cụm cố định hay gặp: attached file, enclosed document, experienced staff, qualified candidates, limited time, increasing demand, leading company.", [
     ["------- candidates should send their résumés to the HR department.", ["Interested", "Interesting", "Interest", "Interestingly"], "Ứng viên CẢM THẤY quan tâm → Interested."],
     ["Please review the ------- document and sign it.", ["enclosed", "enclosing", "enclose", "enclosure"], "Tài liệu ĐƯỢC gửi kèm → enclosed."],
-    ["Due to ------- demand, we have extended our opening hours.", ["increasing", "increased by", "increase", "increasingly"], "Nhu cầu đang tăng (chủ động, đang diễn ra) → increasing."],
+    ["Due to ------- demand, we have extended our opening hours.", ["increasing", "increases", "increase", "increasingly"], "Nhu cầu đang tăng (chủ động, đang diễn ra) → increasing."],
   ]),
   lesson(25, "gerund", "Động từ + tân ngữ + to V; make/let/have + O + V", [
     "V + O + to V: ask, allow, encourage, require, remind, invite, advise, expect, permit, urge (ask staff to arrive early).",
@@ -347,7 +348,7 @@ export const weeks1to4: GrammarLesson[] = [
     ["There is a bank across the street from the hotel.", "Có một ngân hàng ở bên kia đường đối diện khách sạn."],
     ["The festival is held throughout the city.", "Lễ hội được tổ chức khắp thành phố."],
   ], "Throughout = khắp/suốt (cả không gian lẫn thời gian). Through = xuyên qua (đi từ đầu này sang đầu kia).", [
-    ["Trees have been planted ------- the river.", ["along", "between", "among", "throughout of"], "Trồng dọc theo bờ sông → along."],
+    ["Trees have been planted ------- the river.", ["along", "between", "among", "through"], "Trồng dọc theo bờ sông → along."],
     ["The hotel is ------- walking distance of the convention center.", ["within", "among", "through", "across"], "Cụm within walking distance of = trong khoảng đi bộ tới."],
     ["Free Wi-Fi is available ------- the building.", ["throughout", "between", "along", "toward"], "Khắp tòa nhà → throughout."],
   ]),

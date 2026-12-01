@@ -4,7 +4,7 @@ import { dailyPlan, planForDay, type DayPlan } from "../data/dailyPlan";
 import { packByDay, type DayPack } from "../data/dayPacks";
 import { wordListByDay } from "../data/dayWords";
 import type { VocabTopic } from "../data/vocabulary";
-import { vocabulary, type VocabWord } from "../data/vocabulary";
+import { topicFit, vocabulary, type VocabWord } from "../data/vocabulary";
 import type { SrsCard } from "./srs";
 
 export const PROGRAM_DAYS = 56;
@@ -70,7 +70,44 @@ export function buildWordSchedule(words: readonly VocabWord[] = vocabulary, days
       schedule[lightest]!.push(q.shift()!);
     }
   }
-  return schedule;
+  return moveMisfits(schedule, words, packIds);
+}
+
+/** A day may grow up to this many words when misplaced words move onto it (days run 30–43 words). */
+const MAX_DAY_WORDS = 45;
+
+/**
+ * The original topic words are spread out by count, so a few land on a day whose theme is far from
+ * their own (hotel words on a tech day). Move each such word to the closest-fitting day: the same
+ * topic first, then the same group, then a near topic; the nearest day wins, then the lightest.
+ * Words of the day packs and word lists never move, and a word that already fits stays where it is.
+ */
+function moveMisfits(schedule: string[][], words: readonly VocabWord[], fixedIds: ReadonlySet<string>): string[][] {
+  const topicOf = new Map(words.map((w) => [w.id, w.topic]));
+  const dayTopics = schedule.map((_, i) => topicForDay(i + 1));
+  const result = schedule.map((ids) => [...ids]);
+  for (let d = 0; d < schedule.length; d++) {
+    for (const id of schedule[d]!) {
+      const topic = topicOf.get(id);
+      if (!topic || fixedIds.has(id) || topicFit(dayTopics[d]!, topic) !== null) continue;
+      let best = -1;
+      let bestKey: [number, number, number] | null = null;
+      for (let t = 0; t < result.length; t++) {
+        const fit = topicFit(dayTopics[t]!, topic);
+        if (fit === null || result[t]!.length >= MAX_DAY_WORDS) continue;
+        const key: [number, number, number] = [fit, Math.abs(t - d), result[t]!.length];
+        if (!bestKey || key[0] < bestKey[0] || (key[0] === bestKey[0] && (key[1] < bestKey[1] || (key[1] === bestKey[1] && key[2] < bestKey[2])))) {
+          best = t;
+          bestKey = key;
+        }
+      }
+      if (best >= 0) {
+        result[d] = result[d]!.filter((x) => x !== id);
+        result[best]!.push(id);
+      }
+    }
+  }
+  return result;
 }
 
 export const wordSchedule = buildWordSchedule();
