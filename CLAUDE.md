@@ -7,6 +7,9 @@ stored in the browser's `localStorage`.
 The owner writes in Vietnamese. Reply in Vietnamese, and write all UI text in Vietnamese
 (English only for TOEIC content: words, sentences, passages, scripts).
 
+**Continuing the content work?** Read `docs/HANDOFF.md` first: branch state, rules learned the hard
+way (one valid reading per item, words only move to later days, no regex lookbehind) and the open tasks.
+
 ## Commands (run inside `web/`)
 
 ```bash
