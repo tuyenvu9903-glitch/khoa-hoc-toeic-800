@@ -32,14 +32,17 @@ export function MiniTestPage() {
     },
     [paper],
   );
-  const finish = (a: Record<string, number>) => {
+  const [skipNote, setSkipNote] = useState<string | undefined>(undefined);
+  const finish = (a: Record<string, number>, meta?: { listeningSkipped: boolean }) => {
+    const skipped = meta?.listeningSkipped ?? false;
+    setSkipNote(skipped ? "Bạn đã bỏ qua phần Nghe vì máy không có giọng đọc, nên bài này không có điểm tổng và không được lưu vào lịch sử điểm. Phần Đọc vẫn được chấm và câu sai đã vào Sổ lỗi." : undefined);
     clearExam();
     setSaved(null);
     setAnswers(a);
     const r = scorePaper(paper!, a);
     update((s) =>
       markMissionDone(
-        recordExam(s, paper!, a, { listening: r.listening?.estimated ?? 5, reading: r.reading?.estimated ?? 5 }),
+        recordExam(s, paper!, a, skipped ? null : { listening: r.listening?.estimated ?? 5, reading: r.reading?.estimated ?? 5 }),
         localDateKey(new Date()),
         "mini_test",
       ),
@@ -101,6 +104,8 @@ export function MiniTestPage() {
           <ExamReview
             paper={paper}
             answers={answers}
+            note={skipNote}
+          listeningSkipped={skipNote !== undefined}
             actions={
               <>
                 <button onClick={start} className="btn-primary">Làm đề khác cho nóng</button>

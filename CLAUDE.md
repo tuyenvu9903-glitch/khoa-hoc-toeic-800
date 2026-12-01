@@ -73,6 +73,9 @@ Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all 
   one-off rewards are keyed by date. `replaceState` (backup import/reset) never awards anything.
 - `web/src/components/Mascot.tsx`: "Tám", the SVG mascot with moods; `Voice.tsx` has the coach bubble,
   start line, session result and empty state; `Celebrations.tsx` shows level-ups, badges and quests.
+- No-voice devices: `checkVoices()`/`voiceStatusOf()` (lib/speech.ts) tell apart "unsupported", "no-voices",
+  "no-english"; `VoiceCheck` (components) shows the warning with fixes on the Listening page and the exam's
+  Listening intro, where Start is disabled and "Bỏ qua phần Nghe" records Reading only (no total score saved).
 - Voices: English (listening lines, words) is read by the browser, preferring Google's voices
   (`lib/speech.ts`: `voiceFor`, `wordVoice`). VieNeu mispronounced short English, so it is not used for it.
   Tám's Vietnamese lines are recorded with VieNeu-TTS in `web/public/tts/*.mp3`; after adding mascot lines

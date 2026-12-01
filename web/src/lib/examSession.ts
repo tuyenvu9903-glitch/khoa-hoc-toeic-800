@@ -12,6 +12,8 @@ export type ExamSnapshot = {
   /** When the Reading section ends (epoch ms); the clock keeps running while the page is closed. */
   readingDeadline: number | null;
   flags: string[];
+  /** The learner skipped Listening because the device has no English voice (no total score then). */
+  listeningSkipped?: boolean;
 };
 
 export type SavedExam = { kind: "mock" | "mini"; paper: ExamPaper; snapshot: ExamSnapshot; savedAt: string };

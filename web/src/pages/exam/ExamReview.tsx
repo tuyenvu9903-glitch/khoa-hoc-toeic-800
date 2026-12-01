@@ -19,7 +19,20 @@ const PART_NAME: Record<ExamPart, string> = {
 };
 
 /** Results and full review after submission: estimated scores, per-part accuracy, every question explained. */
-export function ExamReview({ paper, answers, actions }: { paper: ExamPaper; answers: Record<string, number>; actions?: React.ReactNode }) {
+export function ExamReview({
+  paper,
+  answers,
+  actions,
+  note,
+  listeningSkipped = false,
+}: {
+  paper: ExamPaper;
+  answers: Record<string, number>;
+  actions?: React.ReactNode;
+  note?: string;
+  /** Listening was skipped (no voice on the device): show Reading only, no total. */
+  listeningSkipped?: boolean;
+}) {
   const [onlyWrong, setOnlyWrong] = useState(false);
   const r = scorePaper(paper, answers);
   const total = (r.listening?.estimated ?? 0) + (r.reading?.estimated ?? 0);
@@ -29,12 +42,13 @@ export function ExamReview({ paper, answers, actions }: { paper: ExamPaper; answ
     <div className="space-y-5">
       <section className="card p-6">
         <h2 className="text-xl font-bold">Kết quả: {paper.title}</h2>
+        {note && <p role="status" className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{note}</p>}
         <VerdictLine
           context={doneContext((r.listening?.correct ?? 0) + (r.reading?.correct ?? 0), (r.listening?.total ?? 0) + (r.reading?.total ?? 0))}
           className="mt-3 max-w-xl"
         />
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {r.listening && (
+          {r.listening && !listeningSkipped && (
             <div className="rounded-xl bg-emerald-50 p-4">
               <p className="text-sm text-emerald-800">🎧 Nghe</p>
               <p className="text-2xl font-extrabold">{r.listening.estimated}<span className="text-sm font-medium text-slate-500"> /495</span></p>
@@ -48,7 +62,7 @@ export function ExamReview({ paper, answers, actions }: { paper: ExamPaper; answ
               <p className="text-xs text-slate-600">Đúng {r.reading.correct}/{r.reading.total}</p>
             </div>
           )}
-          {r.listening && r.reading && (
+          {r.listening && r.reading && !listeningSkipped && (
             <div className="rounded-xl bg-brand-50 p-4">
               <p className="text-sm text-brand-800">Tổng ước lượng</p>
               <p className="text-2xl font-extrabold">{total}<span className="text-sm font-medium text-slate-500"> /990</span></p>

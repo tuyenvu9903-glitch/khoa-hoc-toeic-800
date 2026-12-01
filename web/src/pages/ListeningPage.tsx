@@ -13,13 +13,14 @@ import { planForDay } from "../data/dailyPlan";
 import { part1ForDay, part1Items, type Part1Item } from "../data/part1";
 import { Part1Picture } from "../components/Part1Scene";
 import { GraphicTable } from "../components/GraphicTable";
+import { useVoiceStatus, VoiceCheck } from "../components/VoiceCheck";
 import { shuffle, shuffleOptions } from "../domain/learn";
 import { firstListeningDay, listeningUnlocked } from "../domain/progress";
 import { localDateKey, markMissionDone, recordAnswer } from "../lib/state";
 import { CoachReaction, SessionResult, StartLine } from "../components/Voice";
 import { useCoach } from "../voice/useVoice";
 import { stopMascot } from "../voice/mascotVoice";
-import { canSpeech, playScript, type ScriptLine } from "../lib/speech";
+import { playScript, type ScriptLine } from "../lib/speech";
 import { update, useAppState } from "../lib/store";
 
 const PART1_COUNT = 6;
@@ -598,6 +599,7 @@ export function ListeningPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [rate, setRate] = useState(0.95);
+  const voice = useVoiceStatus();
   const [result, setResult] = useState<Result | null>(null);
   const counts = useMemo(() => ({ p1: part1Items.length, p2: part2Items.length, p3: openSets("3", day).length, p4: openSets("4", day).length }), [day]);
 
@@ -616,11 +618,7 @@ export function ListeningPage() {
       <h1 className="text-2xl font-extrabold tracking-tight">Luyện nghe</h1>
       <p className="mt-1 text-sm text-slate-500">Bài nghe mỗi ngày dùng lại từ vựng của ngày đó. Nghe sai cũng không sao, câu sai tự vào Sổ lỗi để phục thù sau.</p>
 
-      {!canSpeech && (
-        <p role="alert" className="mt-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Trình duyệt này không hỗ trợ đọc văn bản thành giọng nói. Hãy dùng Chrome, Edge hoặc Safari bản mới.
-        </p>
-      )}
+      <VoiceCheck status={voice.status} recheck={voice.recheck} showTest={mode === null} className="mt-4" />
 
       {mode !== null && <StartLine />}
       {mode?.kind === "today" && (

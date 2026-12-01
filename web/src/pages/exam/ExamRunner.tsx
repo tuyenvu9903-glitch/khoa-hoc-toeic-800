@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { emptySnapshot, type ExamSnapshot } from "../../lib/examSession";
+import { useVoiceStatus, VoiceCheck } from "../../components/VoiceCheck";
 import { answerWindowSeconds, type ExamGroup, type ExamPaper, type ExamQuestion, type ExamSection } from "../../domain/exam";
 import { playAudioOrScript, voicesReady } from "../../lib/speech";
 import { Part1Picture } from "../../components/Part1Scene";
@@ -354,7 +355,7 @@ export function ExamRunner({
   onSnapshot,
 }: {
   paper: ExamPaper;
-  onFinish: (answers: Answers) => void;
+  onFinish: (answers: Answers, meta: { listeningSkipped: boolean }) => void;
   onQuit: () => void;
   /** A saved exam to continue. */
   resume?: ExamSnapshot;
@@ -367,10 +368,12 @@ export function ExamRunner({
   const [answers, setAnswers] = useState<Answers>(init.answers);
   const [pos, setPos] = useState({ listeningIndex: init.listeningIndex, readingIndex: init.readingIndex, flags: init.flags });
   const [readingDeadline, setReadingDeadline] = useState<number | null>(init.readingDeadline);
+  const [listeningSkipped, setListeningSkipped] = useState(init.listeningSkipped ?? false);
+  const voice = useVoiceStatus();
   const section = paper.sections[sectionIndex]!;
   useEffect(() => {
-    onSnapshot?.({ sectionIndex, started, answers, readingDeadline, ...pos });
-  }, [sectionIndex, started, answers, readingDeadline, pos, onSnapshot]);
+    onSnapshot?.({ sectionIndex, started, answers, readingDeadline, listeningSkipped, ...pos });
+  }, [sectionIndex, started, answers, readingDeadline, listeningSkipped, pos, onSnapshot]);
   // Leaving the page during a section asks first (the exam is saved and can be continued, but the clock runs on).
   useEffect(() => {
     if (!started) return;
@@ -392,8 +395,10 @@ export function ExamRunner({
   // Sections end from timers and audio callbacks, so read the latest answers through a ref.
   const answersRef = useRef(answers);
   answersRef.current = answers;
+  const skippedRef = useRef(listeningSkipped);
+  skippedRef.current = listeningSkipped;
   const endSection = () => {
-    if (sectionIndex + 1 >= paper.sections.length) onFinish(answersRef.current);
+    if (sectionIndex + 1 >= paper.sections.length) onFinish(answersRef.current, { listeningSkipped: skippedRef.current });
     else {
       setSectionIndex(sectionIndex + 1);
       setStarted(false);
@@ -412,11 +417,35 @@ export function ExamRunner({
             : section.minutes + " phút. Hết giờ bài tự nộp. Có thể chuyển qua lại giữa các câu và đánh dấu câu cần xem lại."}
         </p>
         <p className="mt-2 text-xs text-slate-500">Giải thích chỉ hiện sau khi nộp bài.</p>
-        <div className="mt-5 flex justify-center gap-2">
+        {section.kind === "listening" && (
+          <>
+            <VoiceCheck status={voice.status} recheck={voice.recheck} showTest className="mt-4 text-left" />
+            {voice.status !== "ok" && voice.status !== "checking" && (
+              <p className="mt-3 text-sm text-slate-600">
+                Không có tiếng thì phần Nghe không còn ý nghĩa. Bạn có thể bỏ qua phần Nghe để làm phần Đọc; bài thi khi đó sẽ không có điểm tổng.
+              </p>
+            )}
+          </>
+        )}
+        <div className="mt-5 flex flex-wrap justify-center gap-2">
           <button type="button" className="btn-ghost" onClick={onQuit}>Thoát</button>
+          {section.kind === "listening" && voice.status !== "ok" && voice.status !== "checking" && (
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => {
+                setListeningSkipped(true);
+                skippedRef.current = true;
+                endSection();
+              }}
+            >
+              Bỏ qua phần Nghe
+            </button>
+          )}
           <button
             type="button"
             className="btn-primary"
+            disabled={section.kind === "listening" && voice.status !== "ok"}
             onClick={() => {
               if (section.kind === "reading" && readingDeadline === null) setReadingDeadline(Date.now() + section.minutes * 60_000);
               setStarted(true);

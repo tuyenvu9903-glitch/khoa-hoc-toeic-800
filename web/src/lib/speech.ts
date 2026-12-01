@@ -75,6 +75,24 @@ export function voicesReady(): Promise<void> {
   });
 }
 
+/**
+ * Can this device read English aloud? Listening depends on the browser's voices: some browsers
+ * (and many Linux or in-app browsers) have none, and then the audio is silent.
+ */
+export type VoiceStatus = "ok" | "unsupported" | "no-voices" | "no-english";
+
+export function voiceStatusOf(voices: readonly { lang: string }[] | null): VoiceStatus {
+  if (voices === null) return "unsupported";
+  if (voices.length === 0) return "no-voices";
+  return voices.some((v) => v.lang.toLowerCase().startsWith("en")) ? "ok" : "no-english";
+}
+
+export async function checkVoices(): Promise<VoiceStatus> {
+  if (!canSpeech) return "unsupported";
+  await voicesReady();
+  return voiceStatusOf(window.speechSynthesis.getVoices());
+}
+
 export type ScriptLine = { speaker: Speaker; text: string };
 
 /**
