@@ -3,6 +3,7 @@ import { planForDay } from "../data/dailyPlan";
 import { packByDay } from "../data/dayPacks";
 import { PROGRAM_DAYS } from "../domain/progress";
 import { buildJourney, minutesLeft, nextStep } from "../lib/journey";
+import { StoryTeaser } from "../components/StoryTeaser";
 import { useAppState } from "../lib/store";
 import { CoachBubble } from "../components/Mascot";
 import { StudyAheadButton } from "../components/StudyAhead";
@@ -92,6 +93,8 @@ export function TodayPage() {
           </li>
         ))}
       </ol>
+
+      <StoryTeaser day={day} />
 
       <details className="card p-5">
         <summary className="cursor-pointer font-semibold">📘 {plan.lesson.length} ý chính cần nhớ hôm nay</summary>

@@ -10,6 +10,7 @@ import { PROGRAM_DAYS } from "../domain/progress";
 import { currentStreak } from "../domain/streak";
 import { buildDashboard, type DashboardView } from "../lib/dashboard";
 import { buildJourney, minutesLeft, nextStep } from "../lib/journey";
+import { StoryTeaser } from "../components/StoryTeaser";
 import { scoreSourceLabel, type Profile } from "../lib/state";
 import { getSaveError, useAppState } from "../lib/store";
 import { greetingContext } from "../voice/greeting";
@@ -162,6 +163,7 @@ export function DashboardPage({ profile }: { profile: Profile }) {
               </li>
             ))}
           </ol>
+          <StoryTeaser day={day} className="mt-4" />
           <details className="mt-4 rounded-xl bg-slate-50 p-4 text-sm">
             <summary className="cursor-pointer font-medium text-slate-700">📘 {plan.lesson.length} ý chính hôm nay</summary>
             <ul className="mt-2 list-disc space-y-1.5 pl-5 text-slate-700">
