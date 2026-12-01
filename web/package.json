@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
-    "tts:export": "rolldown scripts/tts-export.ts --format esm --platform node -o node_modules/.tmp/tts-export.mjs && node node_modules/.tmp/tts-export.mjs"
+    "tts:export": "rolldown scripts/tts-export.ts --format esm --platform node -o node_modules/.tmp/tts-export.mjs && node node_modules/.tmp/tts-export.mjs",
+    "vocab:export": "rolldown scripts/vocab-export.ts --format esm --platform node -o node_modules/.tmp/vocab-export.mjs && node node_modules/.tmp/vocab-export.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.7",
