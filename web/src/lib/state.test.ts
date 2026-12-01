@@ -177,7 +177,7 @@ describe("recordAnswer", () => {
   });
 });
 
-import { advanceDay, markMissionDone as markDone, recordDayTest, studyAheadDay, type AppState } from "./state";
+import { advanceDay, markGrammarLessonDone, markMissionDone as markDone, recordDayTest, studyAheadDay, type AppState } from "./state";
 import { wordsForDay } from "../domain/progress";
 import { reviewCard } from "../domain/srs";
 
@@ -200,13 +200,13 @@ describe("day-by-day progression", () => {
   it("opens day 1 and stays there until every mission is done", () => {
     let s = advanceDay(withProfile(), d1);
     expect(s.progress).toMatchObject({ day: 1, dayStartedOn: "2026-03-02" });
-    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k);
+    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k); s = markGrammarLessonDone(s);
     expect(advanceDay(s, nextDay).progress.day).toBe(1); // vocabulary not learned yet
   });
 
   it("opens the next day only on a later date once the day is complete", () => {
     let s = learnAll(advanceDay(withProfile(), d1), 1);
-    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k);
+    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k); s = markGrammarLessonDone(s);
     // Words learned but the day's test not passed yet: the day stays open.
     expect(advanceDay(s, nextDay).progress.day).toBe(1);
     s = takeTest(s, 1).state;
@@ -218,7 +218,7 @@ describe("day-by-day progression", () => {
 
   it("a day's vocabulary counts only with a test score of 80% or more", () => {
     let s = learnAll(advanceDay(withProfile(), d1), 1);
-    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k);
+    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k); s = markGrammarLessonDone(s);
     const fail = takeTest(s, 1, 0.5);
     expect(fail.passed).toBe(false);
     expect(fail.state.dayTests["1"]).toBe(fail.percent);
@@ -242,7 +242,7 @@ describe("day-by-day progression", () => {
 
   it("Học vượt opens the next day the same date, only once the current day is complete", () => {
     let s = learnAll(advanceDay(withProfile(), d1), 1);
-    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k);
+    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k); s = markGrammarLessonDone(s);
     // Test not passed yet: no study-ahead.
     expect(studyAheadDay(s, sameDayLater)).toBe(s);
     s = takeTest(s, 1).state;
@@ -256,7 +256,7 @@ describe("day-by-day progression", () => {
   it("requires the mini test on checkpoint days", () => {
     let s: AppState = { ...withProfile(), progress: { day: 7, dayStartedOn: "2026-03-02", done: {} } };
     s = takeTest(learnAll(s, 7), 7).state;
-    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k);
+    for (const k of ["grammar", "listening", "reading"]) s = markDone(s, "2026-03-02", k); s = markGrammarLessonDone(s);
     expect(advanceDay(s, nextDay).progress.day).toBe(7);
     s = markDone(s, "2026-03-02", "mini_test");
     expect(advanceDay(s, nextDay).progress.day).toBe(8);

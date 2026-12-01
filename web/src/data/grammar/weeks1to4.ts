@@ -1,0 +1,359 @@
+import { lesson, type GrammarLesson } from "./types";
+
+export const weeks1to4: GrammarLesson[] = [
+  // ---------------------------------------------------------------- Week 1
+  lesson(1, "wordform", "Nhận diện 4 loại từ qua đuôi từ", [
+    "Danh từ (N) thường có đuôi: -tion, -sion, -ment, -ness, -ity, -ance/-ence, -er/-or (người), -ee.",
+    "Tính từ (Adj) thường có đuôi: -ive, -ful, -less, -able/-ible, -al, -ous, -ic, -ent/-ant.",
+    "Trạng từ (Adv) thường là tính từ + -ly: quick → quickly, careful → carefully.",
+    "Động từ (V) hay có đuôi: -ize, -ify, -en, -ate (organize, simplify, widen, create).",
+  ], [
+    ["The manager approved the proposal.", "Quản lý đã phê duyệt đề xuất. (approve = V, approval = N)"],
+    ["Ms. Lin is a very careful driver.", "Cô Lin là người lái xe rất cẩn thận. (careful = Adj)"],
+  ], "Part 5 hay cho 4 đáp án cùng gốc (decide, decision, decisive, decisively). Đừng dịch cả câu: nhìn vị trí chỗ trống trước, rồi chọn loại từ phù hợp.", [
+    ["We are waiting for the board's final ------- on the budget.", ["decision", "decide", "decisive", "decisively"], "Sau tính từ final và sở hữu cách board's cần danh từ → decision."],
+    ["The new printer is much more ------- than the old one.", ["reliable", "rely", "reliably", "reliance"], "Sau more và trước than, đứng sau to be (is) → tính từ reliable."],
+    ["Please read the safety instructions -------.", ["carefully", "careful", "care", "carefulness"], "Bổ nghĩa cho động từ read → trạng từ carefully."],
+  ]),
+  lesson(2, "wordform", "Vị trí của danh từ", [
+    "Danh từ đứng sau: mạo từ (a/an/the), tính từ sở hữu (my, your, their, its), sở hữu cách ('s), từ chỉ lượng (some, many, several, each).",
+    "Danh từ đứng sau tính từ: a successful launch, the annual meeting.",
+    "Danh từ làm chủ ngữ (đầu câu, trước động từ) hoặc tân ngữ (sau động từ, sau giới từ).",
+    "Mẫu nhớ nhanh: a/the/my + (adv) + adj + N.",
+  ], [
+    ["Their participation in the survey is voluntary.", "Việc họ tham gia khảo sát là tự nguyện. (their + N)"],
+    ["We need several applicants with sales experience.", "Chúng tôi cần vài ứng viên có kinh nghiệm bán hàng. (several + N số nhiều)"],
+  ], "Sau tính từ sở hữu, nhiều bạn chọn động từ vì dịch \"việc họ tham gia\". Sau their/its/your luôn là danh từ (hoặc tính từ + danh từ).", [
+    ["Thank you for your ------- in our customer survey.", ["participation", "participate", "participated", "participatory"], "Sau tính từ sở hữu your cần danh từ → participation."],
+    ["The ------- of the new branch has been delayed until May.", ["opening", "open", "opened", "openly"], "Sau the và trước of cần danh từ. Opening (sự khai trương) là danh từ."],
+    ["Mr. Ruiz has accepted the ------- to lead the project.", ["invitation", "invite", "invited", "inviting"], "Sau mạo từ the cần danh từ → invitation."],
+  ]),
+  lesson(3, "tense", "Hiện tại đơn, hiện tại tiếp diễn, hiện tại hoàn thành", [
+    "Hiện tại đơn: S + V(s/es). Thói quen, sự thật, lịch trình. Dấu hiệu: every day, usually, always, often.",
+    "Hiện tại tiếp diễn: S + am/is/are + V-ing. Đang xảy ra hoặc tạm thời. Dấu hiệu: now, currently, at the moment, this week.",
+    "Hiện tại hoàn thành: S + have/has + V3. Việc đã xảy ra và còn liên quan tới hiện tại. Dấu hiệu: since, for, already, yet, recently, so far.",
+  ], [
+    ["The shuttle bus leaves every 20 minutes.", "Xe đưa đón chạy 20 phút một chuyến. (lịch trình → hiện tại đơn)"],
+    ["Our team is currently reviewing the applications.", "Nhóm chúng tôi hiện đang xem xét hồ sơ."],
+    ["Sales have increased since January.", "Doanh số đã tăng kể từ tháng Một."],
+  ], "Since + mốc thời gian gần như luôn đi với hiện tại hoàn thành. Đừng chọn quá khứ đơn chỉ vì thấy mốc thời gian.", [
+    ["Ms. Okada ------- in the marketing department since 2019.", ["has worked", "works", "worked", "is working"], "Since 2019 → hiện tại hoàn thành has worked."],
+    ["The technicians ------- the network at the moment, so the Internet may be slow.", ["are upgrading", "upgrade", "have upgraded", "upgraded"], "At the moment → hiện tại tiếp diễn."],
+    ["The museum usually ------- at 9 A.M. on weekdays.", ["opens", "is opening", "opened", "has opened"], "Usually (thói quen, lịch cố định) → hiện tại đơn opens."],
+  ]),
+  lesson(4, "sva", "Tìm chủ ngữ chính", [
+    "Động từ chia theo CHỦ NGỮ CHÍNH, không theo danh từ đứng ngay trước nó.",
+    "Bỏ qua cụm giới từ ở giữa: The list of names IS …, The boxes on the shelf ARE …",
+    "Bỏ qua mệnh đề chen giữa: The report that the managers wrote IS long.",
+    "Chủ ngữ số ít → V(s/es), is, was, has. Số nhiều → V nguyên mẫu, are, were, have.",
+  ], [
+    ["The results of the survey are on your desk.", "Kết quả khảo sát ở trên bàn bạn. (chủ ngữ chính: results)"],
+    ["The cost of the repairs was higher than expected.", "Chi phí sửa chữa cao hơn dự kiến. (chủ ngữ chính: cost)"],
+  ], "Bẫy kinh điển: danh từ số nhiều đứng sát động từ (\"of the repairs\") khiến bạn chọn động từ số nhiều. Luôn gạch bỏ cụm of + N trước khi chọn.", [
+    ["The quality of our products ------- improved a lot this year.", ["has", "have", "are", "were"], "Chủ ngữ chính là quality (số ít) → has improved."],
+    ["The documents in the blue folder ------- signed yesterday.", ["were", "was", "is", "has"], "Chủ ngữ chính là documents (số nhiều), yesterday → were."],
+    ["The manager of the two branches ------- to Hanoi every month.", ["travels", "travel", "are traveling", "have traveled"], "Chủ ngữ chính là manager (số ít), every month → travels."],
+  ]),
+  lesson(5, "prep", "In / on / at cho thời gian và nơi chốn", [
+    "Thời gian: at + giờ (at 9 A.M., at noon); on + ngày, thứ (on Monday, on May 5); in + tháng, năm, mùa, buổi (in June, in 2025, in the morning).",
+    "Nơi chốn: at + điểm cụ thể (at the front desk, at the airport); on + bề mặt, tầng, đường (on the third floor, on Main Street); in + không gian kín, thành phố, nước (in the office, in Seoul).",
+    "Không dùng giới từ trước next/last/this/every: next Monday, every year.",
+  ], [
+    ["The meeting starts at 10 A.M. on Friday.", "Cuộc họp bắt đầu lúc 10 giờ sáng thứ Sáu."],
+    ["Our office is on the fifth floor.", "Văn phòng chúng tôi ở tầng năm."],
+  ], "Ngày cụ thể kèm buổi vẫn dùng on: on Monday morning (không phải in Monday morning).", [
+    ["The new store will open ------- March 3.", ["on", "in", "at", "by the"], "Ngày cụ thể (March 3) → on."],
+    ["Please leave your keys ------- the reception desk.", ["at", "on", "in", "to"], "Một điểm cụ thể (quầy lễ tân) → at."],
+    ["The company was founded ------- 1998.", ["in", "on", "at", "for"], "Năm → in."],
+  ]),
+  lesson(6, "conj", "Liên từ hay giới từ?", [
+    "Liên từ + MỆNH ĐỀ (S + V): although, because, while, if, when, before, after, since.",
+    "Giới từ + DANH TỪ / V-ing: despite, in spite of, because of, due to, during.",
+    "Cặp hay gặp: although ↔ despite (tương phản); because ↔ because of (nguyên nhân); while ↔ during (trong khi).",
+  ], [
+    ["Although the weather was bad, the event was a success.", "Dù thời tiết xấu, sự kiện vẫn thành công. (although + mệnh đề)"],
+    ["Despite the bad weather, the event was a success.", "Bất chấp thời tiết xấu… (despite + danh từ)"],
+  ], "Nhìn phía sau chỗ trống: có động từ chia (was, is, will…) → liên từ; chỉ có cụm danh từ → giới từ. Nghĩa đúng mà loại từ sai vẫn là đáp án sai.", [
+    ["------- the train was late, Ms. Diaz arrived on time for the interview.", ["Although", "Despite", "Because of", "During"], "Sau chỗ trống là mệnh đề (the train was late) và nghĩa tương phản → Although."],
+    ["The flight was canceled ------- heavy snow.", ["because of", "because", "although", "while"], "Sau chỗ trống chỉ là cụm danh từ (heavy snow) → giới từ because of."],
+    ["Please turn off your phones ------- the presentation.", ["during", "while", "when", "although"], "Sau chỗ trống là danh từ (the presentation) → during."],
+  ]),
+  lesson(7, "wordform", "Vị trí của tính từ", [
+    "Tính từ đứng TRƯỚC danh từ: an important client.",
+    "Tính từ đứng SAU động từ nối: be, become, seem, remain, look, stay (The room remains quiet).",
+    "Tính từ đứng sau tân ngữ của make, keep, find, consider: keep the area clean, find the plan useful.",
+    "Trạng từ có thể đứng trước tính từ: highly effective, extremely busy.",
+  ], [
+    ["The training was extremely useful.", "Buổi đào tạo cực kỳ hữu ích. (be + adv + adj)"],
+    ["Please keep your desk tidy.", "Hãy giữ bàn làm việc gọn gàng. (keep + O + adj)"],
+  ], "Sau remain/become/seem nhiều bạn chọn trạng từ. Các động từ nối này đi với TÍNH TỪ.", [
+    ["Prices have remained ------- for the past six months.", ["stable", "stably", "stability", "stabilize"], "Remain là động từ nối → tính từ stable."],
+    ["The new layout makes the website more -------.", ["attractive", "attract", "attractively", "attraction"], "Make + O (the website) + (more) + tính từ → attractive."],
+    ["Ms. Park gave a highly ------- speech at the conference.", ["effective", "effect", "effectively", "effectiveness"], "Giữa trạng từ highly và danh từ speech → tính từ effective."],
+  ]),
+
+  // ---------------------------------------------------------------- Week 2
+  lesson(8, "gerund", "Động từ + V-ing hay + to V?", [
+    "+ V-ing: avoid, consider, enjoy, finish, mind, suggest, recommend, postpone, delay, keep, deny.",
+    "+ to V: agree, decide, plan, hope, expect, want, offer, refuse, promise, need, intend, aim.",
+    "Mẹo: to V thường hướng tới tương lai (decide to go); V-ing thường nói về hành động như một việc (avoid going).",
+  ], [
+    ["We decided to postpone the launch.", "Chúng tôi quyết định hoãn ra mắt. (decide + to V, postpone + N)"],
+    ["Have you finished writing the report?", "Bạn viết xong báo cáo chưa? (finish + V-ing)"],
+  ], "Suggest và recommend đi với V-ing (hoặc mệnh đề that), KHÔNG đi với to V: suggest meeting, không phải suggest to meet.", [
+    ["The director has agreed ------- the budget for the trip.", ["to increase", "increasing", "increase", "increased"], "Agree + to V → to increase."],
+    ["Visitors should avoid ------- in the loading area.", ["parking", "to park", "park", "parked"], "Avoid + V-ing → parking."],
+    ["Mr. Ito suggested ------- the meeting to Thursday.", ["moving", "to move", "move", "moved"], "Suggest + V-ing → moving."],
+  ]),
+  lesson(9, "passive", "Câu bị động: công thức và khi nào dùng", [
+    "Bị động: S + be (chia theo thì) + V3/ed (+ by O).",
+    "Dùng khi chủ ngữ CHỊU tác động: The report was written by Ms. Lee.",
+    "Dùng khi không cần biết ai làm: The office is cleaned every evening.",
+    "Chỉ động từ có tân ngữ (ngoại động từ) mới có dạng bị động.",
+  ], [
+    ["The packages were delivered this morning.", "Các kiện hàng đã được giao sáng nay."],
+    ["All visitors are required to sign in.", "Mọi khách đều phải ký tên khi vào."],
+  ], "Thấy \"by + người\" phía sau gần như chắc chắn là bị động. Nhưng không có by vẫn có thể là bị động: hãy hỏi chủ ngữ có tự làm được hành động không.", [
+    ["The winners ------- at the end of the ceremony.", ["will be announced", "will announce", "announced", "are announcing"], "Người thắng ĐƯỢC công bố, không tự công bố → bị động will be announced."],
+    ["This bridge ------- by a local company in 1985.", ["was built", "built", "has built", "is building"], "Cây cầu được xây, có by + tác nhân và mốc 1985 → was built."],
+    ["Lunch ------- in the cafeteria from noon to 2 P.M.", ["is served", "serves", "is serving", "served"], "Bữa trưa được phục vụ (lịch thường lệ) → is served."],
+  ]),
+  lesson(10, "tense", "Quá khứ đơn, hiện tại hoàn thành và tương lai", [
+    "Quá khứ đơn: S + V2/ed. Việc đã xong ở thời điểm xác định: yesterday, last week, in 2020, two days ago.",
+    "Hiện tại hoàn thành: không có thời điểm xác định, hoặc kéo dài tới nay: already, yet, recently, since, for.",
+    "Tương lai: will + V (quyết định, dự đoán, lời hứa); be going to + V (dự định); hiện tại tiếp diễn cho kế hoạch đã sắp xếp.",
+  ], [
+    ["We hired three new engineers last month.", "Tháng trước chúng tôi tuyển 3 kỹ sư mới."],
+    ["We have already hired three new engineers.", "Chúng tôi đã tuyển được 3 kỹ sư mới rồi."],
+    ["The new policy will take effect next week.", "Chính sách mới sẽ có hiệu lực tuần sau."],
+  ], "Ago, last + thời gian, yesterday → quá khứ đơn, không bao giờ dùng hiện tại hoàn thành.", [
+    ["Mr. Brown ------- the company two years ago.", ["joined", "has joined", "joins", "will join"], "Two years ago → quá khứ đơn joined."],
+    ["The shipment has not arrived -------.", ["yet", "ago", "last week", "since"], "Câu phủ định ở hiện tại hoàn thành đi với yet (vẫn chưa)."],
+    ["The renovation ------- next month, according to the schedule.", ["will begin", "began", "has begun", "begins already"], "Next month → tương lai will begin."],
+  ]),
+  lesson(11, "wordform", "Trạng từ và vị trí của trạng từ", [
+    "Trạng từ bổ nghĩa cho động từ (work hard, respond quickly), tính từ (very busy, highly qualified), trạng từ khác, hoặc cả câu (Unfortunately, …).",
+    "Vị trí hay thi: giữa be và V-ing/V3 (is rapidly growing, was carefully checked); giữa have và V3 (has recently opened); đầu câu trước dấu phẩy.",
+    "Trạng từ không đứng giữa mạo từ và danh từ một mình (sai: the quickly delivery).",
+  ], [
+    ["The store has recently expanded its product line.", "Cửa hàng gần đây đã mở rộng dòng sản phẩm."],
+    ["The data was carefully analyzed.", "Dữ liệu đã được phân tích cẩn thận."],
+  ], "Câu đã đủ thành phần (S + V + O hoàn chỉnh) mà vẫn còn chỗ trống → gần như chắc chắn cần trạng từ.", [
+    ["The company has ------- increased its online advertising.", ["significantly", "significant", "significance", "signify"], "Giữa has và V3 (increased) → trạng từ significantly."],
+    ["All entries will be ------- reviewed by the judges.", ["thoroughly", "thorough", "thoroughness", "more thorough"], "Giữa be và V3 (reviewed) → trạng từ thoroughly."],
+    ["-------, the concert has been canceled due to the storm.", ["Unfortunately", "Unfortunate", "Fortune", "Unfortunateness"], "Đầu câu, trước dấu phẩy, bổ nghĩa cả câu → trạng từ Unfortunately."],
+  ]),
+  lesson(12, "prep", "Cụm giới từ cố định hay gặp", [
+    "Đi với danh từ/tính từ: in charge of (phụ trách), responsible for, in addition to, on behalf of (thay mặt), in response to.",
+    "Thời hạn & tình trạng: on time (đúng giờ), in time (kịp lúc), ahead of schedule, out of stock, under construction, at no cost.",
+    "Học theo cụm, không học giới từ lẻ: TOEIC kiểm tra cả cụm.",
+  ], [
+    ["Ms. Tran is in charge of the hiring process.", "Cô Trần phụ trách quy trình tuyển dụng."],
+    ["The project was finished ahead of schedule.", "Dự án hoàn thành trước tiến độ."],
+  ], "On time = đúng giờ đã hẹn; in time = kịp (trước khi quá muộn). Under construction = đang xây, không phải in construction.", [
+    ["I am writing ------- behalf of the hiring committee.", ["on", "in", "at", "for"], "Cụm cố định on behalf of = thay mặt."],
+    ["The new library is still ------- construction.", ["under", "in", "on", "at"], "Cụm cố định under construction = đang xây dựng."],
+    ["Mr. Ali is responsible ------- training new staff.", ["for", "of", "to", "with"], "Responsible for + N/V-ing."],
+  ]),
+  lesson(13, "sva", "Each, every, a number of, the number of; danh từ không đếm được", [
+    "Each / Every + N số ít + V số ít: Every employee has a badge.",
+    "Each of + N số nhiều + V số ít: Each of the rooms has a TV.",
+    "A number of + N số nhiều + V số nhiều (nhiều…); The number of + N số nhiều + V số ít (con số…).",
+    "Danh từ không đếm được dùng V số ít: information, equipment, furniture, advice, luggage, feedback.",
+  ], [
+    ["A number of customers have complained.", "Một số khách hàng đã phàn nàn."],
+    ["The number of visitors has doubled.", "Số lượng khách đã tăng gấp đôi."],
+  ], "Equipment, information, furniture không có dạng số nhiều -s. Thấy \"equipments\" trong đáp án là sai.", [
+    ["Each of the new laptops ------- a two-year warranty.", ["comes with", "come with", "are coming with", "have come with"], "Each of + N số nhiều → động từ số ít comes."],
+    ["The number of applications ------- risen sharply this year.", ["has", "have", "are", "were"], "The number of → động từ số ít has."],
+    ["All the office ------- will be replaced next month.", ["furniture", "furnitures", "furnishes", "furnished"], "Furniture là danh từ không đếm được, không thêm -s."],
+  ]),
+  lesson(14, "conj", "Liên từ đẳng lập và cặp liên từ", [
+    "and (thêm), but (trái ý), or (lựa chọn), so (kết quả), yet (nhưng mà).",
+    "Cặp liên từ phải đi đúng đôi: both A and B; either A or B; neither A nor B; not only A but (also) B; whether A or B.",
+    "A và B phải cùng dạng (song song): both quickly and accurately; not only cheap but also durable.",
+  ], [
+    ["Applicants can apply either online or in person.", "Ứng viên có thể nộp đơn trực tuyến hoặc trực tiếp."],
+    ["The hotel is not only clean but also affordable.", "Khách sạn không chỉ sạch mà còn giá phải chăng."],
+  ], "Thấy either → tìm or; neither → nor; both → and; not only → but also. Đây là câu ăn điểm nhanh nhất Part 5.", [
+    ["Neither the manager ------- her assistant was available for comment.", ["nor", "or", "and", "but"], "Neither đi với nor."],
+    ["The software is both easy to use ------- inexpensive.", ["and", "or", "nor", "but also"], "Both đi với and."],
+    ["The tour was short, ------- the guide covered all the main sights.", ["but", "or", "so", "nor"], "Hai vế trái ý (ngắn nhưng vẫn đủ) → but."],
+  ]),
+
+  // ---------------------------------------------------------------- Week 3
+  lesson(15, "tense", "Thì trong mệnh đề thời gian và điều kiện", [
+    "Sau when, before, after, as soon as, until, once, if, unless: dùng HIỆN TẠI để nói về tương lai.",
+    "Mẫu: When/As soon as + S + V(hiện tại), S + will + V.",
+    "Có thể dùng hiện tại hoàn thành để nhấn mạnh việc xong trước: once you have read it, …",
+  ], [
+    ["As soon as the shipment arrives, we will call you.", "Ngay khi hàng tới, chúng tôi sẽ gọi bạn. (không dùng will arrive)"],
+    ["Please wait here until your name is called.", "Vui lòng chờ ở đây cho tới khi được gọi tên."],
+  ], "Đáp án will + V trong mệnh đề có when/as soon as/before là bẫy phổ biến. Vế chứa liên từ thời gian dùng hiện tại.", [
+    ["We will send the invoice as soon as the order -------.", ["is confirmed", "will be confirmed", "was confirmed", "confirmed"], "Sau as soon as dùng hiện tại (ở đây là bị động) để nói tương lai → is confirmed."],
+    ["Before you ------- the building, please return your visitor pass.", ["leave", "will leave", "left", "are left"], "Sau before dùng hiện tại → leave."],
+    ["If the weather ------- good, the picnic will be held in the park.", ["is", "will be", "was", "has"], "Mệnh đề if (điều kiện có thật) dùng hiện tại → is."],
+  ]),
+  lesson(16, "wordform", "Danh từ chỉ người hay chỉ việc?", [
+    "Cùng gốc có thể có 2 danh từ: người (-er, -or, -ant, -ee, -ist) và việc/vật (-tion, -ment, -ance).",
+    "applicant (người nộp đơn) / application (đơn); employee (nhân viên) / employment (việc làm); attendee / attendance; supervisor / supervision; consultant / consultation.",
+    "Xem nghĩa và mạo từ: a/an + danh từ đếm được số ít; danh từ chỉ người thường đếm được.",
+  ], [
+    ["All applicants must submit an application form.", "Mọi ứng viên phải nộp đơn đăng ký."],
+    ["Attendance at the meeting is required for all employees.", "Mọi nhân viên bắt buộc tham dự cuộc họp."],
+  ], "Khi cả hai đều là danh từ, phải dựa vào nghĩa: \"hire an ------\" cần người (applicant), \"review the ------\" thường là vật/việc.", [
+    ["The company plans to hire an experienced ------- to manage its finances.", ["accountant", "accounting", "account", "accountable"], "Hire an + người → accountant (kế toán viên)."],
+    ["------- at this year's trade fair was higher than ever.", ["Attendance", "Attendee", "Attend", "Attended"], "Nói về lượng người tham dự (việc tham dự), động từ was số ít → Attendance."],
+    ["Each ------- will receive a name badge at the entrance.", ["participant", "participation", "participate", "participatory"], "Each + danh từ đếm được số ít chỉ người nhận thẻ → participant."],
+  ]),
+  lesson(17, "gerund", "Giới từ + V-ing; \"to\" là giới từ", [
+    "Sau giới từ (in, on, of, for, about, before, after, by, without) động từ phải ở dạng V-ing: before leaving, by using.",
+    "Một số cụm có to là GIỚI TỪ nên + V-ing: look forward to, be committed to, be dedicated to, be used to, in addition to, contribute to, object to.",
+    "Thử: thay danh từ vào sau to được thì to là giới từ (look forward to the party → look forward to meeting you).",
+  ], [
+    ["We look forward to working with you.", "Chúng tôi mong được làm việc với bạn."],
+    ["You can save time by booking online.", "Bạn có thể tiết kiệm thời gian bằng cách đặt trực tuyến."],
+  ], "Look forward to + V nguyên mẫu là lỗi cực kỳ hay gặp. Sau look forward to luôn là V-ing hoặc danh từ.", [
+    ["Thank you for ------- our annual charity dinner.", ["attending", "attend", "to attend", "attended"], "Sau giới từ for → V-ing attending."],
+    ["The company is committed to ------- its carbon emissions.", ["reducing", "reduce", "reduced", "reduces"], "Be committed to (to là giới từ) + V-ing."],
+    ["Please read the manual before ------- the machine.", ["operating", "operate", "operated", "to operate"], "Sau before (giới từ) → V-ing."],
+  ]),
+  lesson(18, "passive", "Bị động theo từng thì", [
+    "Hiện tại đơn: am/is/are + V3. Quá khứ đơn: was/were + V3.",
+    "Tiếp diễn: am/is/are/was/were + being + V3 (The road is being repaired).",
+    "Hoàn thành: have/has/had + been + V3 (The order has been shipped).",
+    "Tương lai: will be + V3. Khuyết thiếu: can/must/should + be + V3.",
+  ], [
+    ["The conference room is being cleaned right now.", "Phòng họp đang được dọn ngay lúc này."],
+    ["Your order has been shipped.", "Đơn hàng của bạn đã được gửi đi."],
+  ], "Chọn \"being\" khi có dấu hiệu tiếp diễn (now, currently, at the moment); chọn \"been\" khi đi sau have/has/had.", [
+    ["The elevator ------- at the moment, so please use the stairs.", ["is being repaired", "is repairing", "has repaired", "repairs"], "At the moment + thang máy được sửa → bị động tiếp diễn is being repaired."],
+    ["All tickets for Saturday's show ------- already been sold.", ["have", "has", "are", "were"], "Chủ ngữ tickets số nhiều + been sold → have."],
+    ["The final schedule will ------- to participants next week.", ["be sent", "send", "sent", "sending"], "Will + be + V3 → be sent."],
+  ]),
+  lesson(19, "prep", "By / until, for / since, during / within", [
+    "by + mốc = chậm nhất vào lúc đó (submit by Friday). until + mốc = kéo dài liên tục tới lúc đó (stay open until 9).",
+    "for + khoảng thời gian (for three years); since + mốc bắt đầu (since 2020).",
+    "during + sự kiện/khoảng (during the meeting); within + khoảng = trong vòng (within 24 hours).",
+  ], [
+    ["Please return the form by May 10.", "Vui lòng nộp lại mẫu đơn chậm nhất ngày 10/5."],
+    ["The store will be closed until Monday.", "Cửa hàng đóng cửa cho tới thứ Hai."],
+    ["Refunds are processed within five business days.", "Hoàn tiền được xử lý trong vòng 5 ngày làm việc."],
+  ], "Hỏi động từ là việc một lần (submit, finish, arrive → by) hay việc kéo dài (stay, remain, wait, be closed → until).", [
+    ["Applications must be submitted ------- June 30.", ["by", "until", "since", "during"], "Nộp là việc một lần, hạn chót → by."],
+    ["The museum will remain closed ------- the end of the month.", ["until", "by", "within", "for"], "Remain closed kéo dài liên tục → until."],
+    ["Ms. Gomez has worked here ------- ten years.", ["for", "since", "during", "within"], "Khoảng thời gian (ten years) với hiện tại hoàn thành → for."],
+  ]),
+  lesson(20, "sva", "Chủ ngữ ghép: and, or, nor, as well as", [
+    "A and B → động từ số nhiều: The manager and her assistant ARE here.",
+    "Either A or B / Neither A nor B / not only A but also B → chia theo B (danh từ gần động từ nhất).",
+    "A as well as B, A along with B, A together with B → chia theo A (B chỉ là phần thêm).",
+  ], [
+    ["Neither the drivers nor the manager was informed.", "Cả tài xế lẫn quản lý đều không được báo. (chia theo manager)"],
+    ["The CEO, as well as two directors, is attending.", "CEO cùng hai giám đốc đang tham dự. (chia theo CEO)"],
+  ], "Đừng thấy hai người là chọn số nhiều: chỉ \"A and B\" mới chắc chắn số nhiều.", [
+    ["The sales report and the budget proposal ------- ready for review.", ["are", "is", "was", "has been"], "A and B → số nhiều are."],
+    ["Either the trainees or the supervisor ------- the room every evening.", ["locks", "lock", "are locking", "have locked"], "Either A or B → chia theo supervisor (số ít) → locks."],
+    ["Mr. Chen, along with his colleagues, ------- the award ceremony tonight.", ["is attending", "are attending", "attend", "have attended"], "Along with → chia theo Mr. Chen (số ít) → is attending."],
+  ]),
+  lesson(21, "tense", "Quá khứ hoàn thành", [
+    "Quá khứ hoàn thành: S + had + V3. Việc xảy ra TRƯỚC một việc khác trong quá khứ.",
+    "Dấu hiệu: by the time + quá khứ đơn, before/after + quá khứ, already (trong câu kể quá khứ).",
+    "Mẫu: By the time S + V2, S + had + V3.",
+  ], [
+    ["By the time we arrived, the presentation had started.", "Lúc chúng tôi đến thì buổi thuyết trình đã bắt đầu rồi."],
+    ["She had worked in Tokyo before she moved to Hanoi.", "Cô ấy từng làm ở Tokyo trước khi chuyển tới Hà Nội."],
+  ], "By the time + quá khứ → vế kia dùng had + V3. By the time + hiện tại → vế kia dùng will have + V3 (học ở Ngày 30).", [
+    ["By the time the technician arrived, the problem ------- solved.", ["had been", "has been", "is", "will be"], "By the time + quá khứ (arrived) → quá khứ hoàn thành (bị động) had been."],
+    ["Ms. Rao ------- the contract before she left the office.", ["had signed", "has signed", "signs", "will sign"], "Ký trước khi rời đi (cả hai trong quá khứ) → had signed."],
+    ["The flight had ------- left when we reached the gate.", ["already", "yet", "still", "ago"], "Had + already + V3: đã rời đi rồi."],
+  ]),
+
+  // ---------------------------------------------------------------- Week 4
+  lesson(22, "conj", "Trạng từ nối: however, therefore, moreover…", [
+    "Trạng từ nối đứng đầu câu (sau dấu chấm) hoặc sau dấu chấm phẩy, theo sau là dấu phẩy: ; however, …",
+    "Tương phản: however, nevertheless. Kết quả: therefore, as a result, consequently. Thêm ý: moreover, in addition, furthermore. Điều kiện: otherwise (nếu không thì). Thay thế: instead.",
+    "Trạng từ nối KHÔNG nối hai mệnh đề bằng dấu phẩy như liên từ (sai: …, however we…).",
+  ], [
+    ["The road was closed; therefore, we took the train.", "Đường bị đóng; vì vậy chúng tôi đi tàu."],
+    ["Please confirm by Friday. Otherwise, your seat may be released.", "Vui lòng xác nhận trước thứ Sáu. Nếu không, chỗ của bạn có thể bị hủy."],
+  ], "Có dấu chấm phẩy hoặc dấu chấm trước chỗ trống, dấu phẩy sau → cần trạng từ nối, không phải liên từ (although, because).", [
+    ["Our old supplier raised its prices; -------, we have started working with a new one.", ["therefore", "although", "because", "despite"], "Sau dấu chấm phẩy, nghĩa kết quả → therefore."],
+    ["The hotel is close to the airport. -------, it offers a free shuttle service.", ["In addition", "However", "Otherwise", "Instead"], "Thêm một ưu điểm → In addition."],
+    ["Please save your work often. -------, you may lose your changes.", ["Otherwise", "Therefore", "Moreover", "As a result"], "Nếu không làm vậy thì… → Otherwise."],
+  ]),
+  lesson(23, "passive", "Chủ động hay bị động? Nhìn tân ngữ", [
+    "Ngoại động từ ở chủ động phải có tân ngữ theo sau: The team completed THE PROJECT.",
+    "Sau chỗ trống KHÔNG có tân ngữ (chỉ có by, giới từ, trạng từ, dấu chấm) → thường là bị động.",
+    "Sau chỗ trống CÓ danh từ làm tân ngữ → thường là chủ động.",
+  ], [
+    ["The manager reviewed the proposal.", "Quản lý đã xem xét đề xuất. (có tân ngữ → chủ động)"],
+    ["The proposal was reviewed carefully.", "Đề xuất đã được xem xét kỹ. (không tân ngữ → bị động)"],
+  ], "Đây là cách nhanh nhất cho câu chủ động/bị động: không cần dịch, chỉ cần xem có danh từ ngay sau chỗ trống hay không.", [
+    ["The marketing team ------- a new advertising campaign last week.", ["launched", "was launched", "has been launched", "is launched"], "Có tân ngữ (a new advertising campaign) → chủ động launched."],
+    ["The new safety rules ------- to all staff on Monday.", ["were explained", "explained", "have explained", "are explaining"], "Không có tân ngữ, quy định được giải thích → bị động were explained."],
+    ["Ms. Kim ------- the conference schedule yesterday.", ["updated", "was updated", "has been updated", "is updated"], "Có tân ngữ (the conference schedule) → chủ động updated."],
+  ]),
+  lesson(24, "wordform", "Tính từ -ing hay -ed?", [
+    "-ing: mô tả vật/việc GÂY RA cảm xúc: an interesting book, a confusing map.",
+    "-ed: mô tả người CẢM THẤY: interested customers, confused visitors.",
+    "Ngoài cảm xúc: -ing là chủ động (rising prices = giá đang tăng), -ed là bị động (a revised schedule = lịch đã được sửa).",
+  ], [
+    ["The results were disappointing.", "Kết quả thật đáng thất vọng."],
+    ["Interested applicants should call Ms. Ito.", "Ứng viên quan tâm hãy gọi cô Ito."],
+    ["Please see the attached file.", "Vui lòng xem tệp đính kèm. (tệp ĐƯỢC đính kèm)"],
+  ], "Các cụm cố định hay gặp: attached file, enclosed document, experienced staff, qualified candidates, limited time, increasing demand, leading company.", [
+    ["------- candidates should send their résumés to the HR department.", ["Interested", "Interesting", "Interest", "Interestingly"], "Ứng viên CẢM THẤY quan tâm → Interested."],
+    ["Please review the ------- document and sign it.", ["enclosed", "enclosing", "enclose", "enclosure"], "Tài liệu ĐƯỢC gửi kèm → enclosed."],
+    ["Due to ------- demand, we have extended our opening hours.", ["increasing", "increased by", "increase", "increasingly"], "Nhu cầu đang tăng (chủ động, đang diễn ra) → increasing."],
+  ]),
+  lesson(25, "gerund", "Động từ + tân ngữ + to V; make/let/have + O + V", [
+    "V + O + to V: ask, allow, encourage, require, remind, invite, advise, expect, permit, urge (ask staff to arrive early).",
+    "Bị động tương ứng: be + V3 + to V (Staff are asked to arrive early).",
+    "make / let / have + O + V nguyên mẫu (let me know, have the technician check it). help + O + (to) V.",
+  ], [
+    ["We encourage all employees to attend the workshop.", "Chúng tôi khuyến khích mọi nhân viên tham dự hội thảo."],
+    ["Please let us know if you have any questions.", "Hãy cho chúng tôi biết nếu bạn có câu hỏi."],
+  ], "Sau let/make/have + O KHÔNG có to. Sau allow/ask/encourage + O PHẢI có to.", [
+    ["The new policy allows employees ------- from home twice a week.", ["to work", "working", "work", "worked"], "Allow + O + to V → to work."],
+    ["Guests are reminded ------- their room keys at the front desk.", ["to leave", "leaving", "leave", "left"], "Bị động be reminded + to V."],
+    ["Please have the receptionist ------- your parking ticket.", ["stamp", "to stamp", "stamping", "stamped"], "Have + người + V nguyên mẫu → stamp."],
+  ]),
+  lesson(26, "prep", "Giới từ chỉ vị trí và chuyển động", [
+    "across (băng qua, bên kia: across the street), along (dọc theo), through (xuyên qua), throughout (khắp, suốt: throughout the city, throughout the year).",
+    "between (giữa hai), among (giữa nhiều), opposite (đối diện), next to/beside (bên cạnh), behind (phía sau), within (bên trong phạm vi: within walking distance).",
+    "toward(s) (về phía), into (vào trong), out of (ra khỏi), past (đi qua).",
+  ], [
+    ["There is a bank across the street from the hotel.", "Có một ngân hàng ở bên kia đường đối diện khách sạn."],
+    ["The festival is held throughout the city.", "Lễ hội được tổ chức khắp thành phố."],
+  ], "Throughout = khắp/suốt (cả không gian lẫn thời gian). Through = xuyên qua (đi từ đầu này sang đầu kia).", [
+    ["Trees have been planted ------- the river.", ["along", "between", "among", "throughout of"], "Trồng dọc theo bờ sông → along."],
+    ["The hotel is ------- walking distance of the convention center.", ["within", "among", "through", "across"], "Cụm within walking distance of = trong khoảng đi bộ tới."],
+    ["Free Wi-Fi is available ------- the building.", ["throughout", "between", "along", "toward"], "Khắp tòa nhà → throughout."],
+  ]),
+  lesson(27, "sva", "Đại từ: chủ ngữ, tân ngữ, sở hữu, phản thân", [
+    "Chủ ngữ: I, you, he, she, it, we, they (đứng trước động từ).",
+    "Tân ngữ: me, you, him, her, it, us, them (sau động từ, sau giới từ).",
+    "Tính từ sở hữu + N: my, your, his, her, its, our, their. Đại từ sở hữu đứng một mình: mine, yours, his, hers, ours, theirs.",
+    "Phản thân: myself, yourself, himself, themselves… (chủ ngữ tự làm cho mình, hoặc by + -self = một mình).",
+  ], [
+    ["Ms. Lee completed the report by herself.", "Cô Lee tự mình hoàn thành báo cáo."],
+    ["Our prices are lower than theirs.", "Giá của chúng tôi thấp hơn giá của họ. (theirs = their prices)"],
+  ], "Trước danh từ → tính từ sở hữu (their office). Không có danh từ phía sau → đại từ sở hữu (theirs). Its (sở hữu) khác it's (it is).", [
+    ["The company announced ------- quarterly results on Monday.", ["its", "it's", "it", "itself"], "Trước danh từ results cần tính từ sở hữu → its."],
+    ["Mr. Ozawa prefers to handle client complaints -------.", ["himself", "him", "his", "he"], "Tự mình xử lý (cuối câu, nhấn mạnh) → himself."],
+    ["If you cannot find your manual, you may borrow -------.", ["mine", "my", "me", "myself"], "Không có danh từ phía sau, thay cho my manual → mine."],
+  ]),
+  lesson(28, "conj", "Đại từ quan hệ: who, which, that, whose", [
+    "who: thay cho người (làm chủ ngữ). which: thay cho vật. that: thay cho người hoặc vật (không dùng sau dấu phẩy).",
+    "whose + N: sở hữu (the client whose order was delayed).",
+    "whom: người làm tân ngữ (the candidate whom we interviewed), thường thay được bằng who/that.",
+  ], [
+    ["The employee who won the award has worked here for ten years.", "Nhân viên giành giải đã làm ở đây 10 năm."],
+    ["We contacted the customer whose package was lost.", "Chúng tôi đã liên hệ vị khách bị thất lạc kiện hàng."],
+  ], "Sau chỗ trống là danh từ (không có mạo từ) rồi tới động từ → whose. Sau dấu phẩy không dùng that.", [
+    ["Passengers ------- flights have been canceled may request a refund.", ["whose", "who", "which", "whom"], "Sau chỗ trống là danh từ flights (của hành khách) → whose."],
+    ["The printer, ------- was bought last year, has already broken down.", ["which", "that", "who", "whose"], "Vật, sau dấu phẩy → which (không dùng that)."],
+    ["Anyone ------- wants to join the trip should sign up by Friday.", ["who", "which", "whose", "whom"], "Người, làm chủ ngữ cho wants → who."],
+  ]),
+];

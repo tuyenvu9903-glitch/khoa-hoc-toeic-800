@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { errorClassSchema, toeicPartSchema } from "../domain/question";
-import { advanceProgress, studyAhead, DAY_TEST_PASS, initialProgress, markDayKindDone, markKindDone, VOCAB_TEST } from "../domain/progress";
+import { advanceProgress, studyAhead, DAY_TEST_PASS, GRAMMAR_LESSON, initialProgress, markDayKindDone, markKindDone, VOCAB_TEST } from "../domain/progress";
 import { reviewCard, type Grade } from "../domain/srs";
 
 export const STORAGE_KEY = "toeic800.state";
@@ -308,6 +308,12 @@ export function markMissionDone(state: AppState, dateKey: string, kind: string):
   const missionDone = current.includes(kind) ? state.missionDone : { ...state.missionDone, [dateKey]: [...current, kind] };
   const progress = markKindDone(state.progress, kind);
   return missionDone === state.missionDone && progress === state.progress ? state : { ...state, missionDone, progress };
+}
+
+/** The current day's grammar lesson has been studied: its Part 5 practice now counts for the day. */
+export function markGrammarLessonDone(state: AppState): AppState {
+  const progress = markKindDone(state.progress, GRAMMAR_LESSON);
+  return progress === state.progress ? state : { ...state, progress };
 }
 
 /** Open the next program day when the current one is finished and a new calendar day has begun. */

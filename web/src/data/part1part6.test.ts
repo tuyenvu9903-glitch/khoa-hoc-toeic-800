@@ -2,10 +2,11 @@ import { describe, expect, it } from "vitest";
 import { sceneIds } from "../components/Part1Scene";
 import { skillRows } from "./curriculum";
 import { dailyPlan, missionLink } from "./dailyPlan";
-import { PART1_SCENES, part1Items } from "./part1";
+import { PART1_SCENES, PHOTO_CREDITS, part1Items } from "./part1";
 import { BLANK_RE, PART6_SKILLS, fillBlanks, part6Sets } from "./part6";
 
 const skillByCode = new Map(skillRows.map((s) => [s.code, s]));
+const photoFiles = Object.keys(import.meta.glob("../../public/photos/*.jpg"));
 
 describe("Part 1 bank", () => {
   it("has unique ids, Part 1 skills, four distinct options and an explanation", () => {
@@ -18,9 +19,13 @@ describe("Part 1 bank", () => {
     }
   });
 
-  it("draws every scene it uses, and uses every scene it draws", () => {
+  it("has a photo file and a credit for every scene, and uses every scene", () => {
     expect(new Set(sceneIds)).toEqual(new Set(PART1_SCENES));
     expect(new Set(part1Items.map((i) => i.scene))).toEqual(new Set(PART1_SCENES));
+    for (const scene of PART1_SCENES) {
+      expect(photoFiles, scene).toContain(`../../public/photos/${scene}.jpg`);
+      expect(PHOTO_CREDITS[scene].url, scene).toMatch(/^https:\/\/unsplash\.com\/photos\//);
+    }
   });
 
   it("does not always put the answer in the same place", () => {

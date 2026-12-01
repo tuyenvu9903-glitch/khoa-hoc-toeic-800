@@ -2,8 +2,9 @@
 import { missionLink, planForDay } from "../data/dailyPlan";
 import { packByDay } from "../data/dayPacks";
 import { part1ForDay } from "../data/part1";
+import { lessonByDay } from "../data/grammar";
 import { PART5_SKILLS } from "../data/reading";
-import { dayTestPassed, isKindDone, requiredKinds, wordsForDay, type MissionKindTracked } from "../domain/progress";
+import { dayTestPassed, grammarLessonDone, isKindDone, requiredKinds, wordsForDay, type MissionKindTracked } from "../domain/progress";
 import { isDue } from "../domain/srs";
 import { errorsDue, type AppState } from "./state";
 
@@ -41,7 +42,7 @@ export function buildJourney(state: AppState, day = state.progress.day): Journey
 
   const detail: Record<MissionKindTracked, string> = {
     vocab: `${learned}/${words.length} từ mới · Test: ${dayTestPassed(state.progress, day) ? "đạt" : state.dayTests[String(day)] !== undefined ? `chưa đạt (${state.dayTests[String(day)]}%)` : "chưa làm"}${due > 0 ? ` · ${due} từ cần ôn` : ""}`,
-    grammar: pack ? `${pack.part5.length} câu Part 5 · ${skill}` : `Part 5 · ${skill}`,
+    grammar: `${grammarLessonDone(state.progress, day) ? "✓ " : ""}Bài: ${lessonByDay.get(day)?.title ?? skill} → ${pack ? `${pack.part5.length} câu Part 5` : "luyện Part 5"}`,
     listening: pack
       ? `${part1ForDay(day).length} tranh Part 1 + ${pack.part2.length} câu Part 2${pack.talk ? ` + 1 ${pack.talk.part === "3" ? "hội thoại" : "bài nói"}` : ""}`
       : `Part ${plan.listeningPart}`,

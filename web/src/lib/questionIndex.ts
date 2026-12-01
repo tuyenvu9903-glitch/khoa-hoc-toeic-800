@@ -3,6 +3,7 @@ import { dayPacks } from "../data/dayPacks";
 import { listeningSets, part2Items, type ListeningSet, type Part2Item } from "../data/listening";
 import { part1Items, type Part1Item, type Part1Scene } from "../data/part1";
 import { fillBlanks, part6Sets, type Part6Set } from "../data/part6";
+import { checkId, grammarLessons } from "../data/grammar";
 import { part5Items, part7Sets, type Part5Item, type Part7Set } from "../data/reading";
 import type { ScriptLine } from "./speech";
 
@@ -82,6 +83,9 @@ function fromPart7(s: Part7Set): IndexedQuestion[] {
 const all: IndexedQuestion[] = [
   ...part1Items.map(fromPart1),
   ...part6Sets.flatMap(fromPart6),
+  ...grammarLessons.flatMap((l) =>
+    l.checks.map((c, i) => ({ id: checkId(l.day, i), part: "5" as const, skill: l.skill, question: c.sentence, options: [...c.options], answer: c.answer, explainVi: c.explainVi })),
+  ),
   ...part2Items.map(fromPart2),
   ...listeningSets.flatMap(fromTalk),
   ...part5Items.map(fromPart5),

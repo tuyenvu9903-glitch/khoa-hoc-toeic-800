@@ -48,3 +48,15 @@ describe("Part 1 and Part 6 unlocking", () => {
     expect(part6Unlocked(first)).toBe(true);
   });
 });
+
+import { GRAMMAR_LESSON, grammarLessonDone, initialProgress, isKindDone, markKindDone } from "./progress";
+
+describe("grammar lesson gate", () => {
+  it("counts the grammar mission only after the day's lesson", () => {
+    const p = markKindDone({ ...initialProgress(), day: 3 }, "grammar");
+    expect(isKindDone(p, {}, 3, "grammar")).toBe(false);
+    const withLesson = markKindDone(p, GRAMMAR_LESSON);
+    expect(isKindDone(withLesson, {}, 3, "grammar")).toBe(true);
+    expect(grammarLessonDone(p, 2)).toBe(true);
+  });
+});

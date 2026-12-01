@@ -5,9 +5,11 @@ import { packByDay } from "../data/dayPacks";
 import { fillBlanks, PART6_SKILLS, part6Sets, type Part6Set } from "../data/part6";
 import { printedBlank } from "../domain/exam";
 import { PassageText } from "../components/PassageText";
+import { GrammarLessonView } from "../components/GrammarLessonView";
+import { grammarLessons, lessonByDay, type GrammarLesson } from "../data/grammar";
 import { shuffle, shuffleOptions } from "../domain/learn";
-import { firstGrammarDay, firstPart6Day, part6Unlocked, part7BankUnlocked, unlockedGrammar } from "../domain/progress";
-import { localDateKey, markMissionDone, recordAnswer } from "../lib/state";
+import { firstGrammarDay, firstPart6Day, grammarLessonDone, part6Unlocked, part7BankUnlocked, unlockedGrammar } from "../domain/progress";
+import { localDateKey, markGrammarLessonDone, markMissionDone, recordAnswer } from "../lib/state";
 import { CoachReaction, SessionResult as ResultCard, StartLine } from "../components/Voice";
 import { useCoach } from "../voice/useVoice";
 import { update, useAppState } from "../lib/store";
@@ -356,6 +358,15 @@ export function ReadingPage() {
   const bank6Open = part6Unlocked(day);
   const [params, setParams] = useSearchParams();
   const [mode, setMode] = useState<Mode>(null);
+  const lesson = lessonByDay.get(day);
+  const lessonDone = grammarLessonDone(state.progress, day);
+  // The day's grammar lesson comes first: Part 5 practice opens once it is studied.
+  const [lessonView, setLessonView] = useState<{ lesson: GrammarLesson; then: Mode } | null>(null);
+  const practice5 = (items: Part5Item[]) => {
+    const next: Mode = { kind: "p5", items };
+    if (lesson && !lessonDone) setLessonView({ lesson, then: next });
+    else setMode(next);
+  };
   const [result, setResult] = useState<(SessionResult & { kind: Kind }) | null>(null);
 
   // Deep links from the daily plan: /reading?today=p5|p7, /reading?part=5&skill=…, /reading?part=6|7
@@ -363,9 +374,10 @@ export function ReadingPage() {
     const today = params.get("today");
     const part = params.get("part");
     const skill = params.get("skill");
-    if (today === "p5" && pack) setMode({ kind: "p5", items: pack.part5 });
+    if (today === "p5" && pack) practice5(pack.part5);
     else if (today === "p7" && pack) setMode({ kind: "p7", sets: [pack.part7] });
-    else if (part === "5") setMode({ kind: "p5", items: pickPart5(skills, skill && skills.has(skill) ? skill : null) });
+    else if (part === "5") practice5(pickPart5(skills, skill && skills.has(skill) ? skill : null));
+    else if (params.get("lesson") && lesson) setLessonView({ lesson, then: null });
     else if (part === "6" && bank6Open) setMode({ kind: "p6", sets: shuffle(part6Sets).slice(0, PART6_SETS) });
     else if (part === "7" && bank7Open) setMode({ kind: "p7", sets: shuffle(part7Sets).slice(0, PART7_SETS) });
     // Run once on arrival.
@@ -388,11 +400,30 @@ export function ReadingPage() {
       <p className="mt-1 text-sm text-slate-500">Câu ngữ pháp và bài đọc mỗi ngày dùng từ vựng của ngày đó. Sai câu nào, Sổ lỗi ghi thù câu đó.</p>
       {mode !== null && <StartLine />}
 
+      {lessonView && (
+        <div className="mx-auto mt-5 max-w-3xl">
+          <GrammarLessonView
+            lesson={lessonView.lesson}
+            doneLabel={lessonView.then ? "Vào luyện Part 5 →" : "Xong"}
+            onExit={() => {
+              setLessonView(null);
+              exit();
+            }}
+            onDone={() => {
+              if (lessonView.lesson.day === day) update(markGrammarLessonDone);
+              const then = lessonView.then;
+              setLessonView(null);
+              if (then) setMode(then);
+              else exit();
+            }}
+          />
+        </div>
+      )}
       {mode?.kind === "p5" && <div className="mx-auto mt-5 max-w-3xl"><Part5Session items={mode.items} onDone={finish("p5")} onExit={exit} /></div>}
       {mode?.kind === "p6" && <div className="mt-5"><Part6Session sets={mode.sets} onDone={finish("p6")} onExit={exit} /></div>}
       {mode?.kind === "p7" && <div className="mt-5"><Part7Session sets={mode.sets} onDone={finish("p7")} onExit={exit} /></div>}
 
-      {mode === null && (
+      {mode === null && !lessonView && (
         <div className="mx-auto max-w-3xl">
           {result && (
             <ResultCard
@@ -402,6 +433,44 @@ export function ReadingPage() {
             />
           )}
 
+          {lesson && (
+            <section className="card mt-5 p-5">
+              <div className="flex items-start gap-3">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-p-blue text-xl" aria-hidden>📘</span>
+                <div className="flex-1">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Ngữ pháp hôm nay · Ngày {day}</p>
+                  <h2 className="mt-0.5 font-bold text-slate-900">{lesson.title}</h2>
+                  <p className="mt-1 text-sm text-slate-600">
+                    {lessonDone ? "✓ Đã học. Có thể xem lại bất cứ lúc nào." : "Học bài này và làm 3 câu kiểm tra nhanh trước, phần luyện Part 5 mới mở."}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <button onClick={() => { setResult(null); setLessonView({ lesson, then: null }); }} className={lessonDone ? "btn-ghost !py-1.5" : "btn-primary !py-1.5"}>
+                  {lessonDone ? "Xem lại bài" : "Học bài ngay"}
+                </button>
+                {day > 1 && (
+                  <select
+                    aria-label="Xem lại bài ngữ pháp cũ"
+                    className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-700"
+                    value=""
+                    onChange={(e) => {
+                      const old = lessonByDay.get(Number(e.target.value));
+                      if (old) setLessonView({ lesson: old, then: null });
+                    }}
+                  >
+                    <option value="">Xem lại bài cũ…</option>
+                    {grammarLessons
+                      .filter((l) => l.day < day)
+                      .map((l) => (
+                        <option key={l.day} value={l.day}>Ngày {l.day}: {l.title}</option>
+                      ))}
+                  </select>
+                )}
+              </div>
+            </section>
+          )}
+
           {pack && (
             <section className="card mt-5 border-brand-200 bg-brand-50 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-700">Bài hôm nay · Ngày {day} · {pack.theme}</p>
@@ -409,7 +478,7 @@ export function ReadingPage() {
                 <div className="rounded-xl bg-white p-4">
                   <h2 className="font-bold">✏️ Ngữ pháp (Part 5)</h2>
                   <p className="mt-1 text-sm text-slate-600">{pack.part5.length} câu điền từ, dùng từ vựng của hôm nay.</p>
-                  <button onClick={() => { setResult(null); setMode({ kind: "p5", items: pack.part5 }); }} className="btn-primary mt-3 !py-1.5">
+                  <button onClick={() => { setResult(null); practice5(pack.part5); }} className="btn-primary mt-3 !py-1.5">
                     Làm bài
                   </button>
                 </div>
@@ -434,7 +503,7 @@ export function ReadingPage() {
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <button onClick={() => setMode({ kind: "p5", items: pickPart5(skills, null) })} className="btn-primary !py-1.5">
+              <button onClick={() => practice5(pickPart5(skills, null))} className="btn-primary !py-1.5">
                 Trộn các dạng đã học
               </button>
               {PART5_SKILLS.map((sk) => {
@@ -444,7 +513,7 @@ export function ReadingPage() {
                     key={sk.code}
                     disabled={!open}
                     title={open ? undefined : `Mở từ Ngày ${firstGrammarDay(sk.code) ?? "?"}`}
-                    onClick={() => setMode({ kind: "p5", items: pickPart5(skills, sk.code) })}
+                    onClick={() => practice5(pickPart5(skills, sk.code))}
                     className="btn-ghost !py-1.5"
                   >
                     {open ? "" : "🔒 "}

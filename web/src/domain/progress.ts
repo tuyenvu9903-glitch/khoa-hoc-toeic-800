@@ -101,6 +101,17 @@ export function dayTestPassed(progress: Progress, day: number): boolean {
   return day < progress.day || (progress.done[String(day)] ?? []).includes(VOCAB_TEST);
 }
 
+/** Marker in `progress.done[day]` once that day's grammar lesson (and its quick check) is finished. */
+export const GRAMMAR_LESSON = "grammar_lesson";
+
+/**
+ * A day's grammar lesson is finished. As with the vocabulary test, days before the current one
+ * count as finished (they were completed before lessons existed, or could not be passed without it).
+ */
+export function grammarLessonDone(progress: Progress, day: number): boolean {
+  return day < progress.day || (progress.done[String(day)] ?? []).includes(GRAMMAR_LESSON);
+}
+
 /** Mark a kind done on a given day (not only the current one). */
 export function markDayKindDone(progress: Progress, day: number, kind: string): Progress {
   const key = String(day);
@@ -119,6 +130,8 @@ export function requiredKinds(plan: DayPlan): MissionKindTracked[] {
 export function isKindDone(progress: Progress, srs: Record<string, SrsCard>, day: number, kind: string): boolean {
   // Vocabulary counts only when the day's words are learned and its test is passed.
   if (kind === "vocab") return dayVocabDone(srs, day) && dayTestPassed(progress, day);
+  // Grammar counts only once the day's lesson is studied and its practice is done.
+  if (kind === "grammar") return grammarLessonDone(progress, day) && (progress.done[String(day)] ?? []).includes(kind);
   return (progress.done[String(day)] ?? []).includes(kind);
 }
 
