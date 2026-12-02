@@ -12,11 +12,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("W", "Hello, this is Maria from Westfield Home Goods, returning your call about case number 3381. We've reviewed your complaint about the scratched dining table. We're very sorry. A replacement will be delivered on Thursday between nine and noon, and the driver will take the damaged table away. Since this is the second problem with your order, we'll also give you a fifty-dollar store voucher. If Thursday doesn't suit you, please call our toll-free hotline to choose another time."),
     questions: [
       q("purpose", "Why is the speaker calling?", ["To respond to a complaint", "To advertise a sale", "To confirm a payment", "To request a review"],
-        "\"returning your call… We've reviewed your complaint\"."),
+        "\"returning your call… We've reviewed your complaint\" → trả lời một khiếu nại. Không quảng cáo đợt giảm giá, không xác nhận thanh toán hay xin đánh giá."),
       q("detail", "What will happen on Thursday?", ["A new table will be delivered.", "The store will close early.", "A technician will repair the table.", "The listener will pick up a voucher."],
-        "\"A replacement will be delivered on Thursday\"."),
-      q("next", "Why should the listener call the hotline?", ["To change the delivery time", "To cancel the order", "To get a refund", "To leave a review"],
-        "\"If Thursday doesn't suit you, please call… to choose another time\"."),
+        "\"A replacement will be delivered on Thursday\" → bàn mới được giao tới. Không ai sửa bàn cũ (tài xế mang bàn hỏng đi); không phải đi lấy phiếu mua hàng; không nhắc cửa hàng đóng sớm."),
+      q("detail", "Why should the listener call the hotline?", ["To change the delivery time", "To cancel the order", "To get a refund", "To leave a review"],
+        "\"If Thursday doesn't suit you, please call… to choose another time\" → gọi để đổi giờ giao. Không nhắc hủy đơn, hoàn tiền hay để lại đánh giá."),
     ],
   },
   {
@@ -24,11 +24,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("M", "Good evening, passengers on Flight 482 to Seoul. We're sorry, but this flight is overbooked. We're looking for two passengers who are willing to take tomorrow morning's flight instead. Volunteers will receive a hotel room for tonight, ground transportation to and from the hotel, and a three-hundred-dollar travel voucher. I know, I know, nobody likes to wait. If you're interested, please see an agent at the check-in counter before boarding begins at seven fifteen."),
     questions: [
       q("detail", "What problem does the speaker mention?", ["There are more passengers than seats.", "The flight has been canceled.", "The gate has changed.", "The weather is bad."],
-        "\"this flight is overbooked\"."),
+        "\"this flight is overbooked\" = bán quá số ghế (more passengers than seats). Chuyến bay không bị hủy, không đổi cổng; không nhắc thời tiết."),
       q("implied", "Why does the speaker say, \"I know, I know, nobody likes to wait\"?", ["To show he understands that the offer is inconvenient", "To apologize for a long delay", "To ask passengers to be patient during boarding", "To complain about the airline"],
-        "Hàm ý: anh ấy thông cảm rằng việc chờ đến sáng mai là bất tiện, dù có quà bù."),
+        "Hàm ý: anh ấy thông cảm rằng chờ tới sáng mai là bất tiện, dù có quà bù. Chuyến bay không bị trễ lâu; câu này không nói về lúc lên máy bay và anh không chê hãng."),
       q("next", "What should interested passengers do?", ["Talk to an agent before boarding", "Call the airline", "Go to the hotel", "Fill out a form online"],
-        "\"please see an agent at the check-in counter before boarding\"."),
+        "\"please see an agent at the check-in counter before boarding\" → gặp nhân viên trước giờ lên máy bay. Không bảo gọi hãng, đến khách sạn hay điền đơn online."),
     ],
   },
   {
@@ -37,11 +37,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("W", "Attention, shoppers. Our end-of-season clearance sale continues today. Everything in our home and kitchen department is half price until closing time. That includes pans, glassware, and small appliances. Members who show their loyalty card at the cash register will receive an extra ten percent off. And don't forget, gift wrapping is free on all purchases over fifty dollars. Thank you for shopping at Marlow's."),
     questions: [
       q("detail", "What is the announcement mainly about?", ["A sale", "A store closing", "A new product", "A job opening"],
-        "\"Our end-of-season clearance sale continues today\"."),
+        "\"Our end-of-season clearance sale continues today\" → đợt giảm giá. Cửa hàng không đóng cửa; không giới thiệu sản phẩm mới hay tuyển người."),
       q("graphic", "Look at the graphic. On which floor are the half-price items?", ["Floor 4", "Floor 1", "Floor 2", "Floor 3"],
-        "Giảm nửa giá ở \"home and kitchen department\" → tầng 4."),
+        "Giảm nửa giá ở \"home and kitchen department\" → tầng 4 theo bảng. Tầng 1–3 là mỹ phẩm, đồ nữ, đồ nam, không được nhắc trong thông báo."),
       q("detail", "How can members get an extra discount?", ["By showing a card", "By shopping online", "By spending over fifty dollars", "By using a coupon"],
-        "\"show their loyalty card at the cash register\"."),
+        "\"show their loyalty card at the cash register\" → xuất trình thẻ. Mua trên 50 đô chỉ được gói quà miễn phí; không nhắc mua online hay phiếu giảm giá."),
     ],
   },
   {
@@ -49,11 +49,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("M", "Thank you for calling Swift Parcel. Because of heavy snow, deliveries in the northern region are running one to two days behind schedule. If your package was due today, it is still en route and fully insured. You can check its status at any time by entering your tracking number on our website. To change a delivery address or to have your package held at a parcel locker, press one. For all other questions, please stay on the line for the next available agent."),
     questions: [
       q("detail", "What has caused delays?", ["Bad weather", "A computer problem", "A shortage of drivers", "A holiday"],
-        "\"Because of heavy snow\"."),
+        "\"Because of heavy snow\" → thời tiết xấu. Không nhắc lỗi máy tính, thiếu tài xế hay ngày lễ."),
       q("detail", "According to the message, how can callers check a package's status?", ["Online", "By e-mail", "At a post office", "By text message"],
-        "\"entering your tracking number on our website\"."),
-      q("next", "Why would a caller press one?", ["To change where a package is delivered", "To speak to a manager", "To file a complaint", "To pay a fee"],
-        "\"To change a delivery address or… parcel locker, press one\"."),
+        "\"entering your tracking number on our website\" → kiểm tra online. Không nhắc e-mail, bưu điện hay tin nhắn."),
+      q("detail", "Why would a caller press one?", ["To change where a package is delivered", "To speak to a manager", "To file a complaint", "To pay a fee"],
+        "\"To change a delivery address or… parcel locker, press one\" → đổi nơi giao hàng. Các câu hỏi khác thì giữ máy chờ nhân viên; không nhắc gặp quản lý, khiếu nại hay trả phí."),
     ],
   },
   {
@@ -62,11 +62,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("W", "Good morning, guests, and welcome to Bayside Resort. Please note that the sales workshop scheduled for this morning has moved to the Sunset Room because of a problem with the air conditioning. The board meeting this afternoon will now take place in that workshop's original room, which will be repaired by noon. We apologize for the inconvenience. Coffee and refreshments will be served outside both rooms. Please contact guest services if you need assistance."),
     questions: [
       q("detail", "Why has an event been moved?", ["Because of an equipment problem", "Because too many people registered", "Because of a wedding", "Because the speaker is late"],
-        "\"because of a problem with the air conditioning\"."),
+        "\"because of a problem with the air conditioning\" → thiết bị gặp sự cố. Không nói quá nhiều người đăng ký, đám cưới hay diễn giả đến trễ."),
       q("graphic", "Look at the graphic. Where will the board meeting be held?", ["Pearl Room", "Coral Room", "Ocean Hall", "Sunset Room"],
-        "Họp hội đồng chuyển sang phòng cũ của buổi workshop → Pearl Room."),
+        "Họp hội đồng chuyển sang phòng cũ của buổi workshop → Pearl Room. Sunset Room là phòng cũ của họp hội đồng, giờ dành cho workshop; Coral Room và Ocean Hall là lớp yoga và tiệc cưới."),
       q("detail", "What will be served outside the rooms?", ["Drinks and snacks", "A full lunch", "Breakfast", "Dinner"],
-        "\"Coffee and refreshments\"."),
+        "\"Coffee and refreshments\" = đồ uống và đồ ăn nhẹ (drinks and snacks). Không nhắc bữa trưa đầy đủ, bữa sáng hay bữa tối."),
     ],
   },
   {
@@ -74,11 +74,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("M", "Before we finish, a reminder about confidentiality. Next month we're relocating to new premises, and the details of the lease have not been made public yet. Everyone on this team has signed a non-disclosure agreement. Now, I've seen a few posts online about our move. I'm not saying who wrote them. But please, don't discuss the address or the rent with anyone outside the company until the official announcement on the fifteenth."),
     questions: [
       q("detail", "What will the company do next month?", ["Move to a new location", "Sign a new client", "Hire new staff", "Change its name"],
-        "\"Next month we're relocating to new premises\"."),
+        "\"Next month we're relocating to new premises\" → chuyển tới địa điểm mới. Không nhắc khách hàng mới, tuyển người hay đổi tên công ty."),
       q("implied", "Why does the speaker say, \"I'm not saying who wrote them\"?", ["He wants to warn people without blaming anyone", "He does not know what the posts said", "He wrote the posts himself", "He thinks the posts are helpful"],
-        "Hàm ý: nhắc nhở chung mà không chỉ trích cá nhân nào."),
+        "Hàm ý: nhắc nhở chung mà không chỉ trích cá nhân nào. Anh ấy biết các bài đăng nói về việc chuyển văn phòng; anh không tự viết và không cho rằng chúng có ích."),
       q("detail", "What will happen on the fifteenth?", ["An official announcement", "The lease will be signed", "A team party", "A training session"],
-        "\"until the official announcement on the fifteenth\"."),
+        "\"until the official announcement on the fifteenth\" → thông báo chính thức. Không nói ngày 15 ký hợp đồng thuê, có tiệc hay buổi đào tạo."),
     ],
   },
   {
@@ -86,11 +86,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("W", "Tired of heavy, noisy fans? Meet the AirLite Pro, the lightweight, portable fan that runs for twelve hours on one charge. It's energy-efficient, easy to clean, and folds flat to fit in any bag. Our customers say it's the best summer purchase they've ever made. Don't take our word for it. Visit any Halden store this weekend for a free demonstration, and receive a carrying case when you buy."),
     questions: [
       q("detail", "What product is being advertised?", ["A fan", "A bag", "A phone charger", "An air conditioner"],
-        "\"Meet the AirLite Pro, the lightweight, portable fan\"."),
+        "\"Meet the AirLite Pro, the lightweight, portable fan\" → quạt. Túi chỉ là chỗ quạt gấp gọn bỏ vào; không phải sạc điện thoại hay máy lạnh."),
       q("implied", "Why does the speaker say, \"Don't take our word for it\"?", ["To encourage listeners to try the product themselves", "To admit the advertisement may be wrong", "To ask listeners to write a review", "To explain a change in price"],
-        "Hàm ý: mời người nghe tự kiểm chứng → đến xem trình diễn miễn phí."),
+        "Hàm ý: mời người nghe tự kiểm chứng → đến xem trình diễn miễn phí. Người nói không thừa nhận quảng cáo sai, không xin viết đánh giá, không đổi giá."),
       q("detail", "What will customers receive with a purchase this weekend?", ["A carrying case", "A second fan", "A discount coupon", "Free delivery"],
-        "\"receive a carrying case when you buy\"."),
+        "\"receive a carrying case when you buy\" → túi đựng. Không nhắc quạt thứ hai, phiếu giảm giá hay giao hàng miễn phí."),
     ],
   },
   {
@@ -98,11 +98,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("M", "Hi, Rachel, it's Tom. I'm calling about the project timeline. The client has asked us to move the final presentation forward by one week, so the new due date is the twentieth. I know that's short notice. Could you allocate two more people to the design phase? Please let me know by the end of the day, because I need to confirm the new schedule with the client first thing tomorrow."),
     questions: [
       q("purpose", "What is the purpose of the call?", ["To discuss a schedule change", "To cancel a project", "To invite Rachel to a meeting", "To ask for a budget increase"],
-        "\"move the final presentation forward by one week\"."),
+        "\"move the final presentation forward by one week\" → bàn việc đổi lịch. Dự án không bị hủy; không mời họp hay xin tăng ngân sách."),
       q("detail", "What does the speaker ask Rachel to do?", ["Assign more staff to a task", "Give a presentation", "Call the client", "Extend a deadline"],
-        "\"allocate two more people to the design phase\"."),
+        "\"allocate two more people to the design phase\" = giao thêm người cho một phần việc (assign more staff). Tom tự xác nhận lịch với khách; hạn bị dời sớm hơn chứ không kéo dài."),
       q("detail", "When does the speaker need an answer?", ["By the end of the day", "By tomorrow afternoon", "By the twentieth", "By next week"],
-        "\"Please let me know by the end of the day\"."),
+        "\"Please let me know by the end of the day\" → trong hôm nay. Sáng mai là lúc Tom gọi khách; ngày 20 là hạn mới của dự án."),
     ],
   },
   {
@@ -110,11 +110,11 @@ export const part4More: ListeningSet[] = [
     lines: talk("W", "Good evening, everyone, and welcome to Olive Tree. Tonight's set menu includes a seasonal soup, a choice of grilled fish or roast chicken, and our homemade lemon cake. If you have any dietary restrictions, please tell your server and the kitchen staff will be happy to adjust your dish. One more thing. Our signature dish, the seafood pasta, sells out early every night. Finally, a service charge of ten percent will be added to all group bills."),
     questions: [
       q("detail", "Who most likely is the speaker?", ["A restaurant host", "A food critic", "A chef at a cooking class", "A tour guide"],
-        "\"welcome to Olive Tree… Tonight's set menu\"."),
+        "\"welcome to Olive Tree… Tonight's set menu\" → người đón khách ở nhà hàng. Không phải nhà phê bình, lớp dạy nấu ăn hay hướng dẫn viên."),
       q("implied", "What does the speaker imply when she says, \"Our signature dish… sells out early every night\"?", ["Listeners should order it soon if they want it.", "The dish is no longer on the menu.", "The kitchen is short of staff.", "The dish is very expensive."],
-        "Hàm ý: món này mau hết, ai muốn thì nên gọi sớm."),
+        "Hàm ý: món này mau hết, ai muốn thì nên gọi sớm. Món vẫn có trong thực đơn; không nhắc bếp thiếu người hay giá món."),
       q("detail", "What will be added to group bills?", ["A service charge", "A tip for the chef", "A tax refund", "A free dessert"],
-        "\"a service charge of ten percent will be added to all group bills\"."),
+        "\"a service charge of ten percent will be added to all group bills\" → phí dịch vụ. Không nhắc tiền boa cho đầu bếp, hoàn thuế hay tráng miệng miễn phí."),
     ],
   },
   {

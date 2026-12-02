@@ -289,7 +289,7 @@ export const weeks1to4: GrammarLesson[] = [
     ["Ms. Gomez has worked here ------- ten years.", ["for", "since", "during", "within"], "Khoảng thời gian (ten years) với hiện tại hoàn thành → for."],
   ]),
   lesson(20, "sva", "Chủ ngữ ghép: and, or, nor, as well as", [
-    "A and B → động từ số nhiều: The manager and her assistant ARE here.",
+    "A and B → thường là động từ số nhiều: The manager and her assistant ARE here. (Trừ khi A and B chỉ một người hay một thứ: The CEO and founder IS here.)",
     "Either A or B / Neither A nor B / not only A but also B → chia theo B (danh từ gần động từ nhất).",
     "A as well as B, A along with B, A together with B → chia theo A (B chỉ là phần thêm).",
   ], [
