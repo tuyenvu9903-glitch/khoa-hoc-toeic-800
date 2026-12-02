@@ -4,7 +4,11 @@
 # Enabled by `npm install` in web/ (prepare script) or: git config core.hooksPath .githooks
 # Skip once, on purpose only: git commit --no-verify
 root=$(git rev-parse --show-toplevel)
-git diff --cached --name-only -- web | grep -q . || exit 0
+staged=$(git diff --cached --name-only)
+if grep -qE '^(\.claude/hooks/|\.githooks/)' <<<"$staged"; then
+  bash "$root/.claude/hooks/test-hooks.sh" || { echo "✗ Commit bị chặn: test của hook đang fail."; exit 1; }
+fi
+grep -q '^web/' <<<"$staged" || exit 0
 
 . "$root/.claude/hooks/node.sh"; [ "$NODE_OK" = 1 ] || { echo "✗ Commit bị chặn: cần Node 22 để chạy check."; exit 1; }
 cd "$root/web" || exit 1

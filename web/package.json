@@ -13,6 +13,7 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm test && npm run build",
+    "test:hooks": "bash ../.claude/hooks/test-hooks.sh",
     "tts:export": "rolldown scripts/tts-export.ts --format esm --platform node -o node_modules/.tmp/tts-export.mjs && node node_modules/.tmp/tts-export.mjs",
     "vocab:export": "rolldown scripts/vocab-export.ts --format esm --platform node -o node_modules/.tmp/vocab-export.mjs && node node_modules/.tmp/vocab-export.mjs",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
