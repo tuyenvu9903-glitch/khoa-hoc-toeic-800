@@ -14,6 +14,7 @@ import { update } from "../../lib/store";
 import { CoachReaction, VerdictLine } from "../../components/Voice";
 import { useCoach } from "../../voice/useVoice";
 import { isTypingTarget, SpeakButton } from "./shared";
+import { Ipa, WordDetail } from "./WordDetail";
 import { mascotDone } from "../../voice/mascotVoice";
 
 /** After a correct answer: stay at least this long, and at most this long while Tám talks. */
@@ -175,6 +176,7 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
             <SpeakButton text={word.word} label="Nghe phát âm" autoPlay />
           </div>
         )}
+        {stage === 0 && <Ipa id={word.id} className="mt-1 block" />}
         {stage === 1 && <h2 className="mt-3 text-3xl font-bold text-brand-700">{word.meaningVi}</h2>}
         {stage === 2 && (
           <div className="mt-3 space-y-2">
@@ -271,7 +273,10 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
                 <p className="mt-1">
                   <strong>{word.word}</strong> ({word.pos}): {word.meaningVi}
                 </p>
-                <p className="mt-1 italic text-rose-800/80">"{word.example}"</p>
+                <div className="mt-3 rounded-lg bg-white/70 px-3 py-3">
+                  <Ipa id={word.id} className="mb-2 block" />
+                  <WordDetail word={word} brief />
+                </div>
                 <CoachReaction line={coach.line} className="mt-2" />
                 {mustRetype ? (
                   <form

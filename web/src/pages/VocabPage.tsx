@@ -13,6 +13,7 @@ import { DayTestSession } from "./vocab/DayTestSession";
 import { LearnSession } from "./vocab/LearnSession";
 import { TypingGame } from "./vocab/TypingGame";
 import { ShooterGame } from "./vocab/ShooterGame";
+import { WordDetail } from "./vocab/WordDetail";
 
 const LEARN_BATCH = 8;
 
@@ -105,6 +106,8 @@ export function VocabPage() {
   const [mode, setMode] = useState<Mode>(null);
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState<VocabTopic | "all">("all");
+  // The word whose details are open in the list (one at a time).
+  const [openId, setOpenId] = useState<string | null>(null);
   const now = new Date();
   const day = state.progress.day;
   // Only words of days already reached are open; earlier days' leftovers come first.
@@ -263,14 +266,32 @@ export function VocabPage() {
                 ))}
               </select>
             </div>
-            <ul className="card mt-3 divide-y divide-slate-100 overflow-hidden">
+            <p className="mt-2 text-xs text-slate-500">
+              Bấm vào một từ để xem phát âm, câu ví dụ có dịch, họ từ, cụm hay đi kèm và Part TOEIC hay gặp.
+            </p>
+            <ul className="card mt-2 divide-y divide-slate-100 overflow-hidden">
               {list.map((w) => {
                 const st = statusOf(w, state, now);
+                const isOpen = openId === w.id;
                 return (
-                  <li key={w.id} className="flex items-center gap-3 px-4 py-2.5 text-sm transition hover:bg-brand-50/60">
-                    <span className="w-36 shrink-0 font-semibold">{w.word} <span className="text-xs font-normal text-slate-400">{w.pos}</span></span>
-                    <span className="min-w-0 flex-1 truncate text-slate-600">{w.meaningVi}</span>
-                    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${st.style}`}>{st.label}</span>
+                  <li key={w.id} className={isOpen ? "bg-brand-50/40" : undefined}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenId(isOpen ? null : w.id)}
+                      aria-expanded={isOpen}
+                      aria-controls={`word-${w.id}`}
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm transition hover:bg-brand-50/60"
+                    >
+                      <span className="w-36 shrink-0 font-semibold">{w.word} <span className="text-xs font-normal text-slate-400">{w.pos}</span></span>
+                      <span className={`min-w-0 flex-1 text-slate-600 ${isOpen ? "" : "truncate"}`}>{w.meaningVi}</span>
+                      <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${st.style}`}>{st.label}</span>
+                      <span className={`hidden shrink-0 text-slate-400 transition sm:inline ${isOpen ? "rotate-180" : ""}`} aria-hidden>▾</span>
+                    </button>
+                    {isOpen && (
+                      <div id={`word-${w.id}`} className="px-4 pb-4 pt-1">
+                        <WordDetail word={w} />
+                      </div>
+                    )}
                   </li>
                 );
               })}

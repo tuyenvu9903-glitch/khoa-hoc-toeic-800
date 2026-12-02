@@ -72,15 +72,28 @@ export function matchTyped(input: string, answer: string): "exact" | "close" | "
 }
 
 /** Hide the target word in its example sentence (also catches simple inflections). */
-export function blankExample(example: string, word: string): { text: string; blanked: boolean } {
+/** Where the word (or an inflected form of it: "approved" for "approve") occurs in the example. */
+function findWord(example: string, word: string): { index: number; length: number } | null {
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const exact = new RegExp(`\\b${esc(word)}\\b`, "i");
-  if (exact.test(example)) return { text: example.replace(exact, "_____"), blanked: true };
+  const exact = new RegExp(`\\b${esc(word)}\\b`, "i").exec(example);
+  if (exact) return { index: exact.index, length: exact[0].length };
   const stem = word.split(" ")[0]!.slice(0, Math.max(4, word.split(" ")[0]!.length - 2));
-  const loose = new RegExp(`\\b${esc(stem)}\\w*`, "i");
-  return loose.test(example)
-    ? { text: example.replace(loose, "_____"), blanked: true }
+  const loose = new RegExp(`\\b${esc(stem)}\\w*`, "i").exec(example);
+  return loose ? { index: loose.index, length: loose[0].length } : null;
+}
+
+export function blankExample(example: string, word: string): { text: string; blanked: boolean } {
+  const hit = findWord(example, word);
+  return hit
+    ? { text: example.slice(0, hit.index) + "_____" + example.slice(hit.index + hit.length), blanked: true }
     : { text: example, blanked: false };
+}
+
+/** The example split around the word, to show it in bold: [before, word as written, after]. */
+export function markWord(example: string, word: string): [string, string, string] {
+  const hit = findWord(example, word);
+  if (!hit) return [example, "", ""];
+  return [example.slice(0, hit.index), example.slice(hit.index, hit.index + hit.length), example.slice(hit.index + hit.length)];
 }
 
 /** Learn mode: every word passes 3 stages: EN→VI choice, VI→EN choice, then typing it. */
