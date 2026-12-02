@@ -18,9 +18,23 @@ npm run dev        # http://localhost:5173
 npm run typecheck
 npm test           # vitest
 npm run build      # tsc -b && vite build → web/dist
+npm run check      # all three, the same gate as CI
 ```
 
-Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all pass.
+Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all pass (`npm run check`).
+Node 22 is required (`web/.nvmrc`, `engines`): Vitest 5 crashes on Node 20 (`Map.groupBy`). Run `nvm use` in `web/`.
+
+## Harness (Claude Code hooks, `.claude/settings.json`)
+
+- After every Edit/Write of a `web/src/**/*.ts(x)` file, `.claude/hooks/related-tests.sh` runs the tests that
+  import that file (`vitest related`) and feeds failures back at once.
+- Before a turn ends, `.claude/hooks/verify-on-stop.sh` runs typecheck + the whole suite if `web/` changed
+  since the last green run (fingerprint in `web/node_modules/.tmp/verify-stamp`); a failure blocks the stop.
+- Both switch to Node 22 through nvm (`.claude/hooks/node.sh`). The build is left to `npm run check` and CI.
+- Git `pre-commit` (`.githooks/pre-commit`, enabled by `npm install` through the `prepare` script, which sets
+  `core.hooksPath`): a commit that touches `web/` runs `npm run check` and is refused if it fails. It checks the
+  working tree, not only the staged part. `git commit --no-verify` skips it; don't use that to get past red tests.
+- When a hook reports a failing content test, fix the content, not the test (docs/HANDOFF.md).
 
 ## Layout
 
