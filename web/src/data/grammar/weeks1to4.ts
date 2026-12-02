@@ -52,7 +52,7 @@ export const weeks1to4: GrammarLesson[] = [
   lesson(3, "tense", "Hiện tại đơn, hiện tại tiếp diễn, hiện tại hoàn thành", [
     "Hiện tại đơn: S + V(s/es). Thói quen, sự thật, lịch trình. Dấu hiệu: every day, usually, always, often.",
     "Hiện tại tiếp diễn: S + am/is/are + V-ing. Đang xảy ra hoặc tạm thời. Dấu hiệu: now, currently, at the moment, this week.",
-    "Hiện tại hoàn thành: S + have/has + V3. Việc đã xảy ra và còn liên quan tới hiện tại. Dấu hiệu: since, for, already, yet, recently, so far.",
+    "Hiện tại hoàn thành: S + have/has + V3. Việc đã xảy ra và còn liên quan tới hiện tại. Dấu hiệu: since, for, already, yet, recently, so far (riêng recently cũng hay đi với quá khứ đơn: We recently opened a branch).",
   ], [
     ["The shuttle bus leaves every 20 minutes.", "Xe đưa đón chạy 20 phút một chuyến. (lịch trình → hiện tại đơn)"],
     ["Our team is currently reviewing the applications.", "Nhóm chúng tôi hiện đang xem xét hồ sơ."],
@@ -107,7 +107,7 @@ export const weeks1to4: GrammarLesson[] = [
     ["Our office is on the fifth floor.", "Văn phòng chúng tôi ở tầng năm."],
   ], "Ngày cụ thể kèm buổi vẫn dùng on: on Monday morning (không phải in Monday morning).", [
     ["The new store will open ------- March 3.", ["on", "in", "at", "by the"], "Ngày cụ thể (March 3) → on."],
-    ["Please leave your keys ------- the reception desk.", ["at", "on", "in", "to"], "Một điểm cụ thể (quầy lễ tân) → at."],
+    ["All visitors must sign in ------- the reception desk.", ["at", "on", "in", "to"], "Một điểm cụ thể nơi khách làm thủ tục (quầy lễ tân) → at. On là nằm trên mặt quầy, in là ở bên trong, to chỉ hướng đi tới; không hợp với sign in."],
     ["The company was founded ------- 1998.", ["in", "on", "at", "for"], "Năm → in."],
   ]),
   lesson(6, "conj", "Liên từ hay giới từ?", [
@@ -164,7 +164,7 @@ export const weeks1to4: GrammarLesson[] = [
   ]),
   lesson(10, "tense", "Quá khứ đơn, hiện tại hoàn thành và tương lai", [
     "Quá khứ đơn: S + V2/ed. Việc đã xong ở thời điểm xác định: yesterday, last week, in 2020, two days ago.",
-    "Hiện tại hoàn thành: không có thời điểm xác định, hoặc kéo dài tới nay: already, yet, recently, since, for.",
+    "Hiện tại hoàn thành: không có thời điểm xác định, hoặc kéo dài tới nay: already, yet, recently, since, for (riêng recently cũng hay đi với quá khứ đơn).",
     "Tương lai: will + V (quyết định, dự đoán, lời hứa); be going to + V (dự định); hiện tại tiếp diễn cho kế hoạch đã sắp xếp.",
   ], [
     ["We hired three new engineers last month.", "Tháng trước chúng tôi tuyển 3 kỹ sư mới."],
@@ -195,7 +195,7 @@ export const weeks1to4: GrammarLesson[] = [
     ["Ms. Tran is in charge of the hiring process.", "Cô Trần phụ trách quy trình tuyển dụng."],
     ["The project was finished ahead of schedule.", "Dự án hoàn thành trước tiến độ."],
   ], "On time = đúng giờ đã hẹn; in time = kịp (trước khi quá muộn). Under construction = đang xây, không phải in construction.", [
-    ["I am writing ------- behalf of the hiring committee.", ["on", "in", "at", "for"], "Cụm cố định on behalf of = thay mặt."],
+    ["I am writing ------- behalf of the hiring committee.", ["on", "by", "at", "for"], "Cụm cố định on behalf of = thay mặt."],
     ["The new library is still ------- construction.", ["under", "in", "on", "at"], "Cụm cố định under construction = đang xây dựng."],
     ["Mr. Ali is responsible ------- training new staff.", ["for", "of", "to", "with"], "Responsible for + N/V-ing."],
   ]),
