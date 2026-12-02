@@ -69,7 +69,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   7: {
-    headline: "Chỗ trống đứng **trước danh từ**, hoặc **sau be / remain / become / seem** → tính từ.",
+    headline: "Chỗ trống đứng **trước danh từ** (trừ danh từ ghép), hoặc **sau be / remain / become / seem** → tính từ.",
     tips: t(
       ["remain / become / seem / stay / look + ___", "**Tính từ** (không phải -ly)", "Prices remained **stable**.", "Prices remained stably. ✗"],
       ["very / highly / extremely + ___ + danh từ", "**Tính từ**", "a highly **effective** speech", "a highly effectively speech ✗"],
