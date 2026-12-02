@@ -29,7 +29,7 @@ Phase 1: kiến trúc. Phase 2: lộ trình 56 ngày + Dashboard "Hôm nay tôi 
 
 ## Chạy trên máy (khi sửa code)
 
-Cần Node.js 20+.
+Cần Node.js 22 trở lên (`web/.nvmrc`; trong `web/` chạy `nvm use`). Vitest 5 không chạy được trên Node 20.
 
 ```bash
 cd web
