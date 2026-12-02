@@ -3,14 +3,19 @@
   "private": true,
   "version": "0.3.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
+    "check": "npm run typecheck && npm test && npm run build",
     "tts:export": "rolldown scripts/tts-export.ts --format esm --platform node -o node_modules/.tmp/tts-export.mjs && node node_modules/.tmp/tts-export.mjs",
-    "vocab:export": "rolldown scripts/vocab-export.ts --format esm --platform node -o node_modules/.tmp/vocab-export.mjs && node node_modules/.tmp/vocab-export.mjs"
+    "vocab:export": "rolldown scripts/vocab-export.ts --format esm --platform node -o node_modules/.tmp/vocab-export.mjs && node node_modules/.tmp/vocab-export.mjs",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.7",
