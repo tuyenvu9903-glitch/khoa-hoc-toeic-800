@@ -1,24 +1,28 @@
-# Handoff: where the content work stands (2026-12-01)
+# Handoff: where the content work stands (2026-12-02)
 
-Read this before continuing the content work. Then read `CLAUDE.md` (layout and rules) and
-`docs/P1_GRAMMAR_AUDIT.md` (grammar coverage).
+Read this before continuing the content work. Then read `CLAUDE.md` (layout and rules), `docs/HARNESS.md` (the
+automatic checks) and `docs/P1_GRAMMAR_AUDIT.md` (grammar coverage).
 
-## Branches
+## State of `main`
 
-| Branch | What | State |
-|---|---|---|
-| `p0-content-accuracy` | P0: absolute rules softened, bad distractors fixed, words moved to fitting days | **Merged** into `main` (PR #1, `bebad7f`) |
-| `p0-1-content-accuracy` | P0.1: SVA "of" rules (day 4 table), day 14 tip, Part 5 items with two valid readings, compatibility fix for the word schedule, regression tests | Pushed, **not merged**. Based on P0 |
-| `p1-learning-content` | P1: practice library (collocations, word families, Part 5 in context), 28 tip boxes reviewed, extra lessons 101–103 | Pushed, **not merged**. Based on P0.1, so its PR also contains P0.1 |
+Everything below is merged; there are no open content branches.
 
-Merge in this order: P0.1, then P1. Neither changes the saved-state format in a breaking way (see below).
-`gh` is not installed on the owner's machine: open PRs from the GitHub "pull/new/<branch>" link.
+| PR | What |
+|---|---|
+| #1 | P0: absolute rules softened, bad distractors fixed, words moved to fitting days |
+| #2 | P0.1 + P1: SVA "of" rules, single-reading Part 5 items, practice library (collocations, word families, Part 5 in context), 28 tip boxes, extra lessons 101–103 |
+| #3 | Word details for all 2,001 words (`vocabDetails/`: translation, family, collocations, synonyms/antonyms, level, Parts, IPA from CMUdict), `questionQuality.test.ts`, first harness (hooks, pre-commit, Node 22) |
+| #4 | Harness part 2: `.claude/rules/`, `content-reviewer` agent, guard hooks, hook tests |
+| #5 | Word details shown on the vocabulary page and after a wrong answer in a lesson |
 
-## Checks to run (inside `web/`)
+Work on a branch and open a PR (`.claude/rules/git-workflow.md`, also for GitHub account issues).
 
-`npm run typecheck`, `npm test` (577 tests on `p1-learning-content`), `npm run build`. The content guards are
-`src/data/p0Content.test.ts` and `src/data/p1Content.test.ts`. If one fails, fix the content, not the test,
-unless the test is clearly wrong; say which in the commit.
+## Checks to run (inside `web/`, Node 22)
+
+`npm run check` (typecheck + 593 tests + build; the git pre-commit hook runs it too). The content guards are
+`src/data/p0Content.test.ts`, `p1Content.test.ts`, `questionQuality.test.ts`, `vocabularyQuality.test.ts` and
+`vocabDetails/details.test.ts`. If one fails, fix the content, not the test, unless the test is clearly wrong; say
+which in the commit.
 
 ## Rules learned the hard way (keep them)
 
@@ -38,16 +42,18 @@ unless the test is clearly wrong; say which in the commit.
   keys, schedule). Do not regenerate the fixture to make a test pass.
 - **Saved state:** `STATE_VERSION` stays 1. New fields must be optional with a `.default()` (P1 added
   `library`); never rename or remove a field, a vocabulary id or a skill code.
-- **No regex lookbehind** (`(?<=`, `(?<!`): older iPhone Safari fails to load the whole app.
+- **No regex lookbehind**: older iPhone Safari fails to load the whole app (tested by `src/compat.test.ts`).
 - **Original content only.** Nothing copied from ETS, Study4, other sites or books.
-- Stage only `web/`, `docs/`, `CLAUDE.md` (never `git add -A`; `api/` and `docker-compose.yml` stay as they are).
+- Stage named paths only (`web docs .claude .githooks .github CLAUDE.md …`), never `git add -A`; `api/` and
+  `docker-compose.yml` stay as they are.
 
 ## Open work, in suggested order
 
 1. **Tip boxes for days 29–56.** `lessonTips` only covers days 1–28 (the test `has a tip box for exactly
    days 1-28` must be widened when you add them). Same format: headline + rows with `ex` and `bad`, no
    contradiction with the lesson.
-2. **Link the library to the day plan.** A day's words do not point to their collocations or word family yet.
+2. **Link the library to the day plan.** Each word now shows its own family and collocations (from
+   `vocabDetails`, PR #5), but a day's words do not point to the library exercises yet.
    For example, show "Collocation hôm nay" on the vocabulary step when a day's word appears in `collocations`
    (match on `key` / `phrase`), or add a `day` field to collocations.
 3. **More library content**, same quality bar: about 90 collocations and 30 families now. Good next topics:
