@@ -29,7 +29,8 @@ Node 22 is required (`web/.nvmrc`, `engines`): Vitest 5 crashes on Node 20 (`Map
 - More rules load from `.claude/rules/`: `content.md` (only for `web/src/data`, `web/src/voice`), `git-workflow.md`
   (branches, staging, GitHub accounts), `security.md`. Agent `content-reviewer`: ask it to check new or changed
   content before finishing.
-- Hooks in `.claude/settings.json`, tested by `npm run test:hooks`. `session-start.sh` prints branch, Node,
+- Hooks in `.claude/settings.json`, tested by `npm run test:hooks` (also checks that settings.json points to existing
+  executable scripts). They read JSON with node through `.claude/hooks/lib.sh`, so they do not need jq. `session-start.sh` prints branch, Node,
   pre-commit and gh account state; `pre-edit.sh` refuses edits to `api/`, `docker-compose.yml`, `web/dist`,
   the legacy fixture, `package-lock.json` and any regex lookbehind; `pre-bash.sh` refuses `git add -A`/`.`,
   `--no-verify` and force-push.

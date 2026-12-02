@@ -3,8 +3,9 @@
 # changed since the last green run. On failure, exit 2: Claude cannot stop and
 # gets the errors to fix. Runs once per stop (stop_hook_active) to avoid loops.
 root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
-input=$(cat)
-[ "$(printf '%s' "$input" | jq -r '.stop_hook_active // false')" = "true" ] && exit 0
+HOOK_INPUT=$(cat)
+. "$root/.claude/hooks/lib.sh"
+[ "$(hook_field stop_hook_active)" = "true" ] && exit 0
 
 cd "$root" || exit 0
 # Fingerprint of the working tree under web/ (tracked diff + untracked files).
