@@ -10,6 +10,8 @@ import { bonusLessons } from "./grammar/bonus";
 import { skillRows } from "./curriculum";
 import { part5Items, part5SkillLabel } from "./reading";
 import { dayPacks } from "./dayPacks";
+import { singlePassages } from "./readingMore/single";
+import { part4More } from "./listeningMore/part4";
 import { collocationQuiz, contextQuiz, countMarks, familyQuiz, libraryIdOf, libraryQuestions, reviewQuiz } from "../lib/library";
 import { questionById } from "../lib/questionIndex";
 import { emptyState, recordAnswer, recordLibraryAnswer, setLibraryStatus } from "../lib/state";
@@ -313,5 +315,33 @@ describe("library integration: marks, review list and the error notebook", () =>
     expect(countMarks(s, wordFamilies.map((f) => f.id))).toEqual({ total: 30, learned: 1, review: 0 });
     s = setLibraryStatus(s, id, null);
     expect(s.library[id]).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------- days 15–28 review
+
+describe("days 15–28: tips state tendencies, items keep one reading", () => {
+  const pick = (day: number, see: RegExp) => lessonTips[day]!.tips.find((t) => see.test(t.see))!.pick;
+
+  it("tip rows name their exceptions", () => {
+    expect(pick(15, /^Vế còn lại/)).toMatch(/mệnh lệnh/); // "please return…" is not will + V
+    expect(pick(16, /^hire \/ contact/)).toMatch(/^Thường là/); // contact customer service
+    expect(lessonTips[19]!.tips.map((t) => t.see).join(" ")).toMatch(/kéo dài suốt khoảng đó/); // vs within + 24 hours
+    expect(pick(20, /^A and B/)).toMatch(/CEO and founder/);
+    expect(lessonByDay.get(20)!.points[0]).toMatch(/CEO and founder/);
+    expect(pick(24, /demand/)).toMatch(/increased demand/);
+    expect(lessonTips[28]!.headline).toMatch(/không có the \/ a/); // "the report that the manager wrote"
+  });
+
+  it("day 20 insert sentence points back to the backlog", () => {
+    const q = singlePassages.find((s) => s.id === "p7-d20")!.questions.find((x) => x.skill === "R.P7.insert")!;
+    expect(q.question).toMatch(/this backlog/);
+  });
+
+  it("questions about details are not tagged as 'what happens next'", () => {
+    for (const id of ["p4-d15", "p4-d20"]) {
+      const set = part4More.find((s) => s.id === id)!;
+      expect(set.questions.filter((x) => /^Why (should|would)/.test(x.question)).map((x) => x.skill), id).toEqual(["L.P4.detail"]);
+    }
   });
 });

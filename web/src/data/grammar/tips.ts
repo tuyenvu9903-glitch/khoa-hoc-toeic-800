@@ -151,14 +151,14 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     tips: t(
       ["as soon as / when / before / after / until + người/vật + ___", "**Hiện tại**: V, V-s hoặc is + V3", "as soon as the order **arrives**", "as soon as the order will arrive ✗"],
       ["if + người/vật + ___ (điều kiện có thể xảy ra)", "**Hiện tại**", "If the weather **is** good, …", "If the weather will be good, … ✗"],
-      ["Vế còn lại của câu (không có when/if)", "**will + V**", "we **will call** you", "we call you (khi nói lời hứa cho tương lai, will tự nhiên hơn)"],
+      ["Vế còn lại của câu (không có when/if)", "Thường là **will + V** (hoặc câu mệnh lệnh: please return…)", "we **will call** you", "we call you (khi nói lời hứa cho tương lai, will tự nhiên hơn)"],
       ["Đáp án \"will + V\" ngay sau when / as soon as / before / if (nghĩa \"khi\", \"nếu\")", "Thường là **bẫy**: dùng hiện tại. Ngoại lệ: when/if mở mệnh đề danh từ (biết/hỏi \"khi nào\", \"liệu có\")", "I wonder if it **will** rain ✓", "as soon as it will arrive ✗"],
     ),
   },
   16: {
     headline: "Hai đáp án đều là danh từ? Hỏi: chỗ trống cần **NGƯỜI** hay **VIỆC**?",
     tips: t(
-      ["hire / contact / an experienced + ___", "**Người**: đuôi -er, -or, -ant, -ee, -ist", "hire an **accountant**", "hire an accounting ✗"],
+      ["hire / contact / an experienced + ___", "Thường là **người**: đuôi -er, -or, -ant, -ee, -ist", "hire an **accountant**", "hire an accounting ✗"],
       ["submit / review / approve / fill out + ___", "**Việc, giấy tờ**: đuôi -tion, -ment, -ance", "submit an **application**", "submit an applicant ✗"],
       ["___ + was/is… (nói chung về việc tham gia, sự giám sát)", "**Danh từ chỉ việc**", "**Attendance** was high.", "Attendee was high. ✗"],
       ["each / every + ___ + will receive / must sign… (ai đó nhận, làm)", "Thường là **người**", "Each **participant** will receive a badge.", "Each participation will receive a badge. ✗"],
@@ -187,7 +187,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     tips: t(
       ["submit / finish / arrive / complete + ___ + mốc", "**by**", "submit **by** Friday", "submit until Friday ✗"],
       ["stay / remain / wait / be closed + ___ + mốc", "**until**", "closed **until** Monday", "closed by Monday ✗ (nghĩa khác: đóng cửa trước thứ Hai)"],
-      ["___ + khoảng thời gian (three years, two weeks)", "**for**", "**for** ten years", "since ten years ✗"],
+      ["___ + khoảng thời gian, việc kéo dài suốt khoảng đó (worked … three years)", "**for**", "**for** ten years", "since ten years ✗"],
       ["___ + mốc bắt đầu (2020, January, last year)", "**since**", "**since** 2020", "for 2020 ✗"],
       ["___ + 24 hours / five days (trong vòng)", "**within**", "**within** 24 hours", "during 24 hours (nghĩa \"suốt\", không phải \"trong vòng\")"],
       ["___ + sự kiện (the meeting, the flight)", "**during**", "**during** the meeting", "while the meeting ✗"],
@@ -196,7 +196,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
   20: {
     headline: "**A and B** (nối bằng and) → thường số nhiều, trừ khi đi sau each / every. **or / nor** → chia theo danh từ **gần nhất**. **as well as / along with** → chia theo danh từ **đầu**.",
     tips: t(
-      ["A and B + ___", "**Số nhiều**: are / have / V", "The report and the budget **are** ready.", "The report and the budget is ready. ✗"],
+      ["A and B + ___", "Thường là **số nhiều**: are / have / V (trừ khi A and B là một người, một thứ: The CEO and founder **is**…)", "The report and the budget **are** ready.", "The report and the budget is ready. ✗"],
       ["Either A or B / Neither A nor B + ___", "Chia theo **B**", "Neither the staff nor the manager **was** told.", "Neither the staff nor the manager were told. ✗ (văn viết)"],
       ["A, as well as / along with / together with B, + ___", "Chia theo **A**", "The CEO, along with two directors, **is** here.", "The CEO, along with two directors, are here. ✗"],
       ["Each / Every + A and B", "**Số ít**", "Every desk and chair **is** new.", "Every desk and chair are new. ✗"],
@@ -236,7 +236,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
       ["___ + người (customers, staff, applicants), nói cảm giác/trạng thái của họ", "**-ed**: interested, satisfied, qualified, experienced", "**interested** applicants", "interesting applicants (= ứng viên thú vị, sai ý \"quan tâm\")"],
       ["___ + vật/việc (results, news, trip)", "**-ing**: interesting, disappointing, exciting", "**disappointing** results", "disappointed results ✗"],
       ["___ + file / document (được gửi kèm, được sửa)", "**-ed**: attached, enclosed, revised", "the **attached** file", "the attaching file ✗"],
-      ["___ + demand / prices (đang tăng)", "**-ing**: increasing, rising, growing", "**rising** prices", "risen prices ✗"],
+      ["___ + demand / prices (đang tăng)", "Thường là **-ing**: increasing, rising, growing (increased demand cũng đúng: nhu cầu đã tăng)", "**rising** prices", "risen prices ✗"],
     ),
   },
   25: {
@@ -269,7 +269,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     ),
   },
   28: {
-    headline: "Người → **who** (hoặc that). Vật → **which** (hoặc that). Sau chỗ trống là **danh từ** rồi tới động từ → **whose**.",
+    headline: "Người → **who** (hoặc that). Vật → **which** (hoặc that). Sau chỗ trống là **danh từ không có the / a** (thuộc về người, vật đứng trước) rồi tới động từ → **whose**.",
     tips: t(
       ["người + ___ + động từ", "**who**", "the woman **who** called", "the woman which called ✗"],
       ["vật + ___ + động từ", "**which / that**", "the printer **which** broke", "the printer who broke ✗"],
