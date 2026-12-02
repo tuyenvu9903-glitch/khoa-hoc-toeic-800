@@ -13,8 +13,8 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     headline: "4 đáp án cùng gốc, chỉ khác đuôi → **KHÔNG dịch**. Chỉ nhìn từ đứng ngay trước và ngay sau chỗ trống.",
     tips: t(
       ["the / a / your / their / its + ___ (sau chỗ trống chưa có danh từ nào)", "**Danh từ** (đuôi -tion, -ment, -ness, -ity, -ance)", "the **decision**, their **payment**", "the decide ✗ · their pay ✗ (pay là động từ ở đây)"],
-      ["___ + danh từ (chỗ trống đứng ngay trước một danh từ)", "**Tính từ** (đuôi -ive, -ful, -able, -al, -ous)", "a **careful** driver, the **annual** report", "a carefully driver ✗"],
-      ["is / are / was / be + ___ (rồi hết câu, hoặc + than)", "**Tính từ**", "The printer is **reliable**.", "The printer is reliably. ✗"],
+      ["___ + danh từ (chỗ trống đứng ngay trước một danh từ)", "Thường là **tính từ** (đuôi -ive, -ful, -able, -al, -ous). Đôi khi là danh từ đứng trước danh từ: a **sales** report (Ngày 36)", "a **careful** driver, the **annual** report", "a carefully driver ✗"],
+      ["is / are / was / be + ___ (rồi hết câu, hoặc + than)", "**Tính từ** nếu nói chủ ngữ thế nào; **V3** nếu chủ ngữ bị người khác tác động (bị động, Ngày 9)", "The printer is **reliable**. · The budget was **approved** on Monday.", "The printer is reliably. ✗ · The budget was approval on Monday. ✗"],
       ["Câu đã đủ ý (có người làm, việc làm, cái bị làm) mà vẫn còn chỗ trống", "**Trạng từ** (đuôi -ly)", "Read the manual **carefully**.", "Read the manual careful. ✗"],
     ),
   },

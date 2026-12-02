@@ -20,7 +20,7 @@ export const weeks1to4: GrammarLesson[] = [
     steps: [
       "Nhìn 4 đáp án. Nếu chúng cùng gốc, chỉ khác đuôi → đây là câu hỏi loại từ.",
       "Nhìn từ đứng ngay TRƯỚC và ngay SAU chỗ trống.",
-      "Chỗ trống đứng sau the / a / your / their / tính từ và chưa có danh từ nào theo sau → cần **danh từ**. Đứng trước một danh từ để mô tả nó → cần **tính từ**. Mô tả một hành động diễn ra thế nào → cần **trạng từ**.",
+      "Chỗ trống đứng sau the / a / your / their / tính từ và chưa có danh từ nào theo sau → cần **danh từ**. Đứng trước một danh từ để mô tả nó → thường cần **tính từ** (đôi khi là danh từ, như a **sales** report: Ngày 36). Sau is / was rồi hết câu → **tính từ**, hoặc **V3** nếu chủ ngữ bị tác động (was **approved**: Ngày 9). Mô tả một hành động diễn ra thế nào → cần **trạng từ**.",
       "Chọn đáp án có đuôi đúng loại từ đó.",
     ],
     examples: [

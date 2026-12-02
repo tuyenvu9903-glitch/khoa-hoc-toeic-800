@@ -216,6 +216,10 @@ describe("grammar tips: every row has a right and a wrong example, and the box h
   }
 
   it("fixes the rows that contradicted the lessons", () => {
+    // Day 1: "is/was + ___ → adjective" missed the passive (was approved), "___ + noun → adjective"
+    // missed noun + noun (a sales report).
+    expect(lessonTips[1]!.tips.some((t) => /V3/.test(t.pick) && /approved/.test(t.ex ?? ""))).toBe(true);
+    expect(lessonTips[1]!.tips.some((t) => /Thường là \*\*tính từ/.test(t.pick) && /sales\*\* report/.test(t.pick))).toBe(true);
     // Day 9: "is/was + ___ → V3" ignored active continuous (is reviewing the files).
     expect(lessonTips[9]!.tips.some((t) => /^is \/ was/.test(t.see))).toBe(false);
     expect(lessonTips[9]!.tips.some((t) => /been \/ being/.test(t.see))).toBe(true);
