@@ -2,7 +2,10 @@
 # PostToolUse (Edit|Write): after a file in web/src changes, run only the tests that
 # import it (vitest related). On failure, exit 2 so Claude sees the errors at once.
 root="${CLAUDE_PROJECT_DIR:-$(cd "$(dirname "$0")/../.." && pwd)}"
-f=$(jq -r '.tool_input.file_path // .tool_response.filePath // empty')
+HOOK_INPUT=$(cat)
+. "$root/.claude/hooks/lib.sh"
+f=$(hook_field tool_input.file_path)
+[ -n "$f" ] || f=$(hook_field tool_response.filePath)
 case "$f" in
   "$root"/web/src/*.ts|"$root"/web/src/*.tsx) ;;
   *) exit 0 ;;

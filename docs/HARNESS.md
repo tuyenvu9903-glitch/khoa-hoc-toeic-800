@@ -30,6 +30,7 @@ CLAUDE.md                     luật chung + bản đồ code (Claude đọc m�
     related-tests.sh          sau khi sửa web/src: chạy test liên quan tới file đó (~3 giây)
     verify-on-stop.sh         trước khi Claude báo xong: typecheck + toàn bộ test, đỏ thì không cho dừng
     node.sh                   tự chuyển sang Node 22 (máy mặc định Node 20, Vitest 5 cần 22)
+    lib.sh                    đọc/ghi JSON của hook bằng node (không cần jq), bỏ phần thân heredoc khi xét lệnh
     test-hooks.sh             test cho chính các hook (npm run test:hooks)
 .githooks/pre-commit          commit có đụng web/ thì chạy npm run check; đụng hook thì chạy test hook
 web/src/compat.test.ts        không có regex lookbehind ở bất kỳ file nguồn nào
@@ -56,7 +57,7 @@ Mẫu đó viết chung cho mọi dự án. Ở đây chỉ giữ phần có íc
 | 6 agent (architect, tester…) | 1 agent `content-reviewer` | Lỗi hay gặp nhất là nội dung (câu 2 đáp án), không phải kiến trúc |
 | `hooks/pre-edit, post-edit, pre-commit, session-audit` | Có đủ, viết cho dự án này | |
 | `scripts/validate.sh, test.sh` | `npm run check`, `npm run test:hooks` | Đã có npm scripts |
-| `tests/hook-tests` | `.claude/hooks/test-hooks.sh` | 22 ca: mỗi luật chặn có ca "chặn" và ca "cho qua" |
+| `tests/hook-tests` | `.claude/hooks/test-hooks.sh` | 27 ca: mỗi luật chặn có ca "chặn" và ca "cho qua", chạy cả khi máy không có `jq`, và kiểm tra `settings.json` trỏ đúng script |
 | `CHANGELOG.md`, `docs/ARCHITECTURE.md`… | Không thêm | Lịch sử ở git và PR; kiến trúc đã có `docs/ARCHITECTURE.md` |
 
 ## Thêm luật mới thế nào
