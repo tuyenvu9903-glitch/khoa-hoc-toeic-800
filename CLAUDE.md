@@ -24,8 +24,15 @@ npm run check      # all three, the same gate as CI
 Before any commit: `npm run typecheck`, `npm test` and `npm run build` must all pass (`npm run check`).
 Node 22 is required (`web/.nvmrc`, `engines`): Vitest 5 crashes on Node 20 (`Map.groupBy`). Run `nvm use` in `web/`.
 
-## Harness (Claude Code hooks, `.claude/settings.json`)
+## Harness (`docs/HARNESS.md`)
 
+- More rules load from `.claude/rules/`: `content.md` (only for `web/src/data`, `web/src/voice`), `git-workflow.md`
+  (branches, staging, GitHub accounts), `security.md`. Agent `content-reviewer`: ask it to check new or changed
+  content before finishing.
+- Hooks in `.claude/settings.json`, tested by `npm run test:hooks`. `session-start.sh` prints branch, Node,
+  pre-commit and gh account state; `pre-edit.sh` refuses edits to `api/`, `docker-compose.yml`, `web/dist`,
+  the legacy fixture, `package-lock.json` and any regex lookbehind; `pre-bash.sh` refuses `git add -A`/`.`,
+  `--no-verify` and force-push.
 - After every Edit/Write of a `web/src/**/*.ts(x)` file, `.claude/hooks/related-tests.sh` runs the tests that
   import that file (`vitest related`) and feeds failures back at once.
 - Before a turn ends, `.claude/hooks/verify-on-stop.sh` runs typecheck + the whole suite if `web/` changed
