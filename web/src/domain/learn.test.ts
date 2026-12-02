@@ -7,6 +7,7 @@ import {
   initLearn,
   learnProgress,
   makeChoices,
+  markWord,
   matchTyped,
   shuffle,
 } from "./learn";
@@ -80,6 +81,29 @@ describe("blankExample", () => {
     for (const v of vocabulary) {
       const r = blankExample(v.example, v.word);
       expect(r.blanked, v.id).toBe(true);
+    }
+  });
+});
+
+describe("markWord", () => {
+  it("splits the example around the word as written", () => {
+    expect(markWord("The Agenda was sent.", "agenda")).toEqual(["The ", "Agenda", " was sent."]);
+  });
+  it("marks an inflected form", () => {
+    expect(markWord("The meeting was postponed until Monday.", "postpone")).toEqual([
+      "The meeting was ",
+      "postponed",
+      " until Monday.",
+    ]);
+  });
+  it("leaves the sentence whole when the word is not in it", () => {
+    expect(markWord("Nothing here.", "agenda")).toEqual(["Nothing here.", "", ""]);
+  });
+  it("finds every vocabulary word in its own example and keeps the text intact", () => {
+    for (const v of vocabulary) {
+      const parts = markWord(v.example, v.word);
+      expect(parts[1], v.id).not.toBe("");
+      expect(parts.join(""), v.id).toBe(v.example);
     }
   });
 });
