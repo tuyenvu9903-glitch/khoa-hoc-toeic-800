@@ -222,6 +222,9 @@ describe("grammar tips: every row has a right and a wrong example, and the box h
     // missed noun + noun (a sales report).
     expect(lessonTips[1]!.tips.some((t) => /V3/.test(t.pick) && /approved/.test(t.ex ?? ""))).toBe(true);
     expect(lessonTips[1]!.tips.some((t) => /Thường là \*\*tính từ/.test(t.pick) && /sales\*\* report/.test(t.pick))).toBe(true);
+    // Day 10: recently also goes with the past simple; day 11: blank + adjective + noun can be an adjective.
+    expect(lessonTips[10]!.tips.some((t) => /recently \*\*opened\*\*/.test(t.pick))).toBe(true);
+    expect(lessonTips[11]!.tips.some((t) => /^Thường là \*\*trạng từ/.test(t.pick) && /financial/.test(t.pick))).toBe(true);
     // Day 9: "is/was + ___ → V3" ignored active continuous (is reviewing the files).
     expect(lessonTips[9]!.tips.some((t) => /^is \/ was/.test(t.see))).toBe(false);
     expect(lessonTips[9]!.tips.some((t) => /been \/ being/.test(t.see))).toBe(true);
@@ -235,6 +238,30 @@ describe("grammar tips: every row has a right and a wrong example, and the box h
     expect(lessonTips[5]!.tips.some((t) => /at 25 Main Street/.test(t.bad ?? ""))).toBe(true);
     // Day 3/10: for + period only with present perfect when it lasts until now.
     expect(lessonTips[10]!.headline).toMatch(/for khi việc còn kéo dài tới nay/);
+  });
+
+  it("days 1–14: quick checks and day packs keep one valid answer", () => {
+    const options = (day: number) => lessonByDay.get(day)!.checks.map((c) => c.sentence + " | " + c.options.join(","));
+    // Day 5: "leave your keys on the reception desk" was also right; day 12: "in behalf of" is still used.
+    expect(options(5).join(" ")).not.toMatch(/leave your keys/);
+    expect(options(12).find((o) => /behalf/.test(o))).not.toMatch(/\bin\b,/);
+    const pack = (day: number) => dayPacks.find((p) => p.day === day)!;
+    // Day 11: 20% off plus "an extra 10 percent" is 28%, not the 30% the answer said.
+    expect(pack(11).part7.passage).not.toMatch(/extra 10 percent/);
+    expect(pack(11).part7.passage).toMatch(/Members get 30 percent off/);
+    // Day 5: "runs through A and B" and "sold until the flight" could be read as right.
+    const p5 = (day: number) => pack(day).part5.map((i) => i.options.join(","));
+    expect(p5(5)).not.toContain("between,among,through,across");
+    expect(p5(5)).not.toContain("during,while,among,until");
+    // "ask for directions to the front desk" also worked.
+    expect(options(5).join(" ")).not.toMatch(/ask for directions/);
+    // "usually checked / changed" is a past habit: the sentence needs a present-time marker.
+    for (const [day, id] of [[3, "w1d3-p5-4"], [10, "w2d10-p5-4"]] as const)
+      expect(pack(day).part5.find((i) => i.id === id)!.sentence, id).toMatch(/^These days/);
+    // "How long will the briefing last?" → "It's very brief." is an indirect but valid answer.
+    expect(pack(4).part2.find((i) => i.id === "w1d4-p2-5")!.options).not.toContain("It's very brief.");
+    // Day 1: no made-up word forms as distractors.
+    expect(p5(1).join(" ")).not.toMatch(/outstand\b|outstands/);
   });
 });
 

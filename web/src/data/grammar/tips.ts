@@ -33,7 +33,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     tips: t(
       ["every day / usually / always / often / each month", "**Hiện tại đơn**: V hoặc V-s", "The bus **leaves** every 20 minutes.", "The bus is leaving every 20 minutes. (chỉ dùng khi tạm thời, không phải lịch cố định)"],
       ["now / currently / at the moment / this week", "**am / is / are + V-ing**", "We **are reviewing** the files now.", "We review the files now. ✗"],
-      ["since + mốc / already / yet / recently / so far / for + khoảng (việc kéo dài tới nay)", "**have / has + V3**", "Sales **have increased** since May.", "Sales increased since May. ✗ (since + mốc cần hiện tại hoàn thành)"],
+      ["since + mốc / already / yet / recently / so far / for + khoảng (việc kéo dài tới nay)", "**have / has + V3** (riêng recently cũng hay đi với quá khứ đơn: We recently **opened** a branch.)", "Sales **have increased** since May.", "Sales increased since May. ✗ (since + mốc cần hiện tại hoàn thành)"],
       ["he / she / it / the company + hiện tại đơn", "Động từ **thêm -s**", "The store **opens** at 9.", "The store open at 9. ✗"],
     ),
   },
@@ -99,9 +99,9 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
     headline: "ago / yesterday / last → **quá khứ đơn**. since / yet / already (và for khi việc còn kéo dài tới nay) → **have + V3**. next / tomorrow → **will**.",
     tips: t(
       ["ago / yesterday / last week / in 2020", "**Quá khứ đơn** (V2, đuôi -ed)", "He **joined** us two years ago.", "He has joined us two years ago. ✗"],
-      ["yet / already / recently / since / so far", "**have / has + V3**", "The order **has** not **arrived** yet.", "The order did not arrive yet. (Anh–Mỹ nói được, nhưng TOEIC chọn has not arrived)"],
+      ["yet / already / recently / since / so far", "**have / has + V3** (riêng recently cũng hay đi với quá khứ đơn: We recently **opened** a branch.)", "The order **has** not **arrived** yet.", "The order did not arrive yet. (Anh–Mỹ nói được, nhưng TOEIC chọn has not arrived)"],
       ["next / tomorrow / soon / later this month", "**will + V**", "The policy **will take** effect next week.", "The policy took effect next week. ✗"],
-      ["Câu phủ định có have/has, chỗ trống ở cuối câu", "**yet**", "hasn't arrived **yet**", "hasn't arrived already ✗"],
+      ["Câu phủ định có have/has, chỗ trống ở cuối câu", "Thường là **yet**", "hasn't arrived **yet**", "hasn't arrived already ✗"],
     ),
   },
   11: {
@@ -110,7 +110,7 @@ export const lessonTips: Record<number, { headline: string; tips: GrammarTip[] }
       ["have / has + ___ + V3", "**Trạng từ**", "has **recently** expanded", "has recent expanded ✗"],
       ["is / was / be + ___ + V3 hoặc V-ing", "**Trạng từ**", "was **carefully** checked", "was careful checked ✗"],
       ["___ + dấu phẩy, ở đầu câu", "**Trạng từ**", "**Unfortunately**, the event…", "Unfortunate, the event… ✗"],
-      ["___ + tính từ", "**Trạng từ**", "**extremely** busy", "extreme busy ✗"],
+      ["___ + tính từ (chỗ trống nói tính từ đó tới mức nào)", "Thường là **trạng từ**. Nếu sau tính từ còn danh từ, chỗ trống có thể là một tính từ nữa (Ngày 2: their annual **financial** report)", "**extremely** busy", "extreme busy ✗"],
       ["động từ hành động + tân ngữ + ___ (nói việc làm thế nào)", "**Trạng từ**; nhưng make / keep / find + O + ___ thì cần **tính từ** (Ngày 7)", "answered the question **clearly**", "answered the question clear ✗"],
     ),
   },
