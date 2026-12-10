@@ -479,7 +479,7 @@ export function ReadingPage() {
                 {day > 1 && (
                   <select
                     aria-label="Xem lại bài ngữ pháp cũ"
-                    className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-700"
+                    className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-700 pointer-coarse:text-base"
                     value=""
                     onChange={(e) => {
                       const old = lessonByDay.get(Number(e.target.value));

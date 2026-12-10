@@ -20,7 +20,7 @@ export function MiniTestPage() {
   const [resume, setResume] = useState<ExamSnapshot | undefined>(undefined);
 
   const start = () => {
-    clearExam();
+    clearExam("mini");
     setSaved(null);
     setAnswers(null);
     setResume(undefined);
@@ -36,7 +36,7 @@ export function MiniTestPage() {
   const finish = (a: Record<string, number>, meta?: { listeningSkipped: boolean }) => {
     const skipped = meta?.listeningSkipped ?? false;
     setSkipNote(skipped ? "Bạn đã bỏ qua phần Nghe vì máy không có giọng đọc, nên bài này không có điểm tổng và không được lưu vào lịch sử điểm. Phần Đọc vẫn được chấm và câu sai đã vào Sổ lỗi." : undefined);
-    clearExam();
+    clearExam("mini");
     setSaved(null);
     setAnswers(a);
     const r = scorePaper(paper!, a);

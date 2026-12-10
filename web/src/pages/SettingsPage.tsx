@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { emptyState, parseState, restartProgram } from "../lib/state";
+import { downloadText } from "../lib/download";
+import { emptyState, localDateKey, parseState, restartProgram } from "../lib/state";
 import { exportJson, replaceState, update, useAppState } from "../lib/store";
 import { CoachBubble } from "../components/Mascot";
 import { MyMusicSettings } from "../components/MyMusicSettings";
@@ -12,16 +13,8 @@ export function SettingsPage() {
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const download = () => {
-    const blob = new Blob([exportJson()], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `toeic800-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    // Revoke later: revoking synchronously can cancel the download in some browsers.
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    // Local date: before 7:00 in Vietnam the UTC date is still yesterday's.
+    downloadText(`toeic800-backup-${localDateKey()}.json`, exportJson());
     setMessage({ ok: true, text: "Đã tải file sao lưu." });
   };
 

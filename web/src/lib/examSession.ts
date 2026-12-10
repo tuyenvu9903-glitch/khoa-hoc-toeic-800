@@ -18,7 +18,10 @@ export type ExamSnapshot = {
 
 export type SavedExam = { kind: "mock" | "mini"; paper: ExamPaper; snapshot: ExamSnapshot; savedAt: string };
 
-const KEY = "toeic800.examSession.v1";
+// One key per kind: starting or saving a mini test must not wipe a mock exam left half-done.
+// Exams saved before the split sit under the old shared key; they are still read (and cleared).
+const LEGACY_KEY = "toeic800.examSession.v1";
+const keyOf = (kind: SavedExam["kind"]) => `toeic800.examSession.${kind}.v1`;
 
 export const emptySnapshot = (): ExamSnapshot => ({
   sectionIndex: 0,
@@ -32,7 +35,7 @@ export const emptySnapshot = (): ExamSnapshot => ({
 
 export function saveExam(saved: SavedExam): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(saved));
+    localStorage.setItem(keyOf(saved.kind), JSON.stringify(saved));
   } catch {
     // Storage full or blocked: the exam still runs, it just cannot be resumed.
   }
@@ -40,8 +43,12 @@ export function saveExam(saved: SavedExam): void {
 
 /** The saved exam of this kind, or null (also when the stored value is broken). */
 export function loadExam(kind: SavedExam["kind"]): SavedExam | null {
+  return read(keyOf(kind), kind) ?? read(LEGACY_KEY, kind);
+}
+
+function read(key: string, kind: SavedExam["kind"]): SavedExam | null {
   try {
-    const raw = localStorage.getItem(KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     const s = JSON.parse(raw) as SavedExam;
     if (s.kind !== kind || !s.paper?.sections?.length || typeof s.snapshot?.sectionIndex !== "number") return null;
@@ -51,9 +58,11 @@ export function loadExam(kind: SavedExam["kind"]): SavedExam | null {
   }
 }
 
-export function clearExam(): void {
+/** Forget the saved exam of this kind only (the other kind's exam in progress stays). */
+export function clearExam(kind: SavedExam["kind"]): void {
   try {
-    localStorage.removeItem(KEY);
+    localStorage.removeItem(keyOf(kind));
+    if (read(LEGACY_KEY, kind)) localStorage.removeItem(LEGACY_KEY);
   } catch {
     // ignore
   }

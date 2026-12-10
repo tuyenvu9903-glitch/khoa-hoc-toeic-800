@@ -257,10 +257,9 @@ export function stopSpeech(): void {
 
 /** Is English being read right now (a script, a word or a sentence)? */
 export function englishBusy(): boolean {
-  if (activeStop) return true;
-  if (!canSpeech) return false;
-  const synth = window.speechSynthesis;
-  return Boolean(synth.speaking || synth.pending);
+  // Only our own utterances count: the silent unlock utterance of the first tap must not keep
+  // Tám quiet, and every real word or line goes through speakUtterance.
+  return activeStop !== null || live.size > 0;
 }
 
 /** Silence all English: the running script (so it does not go on to its next line) and any word. */

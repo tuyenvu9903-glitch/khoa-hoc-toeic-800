@@ -174,6 +174,19 @@ describe("phones", () => {
     expect(synth.spoken).toEqual([" "]);
     expect(handlers.click).toBeUndefined();
   });
+
+  it("does not count the silent unlock utterance as English playing (Tám may still talk)", async () => {
+    const handlers: Record<string, () => void> = {};
+    vi.stubGlobal("document", {
+      addEventListener: (type: string, h: () => void) => (handlers[type] = h),
+      removeEventListener: (type: string) => delete handlers[type],
+    });
+    const { englishBusy } = await import("./speech");
+    handlers.touchend!();
+    // The browser now reports it is speaking (the silent " ").
+    Object.assign(synth, { speaking: true, pending: false });
+    expect(englishBusy()).toBe(false);
+  });
 });
 
 describe("one voice at a time", () => {
