@@ -170,7 +170,7 @@ export function CoachBubble({
   }, []);
   const canSay = ready && voice !== undefined && mascotClip(voice) !== null;
   useEffect(() => {
-    if (autoSpeak && canSay && prefs.mascotVoice) sayMascot(voice!);
+    if (autoSpeak && canSay && prefs.mascotVoice) sayMascot(voice!, { auto: true });
     // Speak once per line.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [voice, canSay]);
@@ -187,7 +187,7 @@ export function CoachBubble({
               onClick={() => sayMascot(voice!)}
               aria-label="Nghe Tám nói"
               title="Nghe Tám nói"
-              className="ml-2 inline-grid h-6 w-6 place-items-center rounded-full bg-white/70 align-middle text-xs hover:bg-white"
+              className="ml-2 inline-grid h-6 w-6 place-items-center rounded-full bg-white/70 align-middle text-xs hover:bg-white pointer-coarse:h-9 pointer-coarse:w-9 pointer-coarse:text-sm"
             >
               🔊
             </button>

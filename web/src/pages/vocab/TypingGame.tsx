@@ -265,6 +265,11 @@ export function TypingGame({ onExit }: { onExit: () => void }) {
       <div className="mb-3 flex items-center justify-between text-sm text-slate-500">
         <button onClick={onExit} className="hover:text-slate-800">← Thoát</button>
         <span className="flex items-center gap-3">
+          {status === "playing" && (
+            <button type="button" onClick={() => setStatus("paused")} className="btn-ghost !px-3 !py-1">
+              ⏸ Tạm dừng
+            </button>
+          )}
           <MusicControls track={track} />
           {state.typingBest !== null && <span>Kỷ lục {state.typingBest} điểm</span>}
         </span>
@@ -304,7 +309,7 @@ export function TypingGame({ onExit }: { onExit: () => void }) {
                 <li>🐔 Gà rơi xuống mang <strong>nghĩa tiếng Việt</strong>.</li>
                 <li>⌨️ <strong>Gõ từ tiếng Anh</strong> tương ứng, gõ đúng là tàu tự bắn (hoặc nhấn Enter).</li>
                 <li>💡 Gà rơi quá nửa đường sẽ hiện chữ cái đầu, bắn lúc đó được ít điểm hơn.</li>
-                <li>💔 Để gà chạm vạch đỏ mất 1 trong {START_LIVES} mạng. Esc để tạm dừng. {ROUNDS} từ mỗi ván.</li>
+                <li>💔 Để gà chạm vạch đỏ mất 1 trong {START_LIVES} mạng. Nút Tạm dừng (hoặc Esc) để nghỉ. {ROUNDS} từ mỗi ván.</li>
               </ul>
               <button onClick={start} className="btn-primary mt-5 !px-6 !py-3">Vào gõ thôi</button>
             </div>

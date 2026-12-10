@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { duckForVoice, nextTrack, onTrackChange, pauseMusic, resumeMusic, setMusicStyle, setMyTracks, startMusic, stopMusic, type MusicStyle } from "../../lib/music";
 import { myMusicBlob, useMyMusic } from "../../lib/myMusic";
 import { update, useAppState } from "../../lib/store";
-import { voicesReady, wordVoice } from "../../lib/speech";
+import { speakUtterance, stopSpeech, voicesReady, wordVoice } from "../../lib/speech";
 import { mascotDone, stopMascot } from "../../voice/mascotVoice";
 
 const canSpeak = typeof window !== "undefined" && "speechSynthesis" in window;
@@ -19,8 +19,18 @@ const MAX_WAIT_MS = 8000;
 export function speak(text: string, { afterTam = false }: { afterTam?: boolean } = {}) {
   if (!canSpeak) return;
   const token = ++wordToken;
-  window.speechSynthesis.cancel();
-  if (!afterTam) return say(text, token);
+  const synth = window.speechSynthesis;
+  // Chrome on Android can drop a speak() made right after cancel() of a running utterance: wait a moment.
+  const busy = Boolean(synth.speaking || synth.pending);
+  // End a running listening script too: cancelling only the utterance let it go on to its next line,
+  // which then talked over this word.
+  stopSpeech();
+  synth.cancel();
+  if (!afterTam) {
+    if (busy) setTimeout(() => say(text, token), 120);
+    else say(text, token);
+    return;
+  }
   // Give a line Tám starts in the same render (e.g. her reaction shown with the next card) a moment
   // to begin, then wait for it to end.
   setTimeout(() => {
@@ -36,10 +46,7 @@ function say(text: string, token: number) {
   if (voice) u.voice = voice;
   u.lang = voice?.lang ?? "en-US";
   u.rate = 0.9;
-  const release = duckForVoice();
-  u.onend = release;
-  u.onerror = release;
-  window.speechSynthesis.speak(u);
+  speakUtterance(u, duckForVoice());
 }
 
 export function SpeakButton({ text, label, autoPlay = false }: { text: string; label: string; autoPlay?: boolean }) {
@@ -55,7 +62,7 @@ export function SpeakButton({ text, label, autoPlay = false }: { text: string; l
         e.stopPropagation();
         speak(text);
       }}
-      className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-sm transition hover:bg-brand-100"
+      className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-sm transition hover:bg-brand-100 pointer-coarse:h-11 pointer-coarse:w-11 pointer-coarse:text-base"
     >
       🔊
     </button>

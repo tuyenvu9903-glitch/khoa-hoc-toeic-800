@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAppState } from "../lib/store";
 import { Celebrations } from "./Celebrations";
 import { LevelChip } from "./GameCards";
@@ -32,6 +33,17 @@ const sideLink = ({ isActive }: { isActive: boolean }) =>
 
 export function Layout() {
   const { profile, game } = useAppState();
+  // Phones: the other pages sit in a "Thêm" menu with their names, like the desktop sidebar
+  // (a row of bare icons had no names on a touch screen, where tooltips never show).
+  const [menu, setMenu] = useState(false);
+  const { pathname } = useLocation();
+  useEffect(() => setMenu(false), [pathname]);
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
   return (
     <div className="min-h-screen lg:flex">
       {/* Desktop sidebar */}
@@ -81,22 +93,31 @@ export function Layout() {
             <span className="hidden min-[400px]:inline">TOEIC 800</span>
           </NavLink>
           <LevelChip xp={game.xp} compact />
-          <nav aria-label="Liên kết khác" className="ml-auto flex gap-0.5">
-            {MORE.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                title={l.label}
-                aria-label={l.label}
-                className={({ isActive }) => `grid h-10 w-9 place-items-center rounded-lg text-lg ${isActive ? "bg-p-mint" : "hover:bg-slate-100"}`}
-              >
-                <span aria-hidden>{l.icon}</span>
-              </NavLink>
-            ))}
-          </nav>
+          <button
+            type="button"
+            onClick={() => setMenu((m) => !m)}
+            aria-expanded={menu}
+            aria-controls="more-menu"
+            className={`relative z-30 ml-auto flex h-11 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold ${menu ? "border-brand-300 bg-p-mint text-brand-800" : "border-slate-200 text-slate-700"}`}
+          >
+            <span aria-hidden>{menu ? "✕" : "☰"}</span> Thêm
+          </button>
+          {menu && (
+            <>
+              <button type="button" aria-label="Đóng menu" className="fixed inset-0 z-10 bg-slate-900/30" onClick={() => setMenu(false)} />
+              <nav id="more-menu" aria-label="Liên kết khác" className="absolute inset-x-0 top-full z-20 max-h-[70vh] space-y-1 overflow-y-auto border-b border-slate-200 bg-white px-3 py-2 shadow-lg">
+                {MORE.map((l) => (
+                  <NavLink key={l.to} to={l.to} className={({ isActive }) => `${sideLink({ isActive })} !py-3 !text-base`}>
+                    <span aria-hidden className="text-lg">{l.icon}</span>
+                    {l.label}
+                  </NavLink>
+                ))}
+              </nav>
+            </>
+          )}
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 animate-in lg:px-8 lg:pb-10">
+        <main className="mx-auto max-w-6xl px-4 pb-32 pt-6 animate-in lg:px-8 lg:pb-10">
           <Outlet />
         </main>
         <Celebrations />
@@ -112,12 +133,12 @@ export function Layout() {
               to={l.to}
               end={l.end}
               className={({ isActive }) =>
-                `flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${isActive ? "text-brand-800" : "text-slate-500"}`
+                `flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-medium ${isActive ? "text-brand-800" : "text-slate-500"}`
               }
             >
               {({ isActive }) => (
                 <>
-                  <span aria-hidden className={`grid h-7 w-10 place-items-center rounded-full text-base ${isActive ? "bg-p-mint" : ""}`}>{l.icon}</span>
+                  <span aria-hidden className={`grid h-8 w-11 place-items-center rounded-full text-xl ${isActive ? "bg-p-mint" : ""}`}>{l.icon}</span>
                   {l.short}
                 </>
               )}

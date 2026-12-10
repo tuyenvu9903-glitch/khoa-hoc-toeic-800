@@ -153,7 +153,7 @@ export function Part5Session({
           </div>
         )}
       </div>
-      <p className="mt-3 text-xs text-slate-500">Phím tắt: A–D để chọn, Enter để sang câu tiếp.</p>
+      <p className="mt-3 text-xs text-slate-500 pointer-coarse:hidden">Phím tắt: A–D để chọn, Enter để sang câu tiếp.</p>
     </div>
   );
 }

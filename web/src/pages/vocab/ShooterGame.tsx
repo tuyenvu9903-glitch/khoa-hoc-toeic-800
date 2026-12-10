@@ -304,6 +304,11 @@ export function ShooterGame({ onExit }: { onExit: () => void }) {
       <div className="mb-3 flex items-center justify-between text-sm text-slate-500">
         <button onClick={onExit} className="hover:text-slate-800">← Thoát</button>
         <span className="flex items-center gap-3">
+          {status === "playing" && (
+            <button type="button" onClick={() => setStatus("paused")} className="btn-ghost !px-3 !py-1">
+              ⏸ Tạm dừng
+            </button>
+          )}
           <MusicControls track={track} />
           {state.shooterBest !== null && <span>Kỷ lục {state.shooterBest} điểm</span>}
         </span>
@@ -367,7 +372,7 @@ export function ShooterGame({ onExit }: { onExit: () => void }) {
                 <li>🎯 Bắn con gà mang <strong>nghĩa đúng</strong> của từ trên đầu màn hình.</li>
                 <li>🖱️ Rê chuột hoặc kéo ngón tay để di chuyển, <strong>click / chạm</strong> để bắn. Bàn phím: ← → và Space.</li>
                 <li>💔 Bắn nhầm, trúng trứng hoặc để gà đáp xuống đều mất 1 trong {START_LIVES} mạng.</li>
-                <li>⏸️ Esc hoặc P để tạm dừng. {ROUNDS} từ mỗi ván, càng về sau gà càng nhanh.</li>
+                <li>⏸️ Nút Tạm dừng (hoặc Esc, P) để nghỉ. {ROUNDS} từ mỗi ván, càng về sau gà càng nhanh.</li>
               </ul>
               <button onClick={start} className="btn-primary mt-5 !px-6 !py-3">Lên nòng, bắn!</button>
             </div>

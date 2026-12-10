@@ -42,3 +42,35 @@ describe("speak", () => {
     expect(spoken).toEqual(["transfer"]);
   });
 });
+
+describe("a word and a listening script", () => {
+  it("a 🔊 word ends the running script, which does not go on over the word", async () => {
+    // A synth whose cancel() fails the queued utterances, as browsers do.
+    const queue: { text: string; onerror?: () => void }[] = [];
+    vi.stubGlobal("window", {
+      speechSynthesis: {
+        speak: (u: { text: string }) => {
+          spoken.push(u.text);
+          queue.push(u);
+        },
+        cancel: () => queue.splice(0).forEach((u) => u.onerror?.()),
+        getVoices: () => [],
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    });
+    vi.stubGlobal("fetch", () => Promise.resolve({ ok: true, json: () => Promise.resolve({ keys: [] }) }));
+    vi.resetModules();
+    const { playScript } = await import("../../lib/speech");
+    const { speak } = await import("./shared");
+    playScript([
+      { speaker: "W", text: "line 1" },
+      { speaker: "M", text: "line 2" },
+    ]);
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(spoken).toEqual(["line 1"]);
+    speak("transfer");
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(spoken).toEqual(["line 1", "transfer"]);
+  });
+});

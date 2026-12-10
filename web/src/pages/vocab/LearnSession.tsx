@@ -264,7 +264,7 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
                 </p>
                 <CoachReaction line={coach.line} className="mt-2" />
                 <button onClick={() => advance(true)} className="btn-ghost mt-3 !py-1.5 text-emerald-800">
-                  Qua câu sau <span className="font-normal opacity-70">(Enter)</span>
+                  Qua câu sau <span className="font-normal opacity-70 pointer-coarse:hidden">(Enter)</span>
                 </button>
               </>
             ) : (
@@ -304,12 +304,12 @@ export function LearnSession({ ids, onExit }: { ids: string[]; onExit: () => voi
                       {retypeOk ? "Đúng rồi! Nhấn Enter để tiếp tục." : retype ? "Chưa khớp, nhìn lại từ ở trên và gõ tiếp." : ""}
                     </p>
                     <button type="submit" disabled={!retypeOk} className="btn mt-2 bg-rose-600 text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">
-                      Tiếp tục <span className="font-normal opacity-70">(Enter)</span>
+                      Tiếp tục <span className="font-normal opacity-70 pointer-coarse:hidden">(Enter)</span>
                     </button>
                   </form>
                 ) : (
                   <button onClick={() => advance(false)} className="btn mt-3 bg-rose-600 text-white hover:bg-rose-700">
-                    Tiếp tục <span className="font-normal opacity-70">(Enter)</span>
+                    Tiếp tục <span className="font-normal opacity-70 pointer-coarse:hidden">(Enter)</span>
                   </button>
                 )}
               </>
