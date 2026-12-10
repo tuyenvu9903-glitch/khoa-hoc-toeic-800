@@ -182,7 +182,7 @@ export function DayTestSession({ day, onExit }: { day: number; onExit: () => voi
                   })()}
                 </p>
                 <button onClick={next} className="btn mt-3 bg-rose-600 text-white hover:bg-rose-700">
-                  Tiếp tục <span className="font-normal opacity-70">(Enter)</span>
+                  Tiếp tục <span className="font-normal opacity-70 pointer-coarse:hidden">(Enter)</span>
                 </button>
               </>
             )}

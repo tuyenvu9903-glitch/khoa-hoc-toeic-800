@@ -22,6 +22,14 @@
   --color-p-coral: #fff0ec;
 }
 
+/* Phones: 12px and 14px text read too small on a 6" screen, so the two small sizes grow there. */
+@media (max-width: 639px) {
+  :root {
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -38,6 +46,11 @@
   }
   ::selection {
     background: var(--color-brand-200);
+  }
+  /* A grid child may shrink below its content: otherwise one long "truncate" line widened a
+     one-column grid past the phone screen, and the browser zoomed the whole page out to fit. */
+  :where(.grid) > * {
+    min-width: 0;
   }
 }
 
@@ -133,6 +146,20 @@
   .check:focus-visible {
     outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;
+  }
+  /* Touch screens: every button is at least 44px high, so small "!py-1" buttons are easy to hit. */
+  @media (pointer: coarse) {
+    :is(.btn, .btn-primary, .btn-ghost) {
+      min-height: 2.75rem;
+    }
+    /* iPhone zooms the whole page into an input whose text is under 16px. */
+    .field {
+      font-size: 1rem;
+    }
+    .check {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
   }
 }
 

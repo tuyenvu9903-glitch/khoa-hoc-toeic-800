@@ -208,7 +208,7 @@ export function Part2Session({ items: raw, rate, onDone, onExit }: { items: Part
           </div>
         )}
       </div>
-      <p className="mt-3 text-xs text-slate-500">Phím tắt: A / B / C để chọn, Enter để sang câu tiếp.</p>
+      <p className="mt-3 text-xs text-slate-500 pointer-coarse:hidden">Phím tắt: A / B / C để chọn, Enter để sang câu tiếp.</p>
     </div>
   );
 }
@@ -321,7 +321,7 @@ export function Part1Session({ items: raw, rate, onDone, onExit }: { items: Part
           </div>
         )}
       </div>
-      <p className="mt-3 text-xs text-slate-500">Phím tắt: A / B / C / D để chọn, Enter để sang câu tiếp.</p>
+      <p className="mt-3 text-xs text-slate-500 pointer-coarse:hidden">Phím tắt: A / B / C / D để chọn, Enter để sang câu tiếp.</p>
     </div>
   );
 }
