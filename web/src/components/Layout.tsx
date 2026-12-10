@@ -107,7 +107,7 @@ export function Layout() {
               <button type="button" aria-label="Đóng menu" className="fixed inset-0 z-10 bg-slate-900/30" onClick={() => setMenu(false)} />
               <nav id="more-menu" aria-label="Liên kết khác" className="absolute inset-x-0 top-full z-20 max-h-[70vh] space-y-1 overflow-y-auto border-b border-slate-200 bg-white px-3 py-2 shadow-lg">
                 {MORE.map((l) => (
-                  <NavLink key={l.to} to={l.to} className={({ isActive }) => `${sideLink({ isActive })} !py-3 !text-base`}>
+                  <NavLink key={l.to} to={l.to} onClick={() => setMenu(false)} className={({ isActive }) => `${sideLink({ isActive })} !py-3 !text-base`}>
                     <span aria-hidden className="text-lg">{l.icon}</span>
                     {l.label}
                   </NavLink>

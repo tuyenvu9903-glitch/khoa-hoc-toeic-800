@@ -81,7 +81,7 @@ export function TransferCard() {
               Tiến độ đã khá nhiều nên link quá dài để làm mã QR. Hãy sao chép hoặc chia sẻ link bên dưới, hoặc dùng file sao lưu.
             </p>
           )}
-          <input readOnly value={link.url} onFocus={(e) => e.currentTarget.select()} aria-label="Link chuyển dữ liệu" className="field font-mono text-xs" />
+          <input readOnly value={link.url} onFocus={(e) => e.currentTarget.select()} aria-label="Link chuyển dữ liệu" className="field font-mono text-xs pointer-coarse:text-base" />
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-ghost" onClick={() => void copy()}>Sao chép link</button>
             {canShare && (

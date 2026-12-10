@@ -28,14 +28,14 @@ export function MockTestPage() {
     setPaper(p);
   };
   const discardSaved = () => {
-    clearExam();
+    clearExam("mock");
     setSaved(null);
   };
   const [skipNote, setSkipNote] = useState<string | undefined>(undefined);
   const finish = (a: Record<string, number>, meta?: { listeningSkipped: boolean }) => {
     const skipped = meta?.listeningSkipped ?? false;
     setSkipNote(skipped ? "Bạn đã bỏ qua phần Nghe vì máy không có giọng đọc, nên bài này không có điểm tổng và không được lưu vào lịch sử điểm. Phần Đọc vẫn được chấm và câu sai đã vào Sổ lỗi." : undefined);
-    clearExam();
+    clearExam("mock");
     setSaved(null);
     setAnswers(a);
     const r = scorePaper(paper!, a);
